@@ -1,0 +1,338 @@
+/**
+ * EcoPulse Modül B — Sağ Teşhis Paneli ("Neden Öncelikli / Neden Isınıyor?")
+ * + Chart.js Yatay SHAP Grafiği (chart.update() ile yenileme) + Tek Sayfalık PDF Yazdırma
+ */
+
+window.EcoPanel = (() => {
+  let shapChart = null;
+  let currentSummary = null;
+  let currentCell = null;
+  let onResetToMahalleCb = null;
+
+  function init(onResetToMahalle) {
+    onResetToMahalleCb = onResetToMahalle;
+
+    const resetBtn = document.getElementById("btn-back-mahalle");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (onResetToMahalleCb && currentSummary) {
+          onResetToMahalleCb(currentSummary.code);
+        }
+      });
+    }
+
+    const printBtn = document.getElementById("btn-print-pdf");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => {
+        buildPrintReport();
+        window.print();
+      });
+    }
+
+    initShapChart();
+  }
+
+  function initShapChart() {
+    const ctx = document.getElementById("shapChart");
+    if (!ctx || typeof Chart === "undefined") return;
+
+    shapChart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Yapılaşma Yoğunluğu (r_NDBI)", "Bitki Örtüsü Eksikliği (r_NDVI)"],
+        datasets: [
+          {
+            label: "Göreli Pay (%)",
+            data: [61.4, 38.6],
+            backgroundColor: ["#7c3aed", "#16a34a"],
+            borderRadius: 6,
+            barThickness: 18
+          }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 280 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctxItem) => ` %${EcoUtils.fmtDec(ctxItem.parsed.x, 1)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            ticks: {
+              callback: (v) => `%${v}`,
+              font: { size: 10 },
+              color: "#64748b"
+            },
+            grid: { color: "#e2e8f0" }
+          },
+          y: {
+            ticks: {
+              font: { size: 11, weight: "600" },
+              color: "#1e293b"
+            },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function renderMahalle(mahalleSummary) {
+    currentSummary = mahalleSummary;
+    currentCell = null;
+
+    renderCommon({
+      isCell: false,
+      title: mahalleSummary.mahalle_adi,
+      subtitle: `${mahalleSummary.ilce} • #${mahalleSummary.priority_rank} Öncelik Sırası`,
+      priority: mahalleSummary.priority_score,
+      h: mahalleSummary.h_score,
+      e: mahalleSummary.e_score,
+      v: mahalleSummary.v_score,
+      lstPred: mahalleSummary.mean_lst_pred_c,
+      pop: mahalleSummary.calibrated_pop_total,
+      vulnRatio: mahalleSummary.vulnerable_share,
+      rNdbi: mahalleSummary.r_ndbi,
+      rNdvi: mahalleSummary.r_ndvi,
+      suggestedAction: mahalleSummary.suggested_action,
+      facilities: mahalleSummary.critical_facilities_300m,
+      summaryTr: mahalleSummary.summary_tr
+    });
+  }
+
+  function renderCell(cellProps, mahalleSummary) {
+    currentSummary = mahalleSummary;
+    currentCell = cellProps;
+
+    renderCommon({
+      isCell: true,
+      cellId: cellProps.cell_id,
+      title: `${cellProps.mahalle_adi} — Hücre ${cellProps.cell_id}`,
+      subtitle: `${mahalleSummary?.ilce || cellProps.ilce} • ${cellProps.is_buffer ? "500 m Tampon Kuşağı" : "Çekirdek Analiz Hücresi"} (100×100 m)`,
+      priority: cellProps.priority_score,
+      h: cellProps.h_score,
+      e: cellProps.e_score,
+      v: cellProps.v_score,
+      lstPred: cellProps.lst_pred_100m_c,
+      lstObs: cellProps.lst_obs_c,
+      pop: cellProps.pop_cal,
+      vulnRatio: cellProps.vuln_0_14_65plus_ratio,
+      rNdbi: cellProps.r_ndbi,
+      rNdvi: cellProps.r_ndvi,
+      suggestedAction: cellProps.suggested_action,
+      nearCritical: cellProps.near_critical_300m,
+      nearestDist: cellProps.nearest_critical_facility_m,
+      nearestName: cellProps.nearest_facility_name,
+      nearestCat: cellProps.nearest_facility_category,
+      facilities: mahalleSummary?.critical_facilities_300m,
+      summaryTr: mahalleSummary?.summary_tr || ""
+    });
+  }
+
+  function renderCommon(d) {
+    const titleEl = document.getElementById("diag-title");
+    const subEl = document.getElementById("diag-subtitle");
+    const badgeEl = document.getElementById("diag-priority-badge");
+    const backBtn = document.getElementById("btn-back-mahalle");
+
+    if (titleEl) titleEl.textContent = d.title;
+    if (subEl) subEl.textContent = d.subtitle;
+
+    if (badgeEl) {
+      badgeEl.textContent = `${EcoUtils.fmtDec(d.priority, 2)} / 1,00`;
+      badgeEl.classList.remove("bg-red-100", "text-red-800", "border-red-300", "bg-amber-100", "text-amber-800", "border-amber-300", "bg-emerald-100", "text-emerald-800", "border-emerald-300");
+      if (d.priority >= 0.65) {
+        badgeEl.classList.add("bg-red-100", "text-red-800", "border-red-300");
+      } else if (d.priority >= 0.40) {
+        badgeEl.classList.add("bg-amber-100", "text-amber-800", "border-amber-300");
+      } else {
+        badgeEl.classList.add("bg-emerald-100", "text-emerald-800", "border-emerald-300");
+      }
+    }
+
+    if (backBtn) {
+      if (d.isCell) {
+        backBtn.classList.remove("hidden");
+        backBtn.textContent = `Seçili 100 m Hücre (${d.cellId}) — Mahalle Geneline Dön`;
+      } else {
+        backBtn.classList.add("hidden");
+      }
+    }
+
+    // Quick KPI mini strip
+    setText("kpi-lst", `${EcoUtils.fmtDec(d.lstPred, 1)} °C`);
+    setText("kpi-pop", `${EcoUtils.fmtInt(d.pop)} kişi`);
+    setText("kpi-vuln", `%${EcoUtils.fmtDec(d.vulnRatio * 100, 1)}`);
+
+    // H / E / V Progress Bars
+    updateBar("h", d.h);
+    updateBar("e", d.e);
+    updateBar("v", d.v);
+
+    // SHAP Chart (chart.update() without destroy)
+    const ndbiPct = Math.round(d.rNdbi * 1000) / 10;
+    const ndviPct = Math.round(d.rNdvi * 1000) / 10;
+    const zeroSurfaceEl = document.getElementById("shap-zero-note");
+    if (zeroSurfaceEl) {
+      zeroSurfaceEl.classList.toggle("hidden", (ndbiPct + ndviPct) > 0.1);
+    }
+    if (shapChart) {
+      shapChart.data.datasets[0].data = [ndbiPct, ndviPct];
+      shapChart.update();
+    }
+
+    // Suggested Action Badge
+    const actionEl = document.getElementById("diag-action");
+    if (actionEl) actionEl.textContent = d.suggestedAction;
+
+    // Critical Facility Proximity Warning Tag
+    const critBox = document.getElementById("diag-critical-badge");
+    const critText = document.getElementById("diag-critical-text");
+    if (critBox && critText) {
+      const okul = d.facilities?.okul ?? 0;
+      const saglik = d.facilities?.saglik ?? 0;
+      if (d.isCell) {
+        if (d.nearCritical) {
+          critBox.classList.remove("hidden");
+          critText.textContent = `Kritik Tesis Yakınlığı (300 m): En yakın ${d.nearestCat} (${d.nearestName}, ${EcoUtils.fmtInt(d.nearestDist)} m) | Mahalle çevresi: ${okul} Okul, ${saglik} Sağlık`;
+        } else if (okul + saglik > 0) {
+          critBox.classList.remove("hidden");
+          critText.textContent = `Bu hücre 300 m dışında (${EcoUtils.fmtInt(d.nearestDist)} m). Mahalle çevresi: ${okul} Okul, ${saglik} Sağlık Tesisi`;
+        } else {
+          critBox.classList.add("hidden");
+        }
+      } else if (okul + saglik > 0) {
+        critBox.classList.remove("hidden");
+        critText.textContent = `Kritik Tesis Yakınlığı (300 m): ${okul} Okul, ${saglik} Sağlık Tesisi`;
+      } else {
+        critBox.classList.add("hidden");
+      }
+    }
+
+    // 3-Sentence Turkish Summary
+    setText("diag-summary-tr", d.summaryTr);
+  }
+
+  function updateBar(key, val) {
+    const pct = Math.max(0, Math.min(100, Math.round(val * 100)));
+    const bar = document.getElementById(`bar-${key}`);
+    const lbl = document.getElementById(`val-${key}`);
+    if (bar) bar.style.width = `${pct}%`;
+    if (lbl) lbl.textContent = EcoUtils.fmtDec(val, 2);
+  }
+
+  function setText(id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  }
+
+  /**
+   * Builds the hidden #print-report container right before window.print()
+   */
+  function buildPrintReport() {
+    const container = document.getElementById("print-report");
+    if (!container || !currentSummary) return;
+
+    const s = currentSummary;
+    const sc = window.EcoScenario.getLastComputed();
+    const okul = s.critical_facilities_300m?.okul ?? 0;
+    const saglik = s.critical_facilities_300m?.saglik ?? 0;
+
+    container.innerHTML = `
+      <div style="border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;">
+        <div>
+          <div style="font-size:16pt;font-weight:800;color:#0f172a;">EcoPulse — Mahalle İklim Karar Destek Raporu</div>
+          <div style="font-size:10pt;color:#475569;">Ankara Pilot Uygulaması • Ön Değerlendirme Çıktısı</div>
+        </div>
+        <div style="text-align:right;font-size:9pt;color:#475569;">
+          <div><strong>Tarih:</strong> ${new Date().toLocaleDateString("tr-TR")}</div>
+          <div><strong>Veri Dönemi:</strong> 2023–2026 Yaz</div>
+        </div>
+      </div>
+
+      <div class="print-card" style="background:#f8fafc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:14pt;font-weight:700;">${s.mahalle_adi} (${s.ilce})${currentCell ? ` — Hücre: ${currentCell.cell_id}` : ""}</div>
+            <div style="font-size:9.5pt;color:#475569;margin-top:2px;">
+              Öncelik Sırası: #${s.priority_rank} | Tahmini Ort. LST: ${EcoUtils.fmtDec(currentCell ? currentCell.lst_pred_100m_c : s.mean_lst_pred_c, 1)} °C |
+              Kalibre Nüfus: ${EcoUtils.fmtInt(currentCell ? currentCell.pop_cal : s.calibrated_pop_total)} kişi |
+              300 m Kritik Tesis: ${okul} Okul, ${saglik} Sağlık
+            </div>
+          </div>
+          <div style="font-size:13pt;font-weight:800;padding:6px 12px;border:1.5px solid #0f172a;border-radius:6px;">
+            Öncelik: ${EcoUtils.fmtDec(currentCell ? currentCell.priority_score : s.priority_score, 2)} / 1,00
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
+        <div class="print-card" style="flex:1;margin-bottom:0;">
+          <div style="font-weight:700;margin-bottom:6px;">H / E / V Öncelik Bileşenleri</div>
+          <div style="font-size:9.5pt;line-height:1.6;">
+            <div>Isı Tehlikesi (H — %40): <strong>${EcoUtils.fmtDec(currentCell ? currentCell.h_score : s.h_score, 2)}</strong></div>
+            <div>Maruziyet (E — %35): <strong>${EcoUtils.fmtDec(currentCell ? currentCell.e_score : s.e_score, 2)}</strong></div>
+            <div>Hassasiyet (V — %25): <strong>${EcoUtils.fmtDec(currentCell ? currentCell.v_score : s.v_score, 2)}</strong></div>
+          </div>
+        </div>
+        <div class="print-card" style="flex:1;margin-bottom:0;">
+          <div style="font-weight:700;margin-bottom:6px;">SHAP Yüzey Etken Oranları</div>
+          <div style="font-size:9.5pt;line-height:1.6;">
+            <div>Yapılaşma Yoğunluğu (r_NDBI): <strong>%${EcoUtils.fmtDec((currentCell ? currentCell.r_ndbi : s.r_ndbi) * 100, 1)}</strong></div>
+            <div>Bitki Örtüsü Eksikliği (r_NDVI): <strong>%${EcoUtils.fmtDec((currentCell ? currentCell.r_ndvi : s.r_ndvi) * 100, 1)}</strong></div>
+            <div>Önerilen Müdahale: <strong>${currentCell ? currentCell.suggested_action : s.suggested_action}</strong></div>
+          </div>
+          <div style="font-size:8pt;color:#64748b;margin-top:4px;">Pozitif yüzey SHAP katkıları arasındaki göreli paydır; doğrudan nedensellik göstermez.</div>
+        </div>
+      </div>
+
+      <div class="print-card">
+        <div style="font-weight:700;margin-bottom:4px;">Karar Özeti</div>
+        <div style="font-size:9.8pt;line-height:1.45;">${s.summary_tr}</div>
+      </div>
+
+      ${sc ? `
+      <div class="print-card">
+        <div style="font-weight:700;margin-bottom:6px;">
+          Müdahale Senaryosu Karşılaştırması
+          <span style="font-weight:400;font-size:8.5pt;color:#475569;">
+            (Birimler: Ağaç ${EcoUtils.fmtInt(sc.params.costAgac)} TL/m², Sulama ${EcoUtils.fmtInt(sc.params.waterAgac)} L/m²/yıl, Serin Yüzey ${EcoUtils.fmtInt(sc.params.costSerin)} TL/m²)
+          </span>
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>Ölçüt</th>
+              <th>Ağaçlandırma / Küçük Park</th>
+              <th>Serin Çatı / Serin Kaplama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ön Uygunluk Alanı (m²)</td><td>${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>${EcoUtils.fmtInt(sc.alanSerin)} m²</td></tr>
+            <tr><td>Erişilen Nüfus (kişi)</td><td>${EcoUtils.fmtInt(sc.popAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.popSerin)} kişi</td></tr>
+            <tr><td>Yeşil Alan Değişimi</td><td>+${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>0 m²</td></tr>
+            <tr><td>Yaklaşık Maliyet (TL)</td><td>${EcoUtils.fmtInt(sc.maliyetAgac)} TL</td><td>${EcoUtils.fmtInt(sc.maliyetSerin)} TL</td></tr>
+            <tr><td>Yıllık Su İhtiyacı (Litre/yıl)</td><td>${EcoUtils.fmtInt(sc.suAgac)} L/yıl</td><td>0 L/yıl</td></tr>
+            <tr><td>1 Milyon TL Başına Erişilen Nüfus</td><td>${EcoUtils.fmtInt(sc.verimAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.verimSerin)} kişi</td></tr>
+          </tbody>
+        </table>
+      </div>` : ""}
+
+      <div style="font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;padding-top:6px;line-height:1.4;">
+        <strong>Bilimsel Sınırlar & Atıflar:</strong> Gösterilen sıcaklıklar uydu yüzey sıcaklığıdır (LST); hava sıcaklığı ile eşdeğer değildir. 30 m katman istatistiksel keskinleştirme tahminidir. Alanlar OSM tabanlı ön uygunluk tahminidir; kesin °C sıcaklık düşüşü iddia edilmez ve nihai yatırım imar/mülkiyet ve saha incelemesi gerektirir.<br/>
+        Veri Dönemi: 2023–2026 Yaz | Kaynaklar: USGS Landsat 8/9, Copernicus Sentinel-2 & ERA5, WorldPop, TÜİK ADNKS, © OpenStreetMap contributors (ODbL).
+      </div>
+    `;
+  }
+
+  return { init, renderMahalle, renderCell };
+})();

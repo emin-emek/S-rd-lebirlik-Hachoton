@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPulse — Ankara Kentsel Isı Riski & Müdahale Karar Destek Paneli</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Local offline-first vendor assets -->
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <script src="vendor/tailwind.min.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="h-screen flex flex-col overflow-hidden bg-slate-100 text-slate-900">
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 z-[2000] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center transition-opacity duration-300">
+    <div class="bg-white rounded-xl shadow-2xl px-6 py-5 flex items-center gap-4 border border-slate-200">
+      <div class="w-8 h-8 border-4 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
+      <div>
+        <div class="font-bold text-slate-800 text-sm">EcoPulse Verileri Yükleniyor…</div>
+        <div class="text-xs text-slate-500">2.576 analiz hücresi, 30 m katman ve OSM kritik tesisleri hazırlanıyor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive App Shell (hidden during @media print) -->
+  <div id="app-shell" class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 px-3 lg:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/favicon.svg" alt="EcoPulse" class="w-8 h-8 rounded-lg shrink-0" />
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm lg:text-base font-bold tracking-tight leading-none">ECOPULSE</h1>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              Ankara Pilot MVP
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5 hidden sm:block">
+            Yapay Zekâ Destekli Kentsel Isı Riski & İklimsel Müdahale Karar Destek Sistemi
+          </p>
+        </div>
+      </div>
+
+      <!-- Pilot Mahalle Kısayol Butonları & Yöntem Modalı -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[11px] text-slate-400 mr-1 hidden xl:inline">Pilot Mahalle:</span>
+        <button data-mahalle-btn="ALL" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          Tümü
+        </button>
+        <button data-mahalle-btn="M01" class="px-2.5 py-1 text-xs font-medium rounded-md border border-teal-500 bg-teal-600 text-white hover:opacity-95 transition">
+          1. Demetevler
+        </button>
+        <button data-mahalle-btn="M02" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          2. Cebeci
+        </button>
+        <button data-mahalle-btn="M03" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          3. Yenibatı
+        </button>
+        <button data-mahalle-btn="M04" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          4. Koru
+        </button>
+
+        <div class="h-4 w-px bg-slate-700 mx-1 hidden sm:block"></div>
+
+        <button id="btn-method-modal" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-900 hover:bg-white transition flex items-center gap-1.5 shadow-sm">
+          <span>Yöntem & Sınırlar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2-Column Main Workspace (~65% Map / ~35% Panel) -->
+    <main class="workspace-grid flex-1 flex overflow-hidden min-h-0">
+
+      <!-- Left/Center Column: Modül A (Map & 8 Layers) + Modül D Warning Banner -->
+      <section class="map-column w-[64%] flex flex-col relative border-r border-slate-200 min-h-0">
+
+        <!-- Modül D: Katmana Duyarlı Üst Uyarı Şeridi -->
+        <div id="layer-warning-banner" class="px-3 py-1.5 border-b text-xs flex items-center gap-2 shrink-0 bg-sky-50 border-sky-200 text-sky-950 transition-colors">
+          <span id="layer-warning-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide text-white bg-sky-600 shrink-0">
+            Bilimsel Sınır (LST ≠ Hava)
+          </span>
+          <span id="layer-warning-text" class="leading-snug font-medium">
+            Gösterilen değerler yüzey sıcaklığıdır (LST); hissedilen hava sıcaklığı ile eşdeğer değildir.
+          </span>
+        </div>
+
+        <!-- Map Container -->
+        <div class="relative flex-1 min-h-0">
+          <div id="map"></div>
+
+          <!-- Offline Basemap Fallback Indicator -->
+          <div id="offline-map-badge" class="hidden absolute bottom-6 left-3 z-[900] bg-slate-900/85 text-slate-100 text-[11px] font-medium px-2.5 py-1 rounded-md shadow border border-slate-700 pointer-events-none">
+            Çevrimdışı Altlık Modu • Yerel GeoJSON/PNG katmanları aktif
+          </div>
+
+          <!-- Floating 8-Layer Control Box (Top-Right of Map) -->
+          <div class="absolute top-3 right-3 z-[900] w-64 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (8)</span>
+              <button id="btn-toggle-layers" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
+                Gizle/Göster
+              </button>
+            </div>
+
+            <div id="layer-box-body" class="p-2.5 space-y-2.5 max-h-[68vh] overflow-y-auto text-xs">
+              <!-- 6 Radio Analysis Layers -->
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">100 m Analiz Katmanı (Tekli)</div>
+                <div class="space-y-1">
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="lst_obs_c" checked class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">Gözlenen LST (°C)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="lst_pred_100m_c" class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">ML Eksik Gün Tahmini (°C)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="priority_score" class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">Öncelik Haritası (H/E/V)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="ndvi" class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">Bitki Örtüsü (NDVI)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="ndbi" class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">Yapılaşma Yoğunluğu (NDBI)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="pop_cal" class="accent-teal-600" />
+                    <span class="font-medium text-slate-800">Nüfus / Hassas Gruplar</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 2 Checkbox Overlay Layers -->
+              <div class="pt-2 border-t border-slate-200 space-y-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ek Üst Katmanlar</div>
+
+                <div class="p-1.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="chk-30m-overlay" class="accent-amber-600 rounded" />
+                    <span class="font-semibold text-slate-800">30 m İstatistiksel Keskinleştirme</span>
+                  </label>
+                  <div id="opacity-30m-wrap" class="mt-1.5 pl-5 opacity-45 transition-opacity">
+                    <div class="flex justify-between text-[10px] text-slate-600 mb-0.5">
+                      <span>Saydamlık</span>
+                      <span id="lbl-30m-opacity" class="font-semibold">75%</span>
+                    </div>
+                    <input type="range" id="rng-30m-opacity" min="0" max="100" value="75" class="eco-slider" />
+                  </div>
+                </div>
+
+                <label class="flex items-start gap-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100">
+                  <input type="checkbox" id="chk-facilities" class="accent-blue-600 rounded mt-0.5" />
+                  <div>
+                    <div class="font-semibold text-slate-800">300 m Okul ve Hastane Katmanı</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>Okul</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>Sağlık</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Dynamic Legend -->
+          <div id="map-legend" class="absolute bottom-6 right-3 z-[900] w-64 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-2.5">
+            <div id="legend-title" class="text-[11px] font-bold text-slate-800 mb-1.5">Gözlenen Yüzey Sıcaklığı (LST)</div>
+            <div id="legend-gradient" class="h-3 w-full rounded-full border border-slate-300"></div>
+            <div class="flex justify-between text-[10px] font-medium text-slate-600 mt-1">
+              <span id="legend-min">22 °C</span>
+              <span id="legend-mid">38 °C</span>
+              <span id="legend-max">54+ °C</span>
+            </div>
+            <div id="legend-30m-note" class="hidden mt-1.5 pt-1.5 border-t border-amber-200 text-[10px] text-amber-800 font-medium">
+              + 30 m istatistiksel keskinleştirme katmanı aktif
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Modül B (Diagnostic Panel) + Modül C (Scenario Simulator) -->
+      <aside class="panel-column w-[36%] bg-slate-50 panel-scroll overflow-y-auto p-3.5 space-y-3.5 min-h-0">
+
+        <!-- Modül B: Teşhis Paneli ("Neden Öncelikli / Neden Isınıyor?") -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Neden Öncelikli / Neden Isınıyor?</div>
+              <h2 id="diag-title" class="text-lg font-extrabold text-slate-900 leading-tight mt-0.5">Demetevler</h2>
+              <p id="diag-subtitle" class="text-xs text-slate-500">Yenimahalle • #1 Öncelik Sırası</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] text-slate-500 font-medium mb-0.5">Öncelik Puanı</div>
+              <span id="diag-priority-badge" class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-red-100 text-red-800 border-red-300">
+                0,77 / 1,00
+              </span>
+            </div>
+          </div>
+
+          <button id="btn-back-mahalle" class="hidden w-full py-1.5 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition text-left flex items-center justify-between">
+            <span>Seçili Hücre — Mahalle Geneline Dön</span>
+          </button>
+
+          <!-- Mini KPI Row -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-slate-500">ML Tahmin LST</div>
+              <div id="kpi-lst" class="text-sm font-bold text-slate-900">51,6 °C</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-slate-500">Kalibre Nüfus</div>
+              <div id="kpi-pop" class="text-sm font-bold text-slate-900">47.760 kişi</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-slate-500">0–14 / 65+ Oran</div>
+              <div id="kpi-vuln" class="text-sm font-bold text-slate-900">%28,5</div>
+            </div>
+          </div>
+
+          <!-- H / E / V Breakdown Progress Bars -->
+          <div class="space-y-2 pt-1">
+            <div class="text-[11px] font-bold text-slate-700">Öncelik Puanı Kırılımı (H / E / V)</div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-slate-600 font-medium">Isı Tehlikesi (<em>H</em> — %40)</span>
+                <span id="val-h" class="font-bold text-slate-900">0,94</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="bar-h" class="h-full bg-red-500 rounded-full transition-all duration-300" style="width:94%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-slate-600 font-medium">Maruziyet (<em>E</em> — %35)</span>
+                <span id="val-e" class="font-bold text-slate-900">0,66</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="bar-e" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width:66%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-slate-600 font-medium">Hassasiyet (<em>V</em> — %25)</span>
+                <span id="val-v" class="font-bold text-slate-900">0,67</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="bar-v" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:67%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHAP Göreli Pay Grafiği -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-slate-700">Yerel SHAP Yüzey Etken Payı</span>
+              <span id="diag-action" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
+                Serin Çatı / Serin Kaplama
+              </span>
+            </div>
+            <div id="shap-zero-note" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 mb-1.5">
+              Pozitif yüzey katkısı ≤ 0 (Bölgesel meteorolojik koşullar baskın).
+            </div>
+            <div class="h-24 w-full">
+              <canvas id="shapChart"></canvas>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-1 italic">
+              Pozitif yüzey SHAP katkıları arasındaki göreli paydır; doğrudan nedensellik göstermez.
+            </p>
+          </div>
+
+          <!-- Kritik Tesis Etiketi -->
+          <div id="diag-critical-badge" class="rounded-lg bg-orange-50 border border-orange-200 px-2.5 py-2 flex items-start gap-2">
+            <span class="w-2 h-2 rounded-full bg-orange-600 mt-1 shrink-0"></span>
+            <span id="diag-critical-text" class="text-xs font-semibold text-orange-950 leading-snug">
+              Kritik Tesis Yakınlığı (300 m): 16 Okul, 2 Sağlık Tesisi
+            </span>
+          </div>
+
+          <!-- 3 Cümlelik Karar Özeti & PDF Çıktısı -->
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Karar Özeti</div>
+            <p id="diag-summary-tr" class="text-xs text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <button id="btn-print-pdf" class="w-full py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-2">
+            <span>Mahalle Özet Raporunu İndir (PDF)</span>
+          </button>
+        </section>
+
+        <!-- Modül C: Etkileşimli Müdahale Senaryosu Karşılaştırma Motoru -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Müdahale Senaryosu Simülatörü</div>
+              <h3 class="text-sm font-extrabold text-slate-900">Birim Maliyet & Su Parametreleri</h3>
+            </div>
+            <button id="btn-reset-scenario" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
+              Varsayılana Sıfırla
+            </button>
+          </div>
+
+          <!-- 3 Sliders -->
+          <div class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-700 font-medium">Ağaçlandırma / Park Birim Maliyeti</span>
+                <span id="lbl-cost-agac" class="font-bold text-slate-900">1.200 TL/m²</span>
+              </div>
+              <input id="sl-cost-agac" type="range" min="500" max="3000" step="50" value="1200" class="eco-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-700 font-medium">Ağaçlandırma Yıllık Sulama İhtiyacı</span>
+                <span id="lbl-water-agac" class="font-bold text-slate-900">180 L/m²/yıl</span>
+              </div>
+              <input id="sl-water-agac" type="range" min="50" max="400" step="10" value="180" class="eco-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-700 font-medium">Serin Çatı / Serin Kaplama Maliyeti</span>
+                <span id="lbl-cost-serin" class="font-bold text-slate-900">650 TL/m²</span>
+              </div>
+              <input id="sl-cost-serin" type="range" min="250" max="1500" step="25" value="650" class="eco-slider" />
+            </div>
+          </div>
+
+          <!-- Yan Yana Karşılaştırma Tablosu -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="text-left px-2 py-1.5 border border-slate-200 font-bold">Ölçüt</th>
+                  <th class="text-right px-2 py-1.5 border border-slate-200 font-bold text-emerald-800">Ağaçlandırma / Park</th>
+                  <th class="text-right px-2 py-1.5 border border-slate-200 font-bold text-sky-800">Serin Çatı / Yüzey</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Ön Uygunluk Alanı (m²)</td>
+                  <td id="sc-alan-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-alan-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Erişilen Nüfus (kişi)</td>
+                  <td id="sc-pop-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-pop-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yeşil Alan Değişimi</td>
+                  <td id="sc-yesil-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-emerald-700">—</td>
+                  <td id="sc-yesil-serin" class="px-2 py-1.5 border border-slate-200 text-right font-medium text-slate-500">0 m²</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yaklaşık Maliyet (TL)</td>
+                  <td id="sc-mal-agac" class="px-2 py-1.5 border border-slate-200 text-right font-bold">—</td>
+                  <td id="sc-mal-serin" class="px-2 py-1.5 border border-slate-200 text-right font-bold">—</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yıllık Su İhtiyacı (L/yıl)</td>
+                  <td id="sc-su-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-amber-700">—</td>
+                  <td id="sc-su-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-emerald-700">0 L/yıl</td>
+                </tr>
+                <tr class="bg-teal-50/60">
+                  <td class="px-2 py-1.5 border border-slate-200 text-slate-800 font-semibold">1 Milyon TL Başına Erişilen Nüfus</td>
+                  <td id="sc-verim-agac" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900">—</td>
+                  <td id="sc-verim-serin" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-[10.5px] text-slate-500 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
+            Alanlar OSM tabanlı ön uygunluk tahminidir; kesin °C sıcaklık düşüşü iddia edilmez.
+          </p>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- Modül D: Sabit Bilimsel Alt Bilgi (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 px-3 lg:px-5 py-1.5 text-[11px] flex items-center justify-between gap-2 shrink-0">
+      <span class="truncate">
+        Veri Dönemi: 2023–2026 Yaz | Kaynaklar: USGS Landsat 8/9, Copernicus Sentinel-2 &amp; ERA5, WorldPop, TÜİK ADNKS, © OpenStreetMap contributors (ODbL)
+      </span>
+      <span class="text-slate-400 shrink-0 hidden md:inline">GAZİ AiTECH 2026 — EcoPulse MVP</span>
+    </footer>
+  </div>
+
+  <!-- Modül D: "Yöntem & Sınırlar" Modalı -->
+  <div id="method-modal" class="hidden fixed inset-0 z-[1500] bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Yöntem, Doğrulama Metrikleri &amp; Bilimsel Sınırlar</h3>
+          <p class="text-xs text-slate-300">Veri Sızıntısız Modeller, 30 m İstatistiksel Keskinleştirme &amp; ±0,10 Ağırlık Duyarlılığı</p>
+        </div>
+        <button id="btn-close-modal" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Kapat ✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- 1. Temporal Holdout -->
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1.5">1. Gizli Gün Doğrulaması (Temporal Holdout — LR vs. RF vs. XGBoost)</h4>
+          <p class="text-xs text-slate-600 mb-2">
+            Landsat spektral bantları eğitimden tamamen çıkarılmış, yalnızca Sentinel-2 (NDVI/NDBI) ve saatlik ERA5 girdileri kullanılmıştır.
+            Seçilen 3 yaz günü (<code>2024-07-16</code>, <code>2025-08-04</code>, <code>2026-07-22</code>) eğitim setinden tamamen gizlenmiştir.
+          </p>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-3 py-2 text-left border-b border-slate-200">Model</th>
+                  <th class="px-3 py-2 text-right border-b border-slate-200">MAE</th>
+                  <th class="px-3 py-2 text-right border-b border-slate-200">RMSE</th>
+                  <th class="px-3 py-2 text-right border-b border-slate-200">R²</th>
+                  <th class="px-3 py-2 text-right border-b border-slate-200">MAE Azaltımı</th>
+                </tr>
+              </thead>
+              <tbody id="modal-validation-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Spatial Block CV + Stress + Downscaling -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-slate-200 rounded-lg p-3 bg-slate-50">
+            <h4 class="font-bold text-slate-900 text-xs mb-1.5">2. Coğrafi Blok Doğrulaması (Spatial Block CV)</h4>
+            <p class="text-[11px] text-slate-600 mb-2">4 mahalle arası 500 m tampon izolasyonu ile 0 hücre sızıntısı (<code>cell_leakage_detected: false</code>) doğrulanmıştır.</p>
+            <table class="w-full text-xs bg-white rounded border border-slate-200">
+              <thead class="bg-slate-100">
+                <tr>
+                  <th class="px-2.5 py-1.5 text-left border-b">Model</th>
+                  <th class="px-2.5 py-1.5 text-right border-b">MAE</th>
+                  <th class="px-2.5 py-1.5 text-right border-b">RMSE</th>
+                  <th class="px-2.5 py-1.5 text-right border-b">R²</th>
+                </tr>
+              </thead>
+              <tbody id="modal-spatial-body"></tbody>
+            </table>
+          </div>
+
+          <div class="space-y-3">
+            <div class="border border-slate-200 rounded-lg p-3 bg-slate-50">
+              <h4 class="font-bold text-slate-900 text-xs mb-1.5">3. Sıcak Hava Dalgası Stres Testi</h4>
+              <div id="modal-stress-summary"></div>
+            </div>
+            <div class="border border-slate-200 rounded-lg p-3 bg-slate-50">
+              <h4 class="font-bold text-slate-900 text-xs mb-1.5">4. 30 m Kalıntı Korumalı Keskinleştirme</h4>
+              <div id="modal-downscale-summary"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Weight Sensitivity Table -->
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1.5">5. ±0,10 Öncelik Ağırlığı Duyarlılık Analizi (Baz: 0,40 H + 0,35 E + 0,25 V)</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-2.5 py-1.5 text-left border-b border-slate-200">Senaryo</th>
+                  <th class="px-2.5 py-1.5 text-center border-b border-slate-200">1. Mahalle</th>
+                  <th class="px-2.5 py-1.5 text-center border-b border-slate-200">Spearman ρ</th>
+                  <th class="px-2.5 py-1.5 text-left border-b border-slate-200">Tam Sıralama</th>
+                </tr>
+              </thead>
+              <tbody id="modal-sensitivity-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="btn-close-modal-footer" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Single-Page Print Layout Container -->
+  <div id="print-report"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/warnings.js"></script>
+  <script src="js/scenario.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

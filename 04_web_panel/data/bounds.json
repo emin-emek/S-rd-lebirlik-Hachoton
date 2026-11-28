@@ -1,0 +1,19 @@
+{
+  "bounds": [
+    [
+      39.866577,
+      32.672033
+    ],
+    [
+      39.98863,
+      32.900614
+    ]
+  ],
+  "crs": "EPSG:4326",
+  "source_raster": "lst_downscaled_30m.tif",
+  "source_crs": "EPSG:32636",
+  "resolution_m": 30.0,
+  "min_temp_c": 22.53,
+  "max_temp_c": 57.9,
+  "reference_date": "2024-07-16"
+}

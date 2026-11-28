@@ -1,0 +1,3168 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_663571868",
+        "name": "İlk Umut Tıp Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.718272,
+          39.964729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_709070813",
+        "name": "Abidinpaşa Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.894245,
+          39.927377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_2285610500",
+        "name": "Kids Aloud Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.701782,
+          39.885224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_3889707668",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.815342,
+          39.971757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_4344334890",
+        "name": "Şafaktepe Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.887897,
+          39.938359
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_5065584156",
+        "name": "Medisun Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.710506,
+          39.890819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_6339274023",
+        "name": "Minik Yıldız Montessori Anaokulu Kreş",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.6938,
+          39.896071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_7364917211",
+        "name": "Halk Sağlığı Genel Müdürlüğü Ulusal Viroloji Referans Laboratuvarları",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.860147,
+          39.927442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_8147891777",
+        "name": "Hacettepe Üniversitesi Hastaneleri",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.862409,
+          39.930688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_8825938837",
+        "name": "Yenimahalle 6 Nolu Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.799101,
+          39.984694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_12365066162",
+        "name": "Meta Hair Protez Saç Kliniği",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.785076,
+          39.969299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_12505370334",
+        "name": "Doğa Koleji Ankara Batıkent Kampüsü",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.709114,
+          39.965481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_12919400705",
+        "name": "Özel Ceren Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.816804,
+          39.969093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_13330128002",
+        "name": "Özel Atagen Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.817159,
+          39.960028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "node_13681275211",
+        "name": "Mustafa Kemal Akademi Okulları",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.818948,
+          39.964431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_37726001",
+        "name": "Şehit Özkan Özendi Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.707588,
+          39.977284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_37742990",
+        "name": "Kardelen Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.714341,
+          39.975348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_37743513",
+        "name": "Batıkent Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.724144,
+          39.966885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_51783693",
+        "name": "Celal Yardımcı Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.710996,
+          39.980653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56696064",
+        "name": "29 Ekim Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.887678,
+          39.930425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56696066",
+        "name": "Başkent Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.888123,
+          39.930969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56696528",
+        "name": "Ortatepe İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.89449,
+          39.930889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56697022",
+        "name": "Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.883689,
+          39.933331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56735036",
+        "name": "Abidinpaşa Endüstri Meslek Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891602,
+          39.927149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_56737686",
+        "name": "Abidinpaşa İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.888031,
+          39.928645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_58102770",
+        "name": "Prof. Dr. Mehmet Sağlam Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.709883,
+          39.965413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_58254697",
+        "name": "Ahmet Hamdi Tanpınar İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.705122,
+          39.959232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_58255239",
+        "name": "Ergazi İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.714602,
+          39.955935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_150199010",
+        "name": "Mimar Sinan İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.794049,
+          39.959114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_220515758",
+        "name": "Ertuğrul Gazi İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.881826,
+          39.928582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_222270145",
+        "name": "Özel Ata Grup Tıp Merkezi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.688915,
+          39.873278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_232382998",
+        "name": "İsmail Erez İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.791549,
+          39.963387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_232382999",
+        "name": "Demetevler İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.789753,
+          39.963232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_310787378",
+        "name": "Kent Koop İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.724608,
+          39.964977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_310788388",
+        "name": "Batıkent Şehit Erdal Çetin Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.724255,
+          39.95953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_326158879",
+        "name": "Gürçağ Okulları",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.69913,
+          39.890584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_326162965",
+        "name": "Barbaros İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.814872,
+          39.965175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_344327123",
+        "name": "Kürşat Bey İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.701651,
+          39.975048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_349521970",
+        "name": "Türk Telekom Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.704482,
+          39.897562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_362967951",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.787319,
+          39.979381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_363072750",
+        "name": "Yahya Çavuş İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.726449,
+          39.975794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_363074360",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.797123,
+          39.975815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_363091624",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.868045,
+          39.941824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_383938668",
+        "name": "Büyükelçi Nazım Belger Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891102,
+          39.930717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_385118910",
+        "name": "Cebeci Kız Meslek Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891296,
+          39.936197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_385642257",
+        "name": "İsmail Enderuni Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.814426,
+          39.984325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_385642380",
+        "name": "Yunus Emre İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.812914,
+          39.969867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_385642422",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.808494,
+          39.970581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_387217824",
+        "name": "Ankara Eğitim Ve Araştırma Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.875831,
+          39.936877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_389353963",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.801345,
+          39.978385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_389353966",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.794683,
+          39.980819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_389353971",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.800176,
+          39.982237
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_392360347",
+        "name": "Mehmet Akif Ersoy İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.81063,
+          39.977028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_393305187",
+        "name": "Haydar Aliyev İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.736583,
+          39.95924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_395300338",
+        "name": "İstiklal İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.703764,
+          39.968669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405068611",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.788515,
+          39.971989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405070908",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.790536,
+          39.972126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405070910",
+        "name": "Sağlık Ocağı",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.78925,
+          39.973333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405074754",
+        "name": "Sağlık Ocağı",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.816646,
+          39.974829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405081097",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.81587,
+          39.98082
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405081098",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.816899,
+          39.98413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_405594512",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.793547,
+          39.965071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_406545284",
+        "name": "Kaletepe Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.789961,
+          39.981705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_412000081",
+        "name": "Yenimahalle Atatürk Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.818538,
+          39.963767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_412000082",
+        "name": "Yahya Kemal Beyatlı Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.818782,
+          39.962985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_419000850",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.704235,
+          39.899529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_421299638",
+        "name": "Kurtuluş Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.868138,
+          39.927238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_421299655",
+        "name": "Tevfik İleri Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.86691,
+          39.926832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_422181524",
+        "name": "Çankaya 6 Nolu Aile Sağlık Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.866558,
+          39.926134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_422206485",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.893528,
+          39.923566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_423282132",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891744,
+          39.948144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_425622572",
+        "name": "Şehit Fatih Erdoğan İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.816156,
+          39.978397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_425742621",
+        "name": "Abdi İpekçi İlk Öğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.794901,
+          39.968194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_426107126",
+        "name": "Yunus Emre Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.812636,
+          39.969119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_426956462",
+        "name": "Zehra Önder İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.804652,
+          39.971722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_426965565",
+        "name": "80. Yıl Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.80453,
+          39.970757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_427001422",
+        "name": "Şehit Kubilay İlk Öğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.80176,
+          39.966421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_427001424",
+        "name": "Halide Edip Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.803953,
+          39.964418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_427001430",
+        "name": "İsimsiz Sağlık Tesisi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.800569,
+          39.963662
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_429063921",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.786972,
+          39.970898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_429674480",
+        "name": "Sağlık Ocağı",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.706159,
+          39.978734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_432119387",
+        "name": "Ahmet Hızal İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.886419,
+          39.924997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_432362122",
+        "name": "Dr. Emre Demir Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.888416,
+          39.927077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433238239",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.874785,
+          39.933778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433257516",
+        "name": "Gülveren İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.895038,
+          39.942214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433781910",
+        "name": "Ata Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.881874,
+          39.940657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433798153",
+        "name": "Cumhuriyet Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891545,
+          39.939826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433816904",
+        "name": "Şafaktepe İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.888055,
+          39.937844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_433819793",
+        "name": "Şehitlik Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.891479,
+          39.934453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_435142755",
+        "name": "Demirlibahçe İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.880396,
+          39.935243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436345100",
+        "name": "Gazi Osman Paşa İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.81606,
+          39.958707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436345106",
+        "name": "Fatih İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": [
+          1
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.806677,
+          39.966916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436347108",
+        "name": "Mustafa Kemal Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.814265,
+          39.960437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436347109",
+        "name": "Zeynep - Salih Alp Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.81511,
+          39.959745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436347110",
+        "name": "Yenimahalle Şehit Mehmet Şengül Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.812904,
+          39.96118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436512582",
+        "name": "Gülveren Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.893524,
+          39.947279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436826667",
+        "name": "Cebeci Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.869889,
+          39.933871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_436826675",
+        "name": "Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.868768,
+          39.932417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_437755672",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.793174,
+          39.98464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_437911814",
+        "name": "Yenidoğan Niyazi Karabey Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.875912,
+          39.948809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_444532948",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.787079,
+          39.965616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_446999753",
+        "name": "Göktürk İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.695286,
+          39.894279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_446999754",
+        "name": "Ümitköy Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.698585,
+          39.896266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_446999758",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.707647,
+          39.890166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_456766282",
+        "name": "Polis Amca Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.874262,
+          39.946658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_459287661",
+        "name": "Ayten-Şaban Diri İlköğretim Okulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.720538,
+          39.891037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_459287665",
+        "name": "Hacı Sadri Baday Koleji",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.69292,
+          39.875817
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_460461792",
+        "name": "1 Nolu Açs Ve Aile Planlama Merkez",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.788786,
+          39.963463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_460464341",
+        "name": "Şehit Hakan Ünver İmam Hatip Ortaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.787622,
+          39.962168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_460500988",
+        "name": "Özel Ankara Aziziye Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.787147,
+          39.966297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_461381175",
+        "name": "Refika Aksoy İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.721963,
+          39.973308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_464055155",
+        "name": "Türkiye Noterler Birliği İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.708211,
+          39.893135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_464058128",
+        "name": "Beysukent Koleji",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.706581,
+          39.883685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_504133284",
+        "name": "Medical Park Ankara Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.709498,
+          39.966557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_658227843",
+        "name": "Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.733728,
+          39.973532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_658968420",
+        "name": "Onkoloji Hastanesi Ahmet Andiçen Kampüsü",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.862816,
+          39.923304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_664765791",
+        "name": "Final Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.894739,
+          39.935061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_672425488",
+        "name": "Batıkent 2 No'lu Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.722022,
+          39.967278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_673989887",
+        "name": "Özel Süleymaniye İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.729256,
+          39.964898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_682230618",
+        "name": "Yenimahalle Fen Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.735122,
+          39.963838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_697572440",
+        "name": "Şehit Semih Özcan Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.73423,
+          39.964891
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_697572441",
+        "name": "Afşin Bey İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.734164,
+          39.964271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_697572442",
+        "name": "Batıkent Kız Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.735113,
+          39.964571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_708804499",
+        "name": "Batıkent Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.733637,
+          39.957325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_722582459",
+        "name": "Onur Koleji",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.722262,
+          39.955087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_858233999",
+        "name": "Yenimahalle Pamuklar Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.807864,
+          39.984137
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_875361613",
+        "name": "Hacettepe Üniversitesi Hastanesi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.863952,
+          39.931281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1036977604",
+        "name": "Batı Koleji",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.725774,
+          39.960606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1036977606",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.725443,
+          39.959893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1111528250",
+        "name": "Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.710969,
+          39.966963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1146816905",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.710489,
+          39.956979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1157896699",
+        "name": "Süheyl Ünver Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.880803,
+          39.923218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1157897290",
+        "name": "50. Yıl Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.882527,
+          39.922562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1172350079",
+        "name": "Şehit Harun Parlak İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.784512,
+          39.965237
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1269288201",
+        "name": "Altındağ Anafartalar Mesleki ve Teknik Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.860213,
+          39.936039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1300236986",
+        "name": "Aselsan Mesleki Teknik Ve Anadolu Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.70277,
+          39.968618
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1301290834",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 1,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.784167,
+          39.980841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1313174795",
+        "name": "Cumhuriyet İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.868514,
+          39.936242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1314061032",
+        "name": "Yenimahalle Belediyesi Kemal Baytaş Kreş ve Gündüz Bakımevi",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.737735,
+          39.982498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1336637271",
+        "name": "Yeni Batı Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.703267,
+          39.967312
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1352852647",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.860642,
+          39.934622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1352883624",
+        "name": "Ulus İlk Meclis Anadolu İmam Hatip Orta Okulu ve Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.859863,
+          39.937784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1361061216",
+        "name": "Ostim OSB Teknik Koleji",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.736938,
+          39.982155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1366187725",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.878016,
+          39.92115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1366965156",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.882009,
+          39.94278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1366965159",
+        "name": "Aktaş Atatürk Mesleki ve Endüstri Meslek Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.881786,
+          39.944182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1376321139",
+        "name": "Dr. Selahattin Şahan Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.731545,
+          39.972069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1376321140",
+        "name": "Batıkent İlkyerleşim Anaokulu",
+        "amenity": "kindergarten",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": [
+          3
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.731613,
+          39.971768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1376897363",
+        "name": "Batıkent 7 Nolu Aile Sağlığı Merkezi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.718387,
+          39.959233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1380835762",
+        "name": "İsimsiz Sağlık Tesisi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.698626,
+          39.885496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1445758106",
+        "name": "Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi",
+        "amenity": "hospital",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.882477,
+          39.935048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1445758107",
+        "name": "Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi",
+        "amenity": "clinic",
+        "type": "saglik",
+        "category_label": "Sağlık Tesisi",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.884255,
+          39.935191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1465415477",
+        "name": "Yeni Hayat İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": [
+          2
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.8655,
+          39.937972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1504467294",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": [
+          4
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.697827,
+          39.878902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1547881082",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 3,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.704882,
+          39.958643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1568563872",
+        "name": "İsimsiz Okul/Anaokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.695042,
+          39.899219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "way_1568787828",
+        "name": "Millî Eğitim Vakfı Koleji Özel Ankara Okulları",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.687048,
+          39.897778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "relation_10603233",
+        "name": "Ankara Güzel Sanatlar Lisesi",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 4,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.72085,
+          39.873776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "relation_15655726",
+        "name": "Fatma-Yaşar Önen İlkokulu",
+        "amenity": "school",
+        "type": "okul",
+        "category_label": "Okul / Eğitim",
+        "mahalle_id": 2,
+        "core_300m_mahalle_ids": []
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.881607,
+          39.923516
+        ]
+      }
+    }
+  ]
+}

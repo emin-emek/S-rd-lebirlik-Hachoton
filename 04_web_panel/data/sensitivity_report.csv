@@ -1,0 +1,8 @@
+﻿scenario,w_H,w_E,w_V,top1_mahalle,top1_stable,spearman_rho,full_ranking
+Baz (0.40 / 0.35 / 0.25),0.4,0.35,0.25,Demetevler,True,1.0,Demetevler (0.7724) > Cebeci (0.5804) > Yenibatı (0.3314) > Koru (0.1384)
+H +0.10 (0.50/0.29/0.21),0.5,0.2917,0.2083,Demetevler,True,1.0,Demetevler (0.8001) > Cebeci (0.5835) > Yenibatı (0.3400) > Koru (0.1247)
+H -0.10 (0.30/0.41/0.29),0.3,0.4083,0.2917,Demetevler,True,1.0,Demetevler (0.7447) > Cebeci (0.5774) > Yenibatı (0.3228) > Koru (0.1522)
+E +0.10 (0.34/0.45/0.21),0.3385,0.45,0.2115,Demetevler,True,1.0,Demetevler (0.7549) > Cebeci (0.5782) > Yenibatı (0.3259) > Koru (0.1469)
+E -0.10 (0.46/0.25/0.29),0.4615,0.25,0.2885,Demetevler,True,1.0,Demetevler (0.7899) > Cebeci (0.5827) > Yenibatı (0.3369) > Koru (0.1300)
+V +0.10 (0.35/0.30/0.35),0.3467,0.3033,0.35,Demetevler,True,1.0,Demetevler (0.7582) > Cebeci (0.5792) > Yenibatı (0.3271) > Koru (0.1458)
+V -0.10 (0.45/0.40/0.15),0.4533,0.3967,0.15,Demetevler,True,1.0,Demetevler (0.7866) > Cebeci (0.5816) > Yenibatı (0.3357) > Koru (0.1311)

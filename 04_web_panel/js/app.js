@@ -1,0 +1,149 @@
+/**
+ * EcoPulse App Coordinator — Loads static data & wires Map, Panel, Scenario & Warnings
+ */
+
+(async function bootstrapEcoPulse() {
+  const loadingEl = document.getElementById("loading-overlay");
+
+  function parseCsv(text) {
+    const lines = text.trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+    const headers = splitCsvLine(lines[0]);
+    return lines.slice(1).map((line) => {
+      const cols = splitCsvLine(line);
+      const obj = {};
+      headers.forEach((h, i) => {
+        obj[h] = cols[i] ?? "";
+      });
+      return obj;
+    });
+  }
+
+  function splitCsvLine(line) {
+    const result = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        inQuotes = !inQuotes;
+      } else if (ch === "," && !inQuotes) {
+        result.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    result.push(cur.trim());
+    return result;
+  }
+
+  try {
+    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes] = await Promise.all([
+      fetch("data/ankara_final_100m.geojson"),
+      fetch("data/pilot_mahalleler.geojson"),
+      fetch("data/mahalle_senaryo_ozet.json"),
+      fetch("data/kritik_tesisler.geojson"),
+      fetch("data/bounds.json"),
+      fetch("data/validation_metrics.json"),
+      fetch("data/sensitivity_report.csv")
+    ]);
+
+    if (!gridRes.ok || !summaryRes.ok) {
+      throw new Error("Veri dosyaları yüklenemedi. Lütfen uygulamayı bir web sunucusu (Live Server) üzerinden açın.");
+    }
+
+    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText] =
+      await Promise.all([
+        gridRes.json(),
+        pilotRes.ok ? pilotRes.json() : null,
+        summaryRes.json(),
+        facRes.ok ? facRes.json() : null,
+        boundsRes.ok ? boundsRes.json() : null,
+        valRes.ok ? valRes.json() : null,
+        sensRes.ok ? sensRes.text() : ""
+      ]);
+
+    const sensitivityRows = sensText ? parseCsv(sensText) : (summaryData.sensitivity_summary || []);
+    const byCode = summaryData.by_code || {};
+
+    // Initialize Modules
+    EcoWarnings.init(validationMetrics, sensitivityRows);
+    EcoScenario.init();
+    EcoPanel.init((mahalleCode) => {
+      selectMahalle(mahalleCode, false);
+    });
+
+    function selectMahalle(mahalleCode, doFly = true) {
+      EcoMap.clearCellSelection();
+      if (doFly) EcoMap.flyToMahalle(mahalleCode);
+
+      if (mahalleCode === "ALL") {
+        // Highlight "Tümü" button, keep current or Demetevler in panel
+        highlightNavBtn("ALL");
+        return;
+      }
+
+      const m = byCode[mahalleCode];
+      if (m) {
+        highlightNavBtn(mahalleCode);
+        EcoPanel.renderMahalle(m);
+        EcoScenario.setMahalle(m);
+      }
+    }
+
+    function highlightNavBtn(code) {
+      document.querySelectorAll("[data-mahalle-btn]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-mahalle-btn") === code;
+        btn.classList.toggle("bg-teal-600", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("border-teal-500", isActive);
+        btn.classList.toggle("bg-slate-800", !isActive);
+        btn.classList.toggle("text-slate-200", !isActive);
+        btn.classList.toggle("border-slate-700", !isActive);
+      });
+    }
+
+    // Bind Top-Bar Pilot Neighborhood Shortcut Buttons
+    document.querySelectorAll("[data-mahalle-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.getAttribute("data-mahalle-btn");
+        selectMahalle(code, true);
+      });
+    });
+
+    // Initialize Map
+    EcoMap.init({
+      gridGeoJson,
+      pilotGeoJson,
+      facilitiesGeoJson,
+      bounds30m,
+      onSelect: ({ mode, cell, mahalleCode }) => {
+        const m = byCode[mahalleCode] || byCode.M01;
+        if (mode === "cell" && cell) {
+          highlightNavBtn(mahalleCode);
+          EcoPanel.renderCell(cell, m);
+          EcoScenario.setMahalle(m);
+        }
+      }
+    });
+
+    // Default startup selection: highest-risk pilot neighborhood (Demetevler / M01)
+    selectMahalle("M01", false);
+
+    if (loadingEl) {
+      loadingEl.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => loadingEl.remove(), 300);
+    }
+  } catch (err) {
+    console.error("EcoPulse başlatma hatası:", err);
+    if (loadingEl) {
+      loadingEl.innerHTML = `
+        <div class="bg-white border border-red-300 rounded-xl p-6 max-w-md text-center shadow-lg">
+          <div class="text-red-600 font-bold text-base mb-2">Veri Yükleme Hatası</div>
+          <p class="text-slate-600 text-sm">${err.message}</p>
+        </div>
+      `;
+    }
+  }
+})();
