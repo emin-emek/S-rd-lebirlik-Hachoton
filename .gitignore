@@ -1,0 +1,20 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Modül 2 geçici raster kopyaları (Kök dizindeki lst_downscaled_30m.tif korunur, outputs içindeki çift kopya hariç tutulabilir)
+outputs/lst_downscaled_30m.tif

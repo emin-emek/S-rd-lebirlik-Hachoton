@@ -1,0 +1,22 @@
+{
+    "output_file": "lst_downscaled_30m.tif",
+    "scientific_label": "Yüksek çözünürlüklü yüzey göstergeleriyle istatistiksel olarak keskinleştirilmiş sıcaklık tahmini (Gerçek 30m termal sensör ölçümü değildir)",
+    "model_used": "XGBoost",
+    "reference_date": "2024-07-16",
+    "raster_meta": {
+        "width": 650,
+        "height": 450,
+        "crs": "EPSG:32636",
+        "resolution_m": 30.0,
+        "min_temp_c": 22.53368877029419,
+        "max_temp_c": 57.89533511352539,
+        "mean_temp_c": 39.661158983496236
+    },
+    "consistency_check": {
+        "sampled_cells": 2576,
+        "mae_vs_observed_100m": 1.8359,
+        "correlation_vs_observed_100m": 0.9462,
+        "correlation_vs_predicted_100m": 0.9096,
+        "status": "PASSED (Yüksek Mekânsal ve Termal Tutarlılık)"
+    }
+}

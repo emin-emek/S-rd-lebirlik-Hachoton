@@ -1,0 +1,195 @@
+{
+    "metadata": {
+        "features": [
+            "ndvi_100m",
+            "ndbi_100m",
+            "era5_t2m_c",
+            "era5_rh_pct",
+            "era5_wind_speed_ms",
+            "era5_ssrd_wm2"
+        ],
+        "target": "lst_celsius",
+        "total_rows": 46368,
+        "leakage_protection": {
+            "landsat_in_features": false,
+            "temporal_holdout_leakage": false,
+            "spatial_cell_leakage": false
+        }
+    },
+    "temporal_holdout_evaluation": {
+        "split_info": {
+            "strategy": "Temporal Holdout (Leave-Dates-Out)",
+            "holdout_dates": [
+                "2024-07-16",
+                "2025-08-04",
+                "2026-07-22"
+            ],
+            "train_dates_count": 15,
+            "test_dates_count": 3,
+            "train_rows": 38640,
+            "test_rows": 7728,
+            "date_leakage_detected": false,
+            "date_overlap": []
+        },
+        "metrics": {
+            "LinearRegression": {
+                "MAE": 1.5488,
+                "RMSE": 1.9479,
+                "R2": 0.9301,
+                "MAE_Reduction_%": 0.0,
+                "RMSE_Reduction_%": 0.0,
+                "Meets_Target_15_20%": false
+            },
+            "RandomForest": {
+                "MAE": 1.1979,
+                "RMSE": 1.6237,
+                "R2": 0.9514,
+                "MAE_Reduction_%": 22.66,
+                "RMSE_Reduction_%": 16.64,
+                "Meets_Target_15_20%": true
+            },
+            "XGBoost": {
+                "MAE": 1.2118,
+                "RMSE": 1.6278,
+                "R2": 0.9512,
+                "MAE_Reduction_%": 21.76,
+                "RMSE_Reduction_%": 16.43,
+                "Meets_Target_15_20%": true
+            }
+        }
+    },
+    "spatial_block_evaluation": {
+        "folds": [
+            {
+                "fold_info": {
+                    "test_mahalle_id": 1,
+                    "train_rows": 12978,
+                    "test_rows": 11250,
+                    "cell_leakage_detected": false,
+                    "cell_overlap_count": 0
+                },
+                "metrics": {
+                    "LinearRegression": {
+                        "MAE": 1.9309,
+                        "RMSE": 2.3177,
+                        "R2": 0.8157
+                    },
+                    "RandomForest": {
+                        "MAE": 2.9557,
+                        "RMSE": 4.1642,
+                        "R2": 0.4049
+                    },
+                    "XGBoost": {
+                        "MAE": 2.7881,
+                        "RMSE": 3.7758,
+                        "R2": 0.5108
+                    }
+                }
+            },
+            {
+                "fold_info": {
+                    "test_mahalle_id": 2,
+                    "train_rows": 12978,
+                    "test_rows": 11250,
+                    "cell_leakage_detected": false,
+                    "cell_overlap_count": 0
+                },
+                "metrics": {
+                    "LinearRegression": {
+                        "MAE": 2.3024,
+                        "RMSE": 2.7588,
+                        "R2": 0.5849
+                    },
+                    "RandomForest": {
+                        "MAE": 3.1207,
+                        "RMSE": 3.8352,
+                        "R2": 0.1978
+                    },
+                    "XGBoost": {
+                        "MAE": 2.5368,
+                        "RMSE": 3.2535,
+                        "R2": 0.4227
+                    }
+                }
+            },
+            {
+                "fold_info": {
+                    "test_mahalle_id": 3,
+                    "train_rows": 12708,
+                    "test_rows": 11700,
+                    "cell_leakage_detected": false,
+                    "cell_overlap_count": 0
+                },
+                "metrics": {
+                    "LinearRegression": {
+                        "MAE": 3.5505,
+                        "RMSE": 3.9622,
+                        "R2": -0.0092
+                    },
+                    "RandomForest": {
+                        "MAE": 4.6655,
+                        "RMSE": 5.0082,
+                        "R2": -0.6124
+                    },
+                    "XGBoost": {
+                        "MAE": 4.3727,
+                        "RMSE": 4.803,
+                        "R2": -0.483
+                    }
+                }
+            },
+            {
+                "fold_info": {
+                    "test_mahalle_id": 4,
+                    "train_rows": 12420,
+                    "test_rows": 12168,
+                    "cell_leakage_detected": false,
+                    "cell_overlap_count": 0
+                },
+                "metrics": {
+                    "LinearRegression": {
+                        "MAE": 2.885,
+                        "RMSE": 3.6813,
+                        "R2": -0.2809
+                    },
+                    "RandomForest": {
+                        "MAE": 4.981,
+                        "RMSE": 5.5341,
+                        "R2": -1.8946
+                    },
+                    "XGBoost": {
+                        "MAE": 4.5917,
+                        "RMSE": 5.0725,
+                        "R2": -1.4319
+                    }
+                }
+            }
+        ],
+        "average_metrics": {
+            "LinearRegression": {
+                "MAE": 2.6672,
+                "RMSE": 3.18,
+                "R2": 0.2776,
+                "MAE_Reduction_%": 0.0,
+                "RMSE_Reduction_%": 0.0,
+                "Meets_Target_15_20%": false
+            },
+            "RandomForest": {
+                "MAE": 3.9307,
+                "RMSE": 4.6354,
+                "R2": -0.4761,
+                "MAE_Reduction_%": -47.37,
+                "RMSE_Reduction_%": -45.77,
+                "Meets_Target_15_20%": false
+            },
+            "XGBoost": {
+                "MAE": 3.5723,
+                "RMSE": 4.2262,
+                "R2": -0.2453,
+                "MAE_Reduction_%": -33.93,
+                "RMSE_Reduction_%": -32.9,
+                "Meets_Target_15_20%": false
+            }
+        }
+    }
+}
