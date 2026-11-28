@@ -193,7 +193,7 @@
         "saglik": 2
       },
       "suggested_action": "Serin Çatı / Serin Kaplama",
-      "summary_tr": "Demetevler'de yüksek yüzey sıcaklığı (ortalama 51,6 °C tahmin), yapılaşma yoğunluğu (NDBI) ile ilişkili pozitif yüzey katkısının göreli olarak baskın olduğu (r_NDBI ≈ %60–65) bir örüntü göstermektedir. Yüksek nüfus maruziyeti (47.760 kişi) ve çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) nedeniyle ön değerlendirmede 1. öncelikli mahalledir. Kurak dönem sulama kısıtı ve dar açık alan stoku gözetildiğinde serin çatı/yüzey uygulamaları sıfır su ihtiyacı ve birim bütçe başına erişilen nüfus açısından öne çıkmaktadır.",
+      "summary_tr": "Demetevler'de yüksek yüzey sıcaklığı (ortalama 51,6 °C tahmin), yapılaşma yoğunluğu (NDBI) ile ilişkili pozitif yüzey katkısının baskın olduğu (r_NDBI = %61,4) bir örüntü göstermektedir. Yüksek nüfus maruziyeti (47.760 kişi) ve çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) nedeniyle ön değerlendirmede 1. öncelikli mahalledir. Kurak dönem sulama kısıtı ve dar açık alan stoku gözetildiğinde Serin Çatı / Serin Kaplama uygulamaları sıfır su ihtiyacı ve birim bütçe başına erişilen nüfus açısından öne çıkmaktadır.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 110060.6,
@@ -267,7 +267,7 @@
         "saglik": 8
       },
       "suggested_action": "Serin Çatı / Serin Kaplama",
-      "summary_tr": "Cebeci'de yüzey ısınması yoğun yapılaşma katkısı (%52–55) ile bitki örtüsü eksikliği (%45–48) arasında dengeli ancak yüksek yoğunluklu bir karma profil sergilemektedir. Yüksek nüfus (41.052 kişi) ve üniversite/hastane/okul kümelenmesi (16 okul, 8 sağlık tesisi) sebebiyle 2. öncelikli grupta yer almaktadır. Mevcut yapı stokunda serin çatı/kaplama ve uygun cadde/park boşluklarında kurakçıl ağaçlandırmayı birleştiren Karma Müdahale Paketi önerilmektedir.",
+      "summary_tr": "Cebeci'de çekirdek hücrelerde yapılaşma yoğunluğu (NDBI) katkısı göreli olarak baskın olup (r_NDBI = %62,7, r_NDVI = %37,3), baskın önerilen müdahale sınıfı Serin Çatı / Serin Kaplama'dır. Yüksek nüfus (41.052 kişi) ve yoğun okul/hastane kümelenmesi (16 okul, 8 sağlık tesisi) sebebiyle 2. öncelikli grupta yer almaktadır. Yapı yüzeylerinde serin çatı/kaplama önceliklendirilirken, uygun kamusal açık alan ceplerinde (118.663 m²) kurakçıl ağaçlandırma destekleyici seçenek olarak değerlendirilebilir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 118663.3,
@@ -341,7 +341,7 @@
         "saglik": 4
       },
       "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
-      "summary_tr": "Yenibatı (Batıkent) planlı banliyö dokusu ve görece geniş kamusal açık alanları (268.082 m²) sayesinde merkez ilçelere kıyasla daha düşük ısı tehlikesi ve öncelik puanı (0,33) göstermektedir. Yüzey SHAP katkılarının büyük bölümünde yerel yüzey bileşenlerinden çok genel meteorolojik koşullar etkili olmakla birlikte, yüksek yoğunluklu alt ceplerde hedefli müdahale fırsatları bulunmaktadır. Kurakçıl ağaçlandırma ve seçili otopark/çatı yüzeylerinde serin kaplama uygulamaları saha incelemesiyle birlikte değerlendirilebilir.",
+      "summary_tr": "Yenibatı (Batıkent) planlı banliyö dokusu ve geniş kamusal açık alanları (268.082 m²) sayesinde merkez ilçelere kıyasla daha düşük ısı tehlikesi ve öncelik puanı (0,33) göstermektedir. Çekirdek hücrelerin %72,5'inde (174/240) pozitif yüzey SHAP katkısı ≤ 0 olduğundan mahalle genelinde Bölgesel Isı Dalgası / Acil Durum Uyarısı öne çıkmakta; pozitif yüzey katkısı gösteren 66 hücre ise ağaçlandırma ve serin kaplama arasında %50–%50 dengelenmektedir. Fiziksel müdahaleler yalnızca bu sıcak alt ceplere hedeflenmeli ve saha incelemesiyle teyit edilmelidir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 268082.4,
@@ -413,7 +413,7 @@
         "saglik": 2
       },
       "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
-      "summary_tr": "Koru (Çayyolu), yüksek bitki örtüsü indeksi (NDVI) ve düşük yapılaşma yoğunluğu sayesinde pilot mahalleler arasında en düşük yüzey sıcaklığı (ortalama 25,4 °C tahmin) ve en düşük öncelik puanına (0,14) sahiptir. Tüm çekirdek hücrelerde pozitif yüzey SHAP katkılarının sıfır/negatif olması, ısınmanın yerel yüzey eksikliğinden ziyade yalnızca aşırı sıcak günlerdeki bölgesel meteorolojik koşullarla ilişkili olduğunu göstermektedir. Bu nedenle fiziksel serin yüzey/ağaçlandırma yatırımı yerine mevcut yeşil koridorların korunması ve bölgesel ısı dalgası erken uyarı planları önceliklendirilmelidir.",
+      "summary_tr": "Koru (Çayyolu), yüksek bitki örtüsü indeksi (NDVI) ve düşük yapılaşma yoğunluğu sayesinde pilot mahalleler arasında en düşük yüzey sıcaklığı (ortalama 25,4 °C tahmin) ve en düşük öncelik puanına (0,14) sahiptir. Tüm çekirdek hücrelerde (256/256) pozitif yüzey SHAP katkılarının sıfır/negatif olması, ısınmanın yerel yüzey eksikliğinden ziyade yalnızca aşırı sıcak günlerdeki bölgesel meteorolojik koşullarla ilişkili olduğunu göstermektedir. Bu nedenle fiziksel serin yüzey/ağaçlandırma yatırımı yerine mevcut yeşil koridorların korunması ve bölgesel ısı dalgası erken uyarı planları önceliklendirilmelidir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 144434.4,
@@ -488,7 +488,7 @@
         "saglik": 2
       },
       "suggested_action": "Serin Çatı / Serin Kaplama",
-      "summary_tr": "Demetevler'de yüksek yüzey sıcaklığı (ortalama 51,6 °C tahmin), yapılaşma yoğunluğu (NDBI) ile ilişkili pozitif yüzey katkısının göreli olarak baskın olduğu (r_NDBI ≈ %60–65) bir örüntü göstermektedir. Yüksek nüfus maruziyeti (47.760 kişi) ve çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) nedeniyle ön değerlendirmede 1. öncelikli mahalledir. Kurak dönem sulama kısıtı ve dar açık alan stoku gözetildiğinde serin çatı/yüzey uygulamaları sıfır su ihtiyacı ve birim bütçe başına erişilen nüfus açısından öne çıkmaktadır.",
+      "summary_tr": "Demetevler'de yüksek yüzey sıcaklığı (ortalama 51,6 °C tahmin), yapılaşma yoğunluğu (NDBI) ile ilişkili pozitif yüzey katkısının baskın olduğu (r_NDBI = %61,4) bir örüntü göstermektedir. Yüksek nüfus maruziyeti (47.760 kişi) ve çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) nedeniyle ön değerlendirmede 1. öncelikli mahalledir. Kurak dönem sulama kısıtı ve dar açık alan stoku gözetildiğinde Serin Çatı / Serin Kaplama uygulamaları sıfır su ihtiyacı ve birim bütçe başına erişilen nüfus açısından öne çıkmaktadır.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 110060.6,
@@ -562,7 +562,7 @@
         "saglik": 8
       },
       "suggested_action": "Serin Çatı / Serin Kaplama",
-      "summary_tr": "Cebeci'de yüzey ısınması yoğun yapılaşma katkısı (%52–55) ile bitki örtüsü eksikliği (%45–48) arasında dengeli ancak yüksek yoğunluklu bir karma profil sergilemektedir. Yüksek nüfus (41.052 kişi) ve üniversite/hastane/okul kümelenmesi (16 okul, 8 sağlık tesisi) sebebiyle 2. öncelikli grupta yer almaktadır. Mevcut yapı stokunda serin çatı/kaplama ve uygun cadde/park boşluklarında kurakçıl ağaçlandırmayı birleştiren Karma Müdahale Paketi önerilmektedir.",
+      "summary_tr": "Cebeci'de çekirdek hücrelerde yapılaşma yoğunluğu (NDBI) katkısı göreli olarak baskın olup (r_NDBI = %62,7, r_NDVI = %37,3), baskın önerilen müdahale sınıfı Serin Çatı / Serin Kaplama'dır. Yüksek nüfus (41.052 kişi) ve yoğun okul/hastane kümelenmesi (16 okul, 8 sağlık tesisi) sebebiyle 2. öncelikli grupta yer almaktadır. Yapı yüzeylerinde serin çatı/kaplama önceliklendirilirken, uygun kamusal açık alan ceplerinde (118.663 m²) kurakçıl ağaçlandırma destekleyici seçenek olarak değerlendirilebilir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 118663.3,
@@ -636,7 +636,7 @@
         "saglik": 4
       },
       "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
-      "summary_tr": "Yenibatı (Batıkent) planlı banliyö dokusu ve görece geniş kamusal açık alanları (268.082 m²) sayesinde merkez ilçelere kıyasla daha düşük ısı tehlikesi ve öncelik puanı (0,33) göstermektedir. Yüzey SHAP katkılarının büyük bölümünde yerel yüzey bileşenlerinden çok genel meteorolojik koşullar etkili olmakla birlikte, yüksek yoğunluklu alt ceplerde hedefli müdahale fırsatları bulunmaktadır. Kurakçıl ağaçlandırma ve seçili otopark/çatı yüzeylerinde serin kaplama uygulamaları saha incelemesiyle birlikte değerlendirilebilir.",
+      "summary_tr": "Yenibatı (Batıkent) planlı banliyö dokusu ve geniş kamusal açık alanları (268.082 m²) sayesinde merkez ilçelere kıyasla daha düşük ısı tehlikesi ve öncelik puanı (0,33) göstermektedir. Çekirdek hücrelerin %72,5'inde (174/240) pozitif yüzey SHAP katkısı ≤ 0 olduğundan mahalle genelinde Bölgesel Isı Dalgası / Acil Durum Uyarısı öne çıkmakta; pozitif yüzey katkısı gösteren 66 hücre ise ağaçlandırma ve serin kaplama arasında %50–%50 dengelenmektedir. Fiziksel müdahaleler yalnızca bu sıcak alt ceplere hedeflenmeli ve saha incelemesiyle teyit edilmelidir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 268082.4,
@@ -708,7 +708,7 @@
         "saglik": 2
       },
       "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
-      "summary_tr": "Koru (Çayyolu), yüksek bitki örtüsü indeksi (NDVI) ve düşük yapılaşma yoğunluğu sayesinde pilot mahalleler arasında en düşük yüzey sıcaklığı (ortalama 25,4 °C tahmin) ve en düşük öncelik puanına (0,14) sahiptir. Tüm çekirdek hücrelerde pozitif yüzey SHAP katkılarının sıfır/negatif olması, ısınmanın yerel yüzey eksikliğinden ziyade yalnızca aşırı sıcak günlerdeki bölgesel meteorolojik koşullarla ilişkili olduğunu göstermektedir. Bu nedenle fiziksel serin yüzey/ağaçlandırma yatırımı yerine mevcut yeşil koridorların korunması ve bölgesel ısı dalgası erken uyarı planları önceliklendirilmelidir.",
+      "summary_tr": "Koru (Çayyolu), yüksek bitki örtüsü indeksi (NDVI) ve düşük yapılaşma yoğunluğu sayesinde pilot mahalleler arasında en düşük yüzey sıcaklığı (ortalama 25,4 °C tahmin) ve en düşük öncelik puanına (0,14) sahiptir. Tüm çekirdek hücrelerde (256/256) pozitif yüzey SHAP katkılarının sıfır/negatif olması, ısınmanın yerel yüzey eksikliğinden ziyade yalnızca aşırı sıcak günlerdeki bölgesel meteorolojik koşullarla ilişkili olduğunu göstermektedir. Bu nedenle fiziksel serin yüzey/ağaçlandırma yatırımı yerine mevcut yeşil koridorların korunması ve bölgesel ısı dalgası erken uyarı planları önceliklendirilmelidir.",
       "web_scenarios": {
         "agaclandirma": {
           "suitable_area_m2": 144434.4,

@@ -103,6 +103,8 @@ window.EcoPanel = (() => {
       vulnRatio: mahalleSummary.vulnerable_share,
       rNdbi: mahalleSummary.r_ndbi,
       rNdvi: mahalleSummary.r_ndvi,
+      posSurfaceCells: mahalleSummary.positive_surface_cells,
+      coreCells: mahalleSummary.core_cells,
       suggestedAction: mahalleSummary.suggested_action,
       facilities: mahalleSummary.critical_facilities_300m,
       summaryTr: mahalleSummary.summary_tr
@@ -183,7 +185,16 @@ window.EcoPanel = (() => {
     const ndviPct = Math.round(d.rNdvi * 1000) / 10;
     const zeroSurfaceEl = document.getElementById("shap-zero-note");
     if (zeroSurfaceEl) {
-      zeroSurfaceEl.classList.toggle("hidden", (ndbiPct + ndviPct) > 0.1);
+      if ((ndbiPct + ndviPct) <= 0.1) {
+        zeroSurfaceEl.textContent = "Pozitif yüzey katkısı ≤ 0 (Bölgesel meteorolojik koşullar baskın).";
+        zeroSurfaceEl.classList.remove("hidden");
+      } else if (!d.isCell && d.coreCells && d.posSurfaceCells !== undefined && d.posSurfaceCells < d.coreCells * 0.5) {
+        const metPct = Math.round(((d.coreCells - d.posSurfaceCells) / d.coreCells) * 100);
+        zeroSurfaceEl.textContent = `Çekirdek hücrelerin %${metPct}'inde yüzey katkısı ≤ 0; grafik pozitif ${d.posSurfaceCells} hücre ortalamasını gösterir.`;
+        zeroSurfaceEl.classList.remove("hidden");
+      } else {
+        zeroSurfaceEl.classList.add("hidden");
+      }
     }
     if (shapChart) {
       shapChart.data.datasets[0].data = [ndbiPct, ndviPct];
