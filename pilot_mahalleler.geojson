@@ -1,0 +1,411 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mahalle_1",
+      "properties": {
+        "mahalle_id": 1,
+        "mahalle_name": "Demetevler",
+        "ilce": "Yenimahalle",
+        "doku_tipi": "Yoğun Betonlaşmış Merkez",
+        "aciklama": "Bitişik nizam, yüksek katlı, dar sokaklı, asgari yeşil alanlı kentsel ısı adası sıcak nokta çekirdeği.",
+        "bolge_tipi": "pilot_cekirdek",
+        "is_buffer": false,
+        "alan_hektar": 225.0,
+        "buffer_metresi": 0,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          482300,
+          4423800,
+          483800,
+          4425300
+        ],
+        "renk": "#D32F2F"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.792751,
+              39.964161
+            ],
+            [
+              32.810314,
+              39.964191
+            ],
+            [
+              32.810277,
+              39.977706
+            ],
+            [
+              32.79271,
+              39.977676
+            ],
+            [
+              32.792751,
+              39.964161
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_1_buffer500m",
+      "properties": {
+        "mahalle_id": 1,
+        "mahalle_name": "Demetevler (500m Tampon)",
+        "ilce": "Yenimahalle",
+        "doku_tipi": "Yoğun Betonlaşmış Merkez — Geçiş/Tampon Kuşağı",
+        "aciklama": "Demetevler çevresi 500m ML eğitim ve geçiş tampon kuşağı.",
+        "bolge_tipi": "egitim_tamponu",
+        "is_buffer": true,
+        "alan_hektar": 625.0,
+        "buffer_metresi": 500,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          481800,
+          4423300,
+          484300,
+          4425800
+        ],
+        "renk": "#D32F2F66"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.78691,
+              39.959645
+            ],
+            [
+              32.816181,
+              39.959695
+            ],
+            [
+              32.81612,
+              39.98222
+            ],
+            [
+              32.78684,
+              39.98217
+            ],
+            [
+              32.78691,
+              39.959645
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_2",
+      "properties": {
+        "mahalle_id": 2,
+        "mahalle_name": "Cebeci",
+        "ilce": "Çankaya",
+        "doku_tipi": "Tarihi / Karma Doku",
+        "aciklama": "Orta-yüksek yoğunluklu konut, üniversite kampüsleri (AÜ SBF, Hukuk, Tıp), yerleşik cadde ağaçları ve yeşil doku.",
+        "bolge_tipi": "pilot_cekirdek",
+        "is_buffer": false,
+        "alan_hektar": 225.0,
+        "buffer_metresi": 0,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          488800,
+          4419800,
+          490300,
+          4421300
+        ],
+        "renk": "#FB8C00"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.868928,
+              39.928232
+            ],
+            [
+              32.886482,
+              39.928251
+            ],
+            [
+              32.88646,
+              39.941766
+            ],
+            [
+              32.868902,
+              39.941747
+            ],
+            [
+              32.868928,
+              39.928232
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_2_buffer500m",
+      "properties": {
+        "mahalle_id": 2,
+        "mahalle_name": "Cebeci (500m Tampon)",
+        "ilce": "Çankaya",
+        "doku_tipi": "Tarihi / Karma Doku — Geçiş/Tampon Kuşağı",
+        "aciklama": "Cebeci çevresi 500m ML eğitim ve geçiş tampon kuşağı.",
+        "bolge_tipi": "egitim_tamponu",
+        "is_buffer": true,
+        "alan_hektar": 625.0,
+        "buffer_metresi": 500,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          488300,
+          4419300,
+          490800,
+          4421800
+        ],
+        "renk": "#FB8C0066"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.863085,
+              39.923721
+            ],
+            [
+              32.89234,
+              39.923752
+            ],
+            [
+              32.892305,
+              39.946276
+            ],
+            [
+              32.86304,
+              39.946245
+            ],
+            [
+              32.863085,
+              39.923721
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_3",
+      "properties": {
+        "mahalle_id": 3,
+        "mahalle_name": "Yenibatı",
+        "ilce": "Yenimahalle (Batıkent)",
+        "doku_tipi": "Planlı Banliyö / Karma Doku",
+        "aciklama": "Batıkent planlı yerleşimi, geniş bulvarlar, site içi bahçeler, açık otoparklar ve dengeli kentsel doku.",
+        "bolge_tipi": "pilot_cekirdek",
+        "is_buffer": false,
+        "alan_hektar": 240.0,
+        "buffer_metresi": 0,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          475300,
+          4423600,
+          476900,
+          4425100
+        ],
+        "renk": "#039BE5"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.710796,
+              39.962183
+            ],
+            [
+              32.72953,
+              39.962229
+            ],
+            [
+              32.729476,
+              39.975743
+            ],
+            [
+              32.710739,
+              39.975698
+            ],
+            [
+              32.710796,
+              39.962183
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_3_buffer500m",
+      "properties": {
+        "mahalle_id": 3,
+        "mahalle_name": "Yenibatı (500m Tampon)",
+        "ilce": "Yenimahalle (Batıkent)",
+        "doku_tipi": "Planlı Banliyö / Karma Doku — Geçiş/Tampon Kuşağı",
+        "aciklama": "Yenibatı çevresi 500m ML eğitim ve geçiş tampon kuşağı.",
+        "bolge_tipi": "egitim_tamponu",
+        "is_buffer": true,
+        "alan_hektar": 650.0,
+        "buffer_metresi": 500,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          474800,
+          4423100,
+          477400,
+          4425600
+        ],
+        "renk": "#039BE566"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.704961,
+              39.957664
+            ],
+            [
+              32.735401,
+              39.957737
+            ],
+            [
+              32.735314,
+              39.980262
+            ],
+            [
+              32.704864,
+              39.980188
+            ],
+            [
+              32.704961,
+              39.957664
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_4",
+      "properties": {
+        "mahalle_id": 4,
+        "mahalle_name": "Koru",
+        "ilce": "Çankaya (Çayyolu)",
+        "doku_tipi": "Yeşil Çeper / Düşük Yoğunluk",
+        "aciklama": "Çayyolu koridoru, müstakil villalar, geniş bahçeli siteler, yüksek taç örtüsü ve kentsel serinleme adası.",
+        "bolge_tipi": "pilot_cekirdek",
+        "is_buffer": false,
+        "alan_hektar": 256.0,
+        "buffer_metresi": 0,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          473800,
+          4414400,
+          475400,
+          4416000
+        ],
+        "renk": "#2E7D32"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.693603,
+              39.879248
+            ],
+            [
+              32.712314,
+              39.879296
+            ],
+            [
+              32.712254,
+              39.893712
+            ],
+            [
+              32.693539,
+              39.893664
+            ],
+            [
+              32.693603,
+              39.879248
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mahalle_4_buffer500m",
+      "properties": {
+        "mahalle_id": 4,
+        "mahalle_name": "Koru (500m Tampon)",
+        "ilce": "Çankaya (Çayyolu)",
+        "doku_tipi": "Yeşil Çeper / Düşük Yoğunluk — Geçiş/Tampon Kuşağı",
+        "aciklama": "Koru çevresi 500m ML eğitim ve geçiş tampon kuşağı.",
+        "bolge_tipi": "egitim_tamponu",
+        "is_buffer": true,
+        "alan_hektar": 676.0,
+        "buffer_metresi": 500,
+        "utm_epsg": 32636,
+        "utm_bounds": [
+          473300,
+          4413900,
+          475900,
+          4416500
+        ],
+        "renk": "#2E7D3266"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.687776,
+              39.874728
+            ],
+            [
+              32.71818,
+              39.874805
+            ],
+            [
+              32.718084,
+              39.898231
+            ],
+            [
+              32.68767,
+              39.898153
+            ],
+            [
+              32.687776,
+              39.874728
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
