@@ -314,9 +314,9 @@ window.EcoPanel = (() => {
       ${sc ? `
       <div class="print-card">
         <div style="font-weight:700;margin-bottom:6px;">
-          Müdahale Senaryosu Karşılaştırması
+          Müdahale Senaryosu & Termal Etki Karşılaştırması
           <span style="font-weight:400;font-size:8.5pt;color:#475569;">
-            (Birimler: Ağaç ${EcoUtils.fmtInt(sc.params.costAgac)} TL/m², Sulama ${EcoUtils.fmtInt(sc.params.waterAgac)} L/m²/yıl, Serin Yüzey ${EcoUtils.fmtInt(sc.params.costSerin)} TL/m²)
+            (Birimler: Ağaç ${EcoUtils.fmtInt(sc.params.costAgac)} TL/m², Sulama ${EcoUtils.fmtInt(sc.params.waterAgac)} L/m²/yıl, Serin Yüzey ${EcoUtils.fmtInt(sc.params.costSerin)} TL/m², Kapsam: %${sc.params.coveragePct || 100})
           </span>
         </div>
         <table class="print-table">
@@ -328,7 +328,11 @@ window.EcoPanel = (() => {
             </tr>
           </thead>
           <tbody>
-            <tr><td>Ön Uygunluk Alanı (m²)</td><td>${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>${EcoUtils.fmtInt(sc.alanSerin)} m²</td></tr>
+            <tr><td>Uygulanan Alan (m²)</td><td>${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>${EcoUtils.fmtInt(sc.alanSerin)} m²</td></tr>
+            <tr><td>Mahalle Örtü Payı (ΔÖrtü %)</td><td>+%${EcoUtils.fmtDec(sc.agacCoverPct, 1)}</td><td>+%${EcoUtils.fmtDec(sc.serinCoverPct, 1)}</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong>Tahmini Mahalle LST Soğuma Potansiyeli</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.lstAgacMax, 2)} °C</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C</strong></td></tr>
+            <tr><td>Doğrudan Müdahale Yüzeyi Soğuması</td><td>-${EcoUtils.fmtDec(sc.localParkMin, 1)} ila -${EcoUtils.fmtDec(sc.localParkMax, 1)} °C (Park İçi)</td><td>-${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila -${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kaplama)</td></tr>
+            <tr><td>Tahmini Hissedilen Hava Sıcaklığı (Li 2025: %15–30)</td><td>-${EcoUtils.fmtDec(sc.airAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.airAgacMax, 2)} °C</td><td>-${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C</td></tr>
             <tr><td>Erişilen Nüfus (kişi)</td><td>${EcoUtils.fmtInt(sc.popAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.popSerin)} kişi</td></tr>
             <tr><td>Yeşil Alan Değişimi</td><td>+${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>0 m²</td></tr>
             <tr><td>Yaklaşık Maliyet (TL)</td><td>${EcoUtils.fmtInt(sc.maliyetAgac)} TL</td><td>${EcoUtils.fmtInt(sc.maliyetSerin)} TL</td></tr>
@@ -339,7 +343,7 @@ window.EcoPanel = (() => {
       </div>` : ""}
 
       <div style="font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;padding-top:6px;line-height:1.4;">
-        <strong>Bilimsel Sınırlar & Atıflar:</strong> Gösterilen sıcaklıklar uydu yüzey sıcaklığıdır (LST); hava sıcaklığı ile eşdeğer değildir. 30 m katman istatistiksel keskinleştirme tahminidir. Alanlar OSM tabanlı ön uygunluk tahminidir; kesin °C sıcaklık düşüşü iddia edilmez ve nihai yatırım imar/mülkiyet ve saha incelemesi gerektirir.<br/>
+        <strong>Bilimsel Sınırlar & Atıflar:</strong> Gösterilen sıcaklıklar uydu yüzey sıcaklığıdır (LST); hava sıcaklığı ile eşdeğer değildir (Li 2025: hava tepkisi %15–30). Soğuma aralıkları He (2025), Wu (2024), Badin (2021), Kappou (2022) ve Stüwe (2024) literatür ampirik bulgularına dayalı ön fizibilite tahminidir; doğrusal kesin nedensellik iddia edilmez. Nihai yatırımda ENVI-met / CFD mikro-iklim modellemesi gereklidir.<br/>
         Veri Dönemi: 2023–2026 Yaz | Kaynaklar: USGS Landsat 8/9, Copernicus Sentinel-2 & ERA5, WorldPop, TÜİK ADNKS, © OpenStreetMap contributors (ODbL).
       </div>
     `;
