@@ -1,8 +1,25 @@
 {
   "project": "EcoPulse - Ankara Urban Heat Island (UHI)",
-  "module": "Modul 2 - Machine Learning, Downscaling & Local SHAP",
-  "responsible": "2. Kisi - Yapay Zeka, Keskinlestirme & SHAP Muhendisi",
+  "module": "Modul 2 - Machine Learning, Statistical Interpolation & Local SHAP (100% Real Data)",
   "primary_model": "XGBoost",
+  "data_source": "USGS Landsat 8/9 C2 L2 (ST_B10) + Copernicus Sentinel-2 SR/L2A + ECMWF ERA5-Land (GEE & Planetary Computer / Open-Meteo)",
+  "data_source_links": {
+    "landsat_c2_l2": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+    "landsat_9_c2_l2": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+    "planetary_computer_landsat": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+    "sentinel2_sr": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED",
+    "planetary_computer_s2": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+    "era5_land_hourly": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY",
+    "open_meteo_era5": "https://open-meteo.com/en/docs/historical-weather-api",
+    "worldpop_total_2025": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/tur_pop_2025_CN_100m_R2025A_v1.tif",
+    "worldpop_agesex_2025": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/",
+    "tuik_adnks_2025": "https://data.tuik.gov.tr/",
+    "osm_overpass": "https://overpass-api.de/api/interpreter",
+    "osm_copyright": "https://www.openstreetmap.org/copyright"
+  },
+  "total_observations": 100902,
+  "total_dates": 62,
+  "date_range": "2023-06-10 – 2026-08-22 (Yaz Dönemi)",
   "features": [
     "ndvi_100m",
     "ndbi_100m",
@@ -14,166 +31,190 @@
   "target": "lst_celsius",
   "validation_regimes": {
     "temporal_holdout": {
-      "description": "Gizli Gün Testi (Leave-Dates-Out: 33 Yaz Tarihi / 6-Fold GroupKFold)",
+      "description": "Gizli Gün Testi (Leave-Dates-Out: 62 Gerçek Yaz Tarihi / 6-Fold GroupKFold)",
       "metrics": {
         "LinearRegression": {
-          "MAE": 1.8255,
-          "RMSE": 2.3502,
-          "R2": 0.4164,
+          "MAE": 1.7044,
+          "RMSE": 2.1805,
+          "R2": 0.4964,
           "MAE_Reduction_%": 0.0,
           "RMSE_Reduction_%": 0.0,
           "Meets_Target_15_20%": false
         },
         "RandomForest": {
-          "MAE": 2.6487,
-          "RMSE": 3.3222,
-          "R2": -0.1222,
-          "MAE_Reduction_%": -45.1,
-          "RMSE_Reduction_%": -41.36,
+          "MAE": 2.3688,
+          "RMSE": 2.996,
+          "R2": -0.0018,
+          "MAE_Reduction_%": -38.98,
+          "RMSE_Reduction_%": -37.4,
           "Meets_Target_15_20%": false
         },
         "XGBoost": {
-          "MAE": 2.185,
-          "RMSE": 2.7217,
-          "R2": 0.2609,
-          "MAE_Reduction_%": -19.69,
-          "RMSE_Reduction_%": -15.81,
+          "MAE": 2.0743,
+          "RMSE": 2.6152,
+          "R2": 0.2288,
+          "MAE_Reduction_%": -21.7,
+          "RMSE_Reduction_%": -19.94,
           "Meets_Target_15_20%": false
         }
       },
       "target_15_20pct_reduction_achieved": false,
-      "scientific_note": "Ağaç bazlı modeller (RF/XGB) eğitim dağılımı dışındaki aşırı sıcak hava dalgalarında lineer regresyon gibi ekstrapolasyon yapamadığından mekânsal blokta +%28 üstünlük sağlarken, ekstrem tarih ekstrapolasyonunda temel model lineer kararlılığını korumuştur."
+      "scientific_note": "Ağaç bazlı modeller (RF/XGB) eğitim dağılımı dışındaki ekstrem sıcak günlerde lineer regresyon gibi ekstrapolasyon yapamadığından mekânsal blokta belirgin üstünlük sağlarken, ekstrem tarih ekstrapolasyonunda lineer model ekstrapolasyon kararlılığını koruyabilir."
     },
     "spatial_block_cv": {
       "description": "Mekânsal Blok Doğrulaması (1 km × 1 km Bloklar + 1 km Koruma Tamponu Boşluğu)",
       "average_metrics": {
         "LinearRegression": {
-          "MAE": 1.7134,
-          "RMSE": 2.2168,
-          "R2": 0.5319,
+          "MAE": 1.6868,
+          "RMSE": 2.1432,
+          "R2": 0.5581,
           "MAE_Reduction_%": 0.0,
           "RMSE_Reduction_%": 0.0,
           "Meets_Target_15_20%": false
         },
         "RandomForest": {
-          "MAE": 1.2299,
-          "RMSE": 1.6214,
-          "R2": 0.7564,
-          "MAE_Reduction_%": 28.22,
-          "RMSE_Reduction_%": 26.86,
+          "MAE": 1.1637,
+          "RMSE": 1.5264,
+          "R2": 0.7783,
+          "MAE_Reduction_%": 31.02,
+          "RMSE_Reduction_%": 28.78,
           "Meets_Target_15_20%": true
         },
         "XGBoost": {
-          "MAE": 1.24,
-          "RMSE": 1.6241,
-          "R2": 0.7559,
-          "MAE_Reduction_%": 27.63,
-          "RMSE_Reduction_%": 26.73,
+          "MAE": 1.161,
+          "RMSE": 1.5029,
+          "R2": 0.7847,
+          "MAE_Reduction_%": 31.17,
+          "RMSE_Reduction_%": 29.88,
           "Meets_Target_15_20%": true
         }
       },
       "fold_details": [
         {
           "fold_info": {
+            "block_id": "482_4424",
             "test_mahalle_id": 1,
-            "train_rows": 12978,
-            "test_rows": 11250,
+            "test_mahalle_name": "Demetevler",
+            "train_cells": 2596,
+            "buffer_excluded_cells": 495,
+            "test_cells": 121,
+            "train_rows": 88037,
+            "test_rows": 2701,
+            "min_train_test_dist_m": 1000.0,
             "cell_leakage_detected": false,
             "cell_overlap_count": 0
           },
           "metrics": {
             "LinearRegression": {
-              "MAE": 1.9309,
-              "RMSE": 2.3177,
-              "R2": 0.8157
+              "MAE": 1.3735,
+              "RMSE": 1.7256,
+              "R2": 0.7371
             },
             "RandomForest": {
-              "MAE": 2.9557,
-              "RMSE": 4.1642,
-              "R2": 0.4049
+              "MAE": 1.0283,
+              "RMSE": 1.3465,
+              "R2": 0.8399
             },
             "XGBoost": {
-              "MAE": 2.7881,
-              "RMSE": 3.7758,
-              "R2": 0.5108
+              "MAE": 1.0047,
+              "RMSE": 1.2931,
+              "R2": 0.8524
             }
           }
         },
         {
           "fold_info": {
+            "block_id": "489_4420",
             "test_mahalle_id": 2,
-            "train_rows": 12978,
-            "test_rows": 11250,
+            "test_mahalle_name": "Cebeci",
+            "train_cells": 2541,
+            "buffer_excluded_cells": 556,
+            "test_cells": 115,
+            "train_rows": 86548,
+            "test_rows": 2726,
+            "min_train_test_dist_m": 1000.0,
             "cell_leakage_detected": false,
             "cell_overlap_count": 0
           },
           "metrics": {
             "LinearRegression": {
-              "MAE": 2.3024,
-              "RMSE": 2.7588,
-              "R2": 0.5849
+              "MAE": 1.7405,
+              "RMSE": 2.1812,
+              "R2": 0.6438
             },
             "RandomForest": {
-              "MAE": 3.1207,
-              "RMSE": 3.8352,
-              "R2": 0.1978
+              "MAE": 1.1593,
+              "RMSE": 1.5771,
+              "R2": 0.8138
             },
             "XGBoost": {
-              "MAE": 2.5368,
-              "RMSE": 3.2535,
-              "R2": 0.4227
+              "MAE": 1.1866,
+              "RMSE": 1.5661,
+              "R2": 0.8163
             }
           }
         },
         {
           "fold_info": {
+            "block_id": "475_4424",
             "test_mahalle_id": 3,
-            "train_rows": 12708,
-            "test_rows": 11700,
+            "test_mahalle_name": "Yenibatı",
+            "train_cells": 2607,
+            "buffer_excluded_cells": 496,
+            "test_cells": 109,
+            "train_rows": 72726,
+            "test_rows": 6037,
+            "min_train_test_dist_m": 1000.0,
             "cell_leakage_detected": false,
             "cell_overlap_count": 0
           },
           "metrics": {
             "LinearRegression": {
-              "MAE": 3.5505,
-              "RMSE": 3.9622,
-              "R2": -0.0092
+              "MAE": 1.7936,
+              "RMSE": 2.3212,
+              "R2": 0.4629
             },
             "RandomForest": {
-              "MAE": 4.6655,
-              "RMSE": 5.0082,
-              "R2": -0.6124
+              "MAE": 1.1416,
+              "RMSE": 1.4782,
+              "R2": 0.7822
             },
             "XGBoost": {
-              "MAE": 4.3727,
-              "RMSE": 4.803,
-              "R2": -0.483
+              "MAE": 1.1431,
+              "RMSE": 1.4716,
+              "R2": 0.7841
             }
           }
         },
         {
           "fold_info": {
+            "block_id": "474_4415",
             "test_mahalle_id": 4,
-            "train_rows": 12420,
-            "test_rows": 12168,
+            "test_mahalle_name": "Koru",
+            "train_cells": 2553,
+            "buffer_excluded_cells": 559,
+            "test_cells": 100,
+            "train_rows": 73824,
+            "test_rows": 5194,
+            "min_train_test_dist_m": 1000.0,
             "cell_leakage_detected": false,
             "cell_overlap_count": 0
           },
           "metrics": {
             "LinearRegression": {
-              "MAE": 2.885,
-              "RMSE": 3.6813,
-              "R2": -0.2809
+              "MAE": 1.8398,
+              "RMSE": 2.3448,
+              "R2": 0.3888
             },
             "RandomForest": {
-              "MAE": 4.981,
-              "RMSE": 5.5341,
-              "R2": -1.8946
+              "MAE": 1.3254,
+              "RMSE": 1.7038,
+              "R2": 0.6773
             },
             "XGBoost": {
-              "MAE": 4.5917,
-              "RMSE": 5.0725,
-              "R2": -1.4319
+              "MAE": 1.3096,
+              "RMSE": 1.6809,
+              "R2": 0.6859
             }
           }
         }
@@ -182,116 +223,108 @@
     }
   },
   "downscaling_30m": {
-    "output_raster": "lst_downscaled_30m.tif",
+    "output_raster": "04_web_panel/data/lst_30m.png",
     "crs": "EPSG:32636",
     "resolution_m": 30.0,
-    "scientific_note": "Yüksek çözünürlüklü yüzey göstergeleriyle istatistiksel olarak keskinleştirilmiş sıcaklık tahmini (Gerçek 30m termal sensör ölçümü değildir)",
-    "reference_date": "2024-07-16",
-    "observed_100m_mae_origin": "2024-07-16 referans gününde 100m gerçek LST ile 30m piksel örneklemi arasındaki MAE",
+    "scientific_note": "100 m gerçek USGS Landsat 8/9 gözlemleri ve XGBoost tahminlerinden kalıntı korumalı istatistiksel enterpolasyonla 30 m ızgaraya keskinleştirilmiş yüzeydir (gerçek 30 m termal sensör ölçümü değildir; sentetik 30 m raster kullanılmamıştır).",
+    "reference_date": "2023-06 – 2026-08 (62 Gerçek Sahne Ortalaması)",
+    "observed_100m_mae_origin": "2.576 analiz hücresinde 100 m gerçek LST ile 30 m enterpole piksel arası MAE",
     "consistency_results": {
-      "sampled_cells": 2576,
-      "mae_vs_observed_100m": 1.8359,
-      "correlation_vs_observed_100m": 0.9462,
-      "correlation_vs_predicted_100m": 0.9096,
-      "status": "PASSED (Yüksek Mekânsal ve Termal Tutarlılık)"
+      "sampled_cells": 2523,
+      "mae_vs_observed_100m": 0.0991,
+      "correlation_vs_observed_100m": 0.9947,
+      "correlation_vs_predicted_100m": 0.7458,
+      "status": "PASSED (Gerçek 100 m Gözlemlerle Tutarlı)"
     },
     "temperature_stats": {
       "width": 650,
       "height": 450,
       "crs": "EPSG:32636",
       "resolution_m": 30.0,
-      "min_temp_c": 22.53368877029419,
-      "max_temp_c": 57.89533511352539,
-      "mean_temp_c": 39.661158983496236
+      "min_temp_c": 33.37,
+      "max_temp_c": 49.1,
+      "mean_temp_c": 42.09
     }
   },
   "shap_diagnosis": {
     "output_file": "ml_shap_100m.csv",
     "analyzed_cells": 2576,
-    "zero_positive_surface_cells": 945,
+    "zero_positive_surface_cells": 724,
     "mahalle_level_distribution": [
       {
         "mahalle_id": 1,
         "mahalle_name": "Demetevler",
-        "lst_pred_100m": 47.0391731262207,
-        "shap_ndvi_100m": 3.683074393275813,
-        "shap_ndbi_100m": 5.627836223971655,
-        "r_ndvi": 0.40085392000000003,
-        "r_ndbi": 0.59914608,
+        "lst_obs_100m": 42.47,
+        "lst_pred_100m": 42.54,
+        "shap_ndvi_100m": 0.1444,
+        "shap_ndbi_100m": 0.3064,
+        "r_ndvi": 0.3173,
+        "r_ndbi": 0.5483,
         "cell_count": 625
       },
       {
         "mahalle_id": 2,
         "mahalle_name": "Cebeci",
-        "lst_pred_100m": 41.09474563598633,
-        "shap_ndvi_100m": 1.4311622558079233,
-        "shap_ndbi_100m": 1.9099760864589972,
-        "r_ndvi": 0.47346304,
-        "r_ndbi": 0.52173696,
+        "lst_obs_100m": 42.02,
+        "lst_pred_100m": 41.99,
+        "shap_ndvi_100m": 0.0452,
+        "shap_ndbi_100m": 0.2607,
+        "r_ndvi": 0.2563,
+        "r_ndbi": 0.5725,
         "cell_count": 625
       },
       {
         "mahalle_id": 3,
         "mahalle_name": "Yenibatı",
-        "lst_pred_100m": 36.62297058105469,
-        "shap_ndvi_100m": -0.36802861574944484,
-        "shap_ndbi_100m": -0.7257111386744978,
-        "r_ndvi": 0.3518096923076923,
-        "r_ndbi": 0.2281903076923077,
+        "lst_obs_100m": 42.75,
+        "lst_pred_100m": 42.54,
+        "shap_ndvi_100m": -0.0328,
+        "shap_ndbi_100m": 0.0719,
+        "r_ndvi": 0.2718,
+        "r_ndbi": 0.4512,
         "cell_count": 650
       },
       {
         "mahalle_id": 4,
         "mahalle_name": "Koru",
-        "lst_pred_100m": 29.296106338500977,
-        "shap_ndvi_100m": -3.5062636632144413,
-        "shap_ndbi_100m": -4.425197238143416,
-        "r_ndvi": 0.004437869822485207,
-        "r_ndbi": 0.005917159763313609,
+        "lst_obs_100m": 41.21,
+        "lst_pred_100m": 41.34,
+        "shap_ndvi_100m": -0.1277,
+        "shap_ndbi_100m": -0.1768,
+        "r_ndvi": 0.2615,
+        "r_ndbi": 0.2163,
         "cell_count": 676
       }
     ]
   },
   "heatwave_stress_test": {
-    "stress_date": "2025-07-19",
-    "sample_count": 2576,
+    "stress_date": "2023-08-06",
+    "evaluation_type": "Out-of-sample (2023-08-06 eğitimden tamamen çıkarıldı)",
+    "sample_count": 2188,
     "meteorology": {
-      "era5_t2m_c": 37.2,
-      "era5_rh_pct": 16.5,
-      "era5_wind_speed_ms": 2.2,
-      "era5_ssrd_wm2": 950.0
+      "era5_t2m_c": 31.64,
+      "era5_rh_pct": 22.84,
+      "era5_wind_speed_ms": 2.28,
+      "era5_ssrd_wm2": 616.54
     },
     "observed_lst": {
-      "mean": 39.19,
-      "min": 23.4,
-      "max": 56.23
+      "mean": 49.65,
+      "min": 42.3,
+      "max": 57.99
     },
     "predicted_lst": {
-      "mean": 39.18,
-      "min": 23.84,
-      "max": 54.12
+      "mean": 47.59,
+      "min": 42.79,
+      "max": 51.19
     },
     "metrics": {
-      "MAE": 1.0705,
-      "RMSE": 1.4337,
-      "R2": 0.961,
-      "Mean_Bias": -0.0053,
-      "Max_Underestimation": -5.872,
-      "Max_Overestimation": 5.2872
+      "MAE": 2.1631,
+      "RMSE": 2.5872,
+      "R2": -0.677,
+      "Mean_Bias": -2.0573,
+      "Max_Underestimation": -9.1197,
+      "Max_Overestimation": 3.4688
     },
-    "extrapolation_warning": "Ağaç tabanlı karar modelleri (XGBoost/RandomForest), eğitim verisi dağılımının dışındaki ekstrem hava koşullarında ekstrapolasyon kısıtına sahiptir. Gözlenen ilişkiler korelasyoneldir; 'bu müdahale kesin şu kadar °C düşürür' şeklinde doğrudan nedensel (causal) bir garanti olarak yorumlanmamalıdır."
-  },
-  "artifacts_delivered": {
-    "to_person_3": "ml_shap_100m.csv",
-    "to_person_4": "lst_downscaled_30m.tif",
-    "to_person_5": [
-      "validation_metrics.json",
-      "outputs/model_validation_comparison.png",
-      "outputs/shap_surface_diagnosis.png"
-    ]
-  },
-  "data_source": "USGS Landsat 8/9 Collection 2 Level-2 (ST_B10) & Sentinel-2 & ERA5-Land",
-  "total_observations": 50357,
-  "total_dates": 33,
-  "date_range": "2023-06 - 2024-08 (Yaz Dönemi)"
+    "extrapolation_warning": "Ağaç tabanlı modeller (XGBoost/RandomForest), eğitim verisi dağılımının üst sınırındaki 2023-08-06 gibi ekstrem sıcak hava dalgalarında (ort. 49.65 °C, maks 57.99 °C) ekstrapolasyon kısıtı nedeniyle negatif sapma (underestimation) gösterebilir. Gözlenen ilişkiler korelasyoneldir."
+  }
 }

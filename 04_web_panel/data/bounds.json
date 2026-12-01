@@ -2,18 +2,18 @@
   "bounds": [
     [
       39.866577,
-      32.672033
+      32.672613
     ],
     [
       39.98863,
-      32.900614
+      32.900438
     ]
   ],
   "crs": "EPSG:4326",
-  "source_raster": "lst_downscaled_30m.tif",
+  "source_raster": "Gerçek 100 m Landsat 8/9 + XGBoost Kalıntı Korumalı 30 m Enterpolasyon",
   "source_crs": "EPSG:32636",
   "resolution_m": 30.0,
-  "min_temp_c": 22.53,
-  "max_temp_c": 57.9,
-  "reference_date": "2024-07-16"
+  "min_temp_c": 33.37,
+  "max_temp_c": 49.1,
+  "reference_date": "2023–2026 Yaz Ortalaması (62 Gerçek Sahne)"
 }

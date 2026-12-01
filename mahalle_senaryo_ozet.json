@@ -1,325 +1,772 @@
 {
-    "metadata": {
-        "project": "EcoPulse - Ankara Urban Heat Island (UHI)",
-        "module": "Modul 3 & 4 - Spatial Analysis, Demography & Scenario Engineering",
-        "output_crs": "EPSG:4326",
-        "analysis_crs": "EPSG:32636",
-        "total_cells": 2576,
-        "core_cells": 946,
-        "data_sources": {
-            "worldpop_total_2025": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/tur_pop_2025_CN_100m_R2025A_v1.tif",
-            "worldpop_agesex_2025_dir": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/",
-            "tuik_adnks_2025": "https://data.tuik.gov.tr/ (ADNKS 2025 İl/İlçe/Mahalle Nüfus İstatistikleri)",
-            "osm_overpass": "https://overpass-api.de/api/interpreter (OpenStreetMap via osmnx 2.2.0)",
-            "abb_seffaf_ankara": "https://seffaf.ankara.bel.tr/ & https://ulasav.csb.gov.tr/"
-        },
-        "tuik_adnks_2025_reference": {
-            "province": {
-                "Ankara": 5910320
-            },
-            "districts": {
-                "Çankaya": 952198,
-                "Yenimahalle": 721531
-            },
-            "mahalle_reference": {
-                "Demetevler": 27139,
-                "Cebeci": 4375,
-                "Yenibatı": 17184,
-                "Koru": 14010
-            }
-        }
+  "metadata": {
+    "project": "EcoPulse - Ankara Urban Heat Island (UHI)",
+    "module": "Gerçek Uydu (Landsat 8/9 + Sentinel-2 + ERA5) + WorldPop 2025 + TÜİK 2025 + OSM",
+    "output_crs": "EPSG:4326",
+    "analysis_crs": "EPSG:32636",
+    "date_range": "2023-06-10 – 2026-08-22 (33 Gerçek Yaz Sahnesi, 100,902 gözlem)",
+    "total_cells": 2576,
+    "core_cells": 946,
+    "exact_gee_matched_cells": 2574,
+    "exact_gee_matched_core_cells": 946,
+    "data_sources": {
+      "landsat_c2_l2": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "landsat_9_c2_l2": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "planetary_computer_landsat": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+      "sentinel2_sr": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED",
+      "planetary_computer_s2": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+      "era5_land_hourly": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY",
+      "open_meteo_era5": "https://open-meteo.com/en/docs/historical-weather-api",
+      "worldpop_total_2025": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/tur_pop_2025_CN_100m_R2025A_v1.tif",
+      "worldpop_agesex_2025": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/",
+      "tuik_adnks_2025": "https://data.tuik.gov.tr/",
+      "osm_overpass": "https://overpass-api.de/api/interpreter",
+      "osm_copyright": "https://www.openstreetmap.org/copyright"
     },
-    "district_calibration": {
-        "Yenimahalle": {
-            "worldpop_2025_raw": 736810.87,
-            "tuik_adnks_2025": 721531,
-            "calibration_factor": 0.979262,
-            "diff_pct_before_cal": 2.12
-        },
-        "Çankaya": {
-            "worldpop_2025_raw": 965150.02,
-            "tuik_adnks_2025": 952198,
-            "calibration_factor": 0.98658,
-            "diff_pct_before_cal": 1.36
-        }
+    "tuik_adnks_2025_reference": {
+      "province": {
+        "Ankara": 5910320
+      },
+      "districts": {
+        "Çankaya": 952198,
+        "Yenimahalle": 721531
+      },
+      "mahalle_reference": {
+        "Demetevler": 27139,
+        "Cebeci": 4375,
+        "Yenibatı": 17184,
+        "Koru": 14010
+      }
+    }
+  },
+  "district_calibration": {
+    "Yenimahalle": {
+      "worldpop_2025_raw": 736810.87,
+      "tuik_adnks_2025": 721531,
+      "calibration_factor": 0.979262,
+      "diff_pct_before_cal": 2.12
     },
-    "critical_facilities_summary": {
-        "schools_count": 154,
-        "health_count": 286,
-        "total_facilities": 440,
-        "high_priority_threshold_q75": 0.6197,
-        "high_priority_cells": 644,
-        "high_priority_within_300m_count": 637
+    "Çankaya": {
+      "worldpop_2025_raw": 965150.02,
+      "tuik_adnks_2025": 952198,
+      "calibration_factor": 0.98658,
+      "diff_pct_before_cal": 1.36
+    }
+  },
+  "critical_facilities_summary": {
+    "schools_count": 154,
+    "health_count": 286,
+    "total_facilities": 440,
+    "high_priority_threshold_q75": 0.6084,
+    "high_priority_cells": 644,
+    "high_priority_within_300m_count": 517
+  },
+  "cost_and_water_parameters": {
+    "afforestation_cost_tl_per_m2": 850.0,
+    "afforestation_water_m3_per_m2_yr": 0.6,
+    "afforestation_om_tl_per_m2_yr": 45.0,
+    "cool_surface_cost_tl_per_m2": 420.0,
+    "cool_surface_water_m3_per_m2_yr": 0.0,
+    "cool_surface_om_tl_per_m2_yr": 0.0
+  },
+  "sensitivity_summary": [
+    {
+      "scenario": "Baz (0.40 / 0.35 / 0.25)",
+      "w_H": 0.4,
+      "w_E": 0.35,
+      "w_V": 0.25,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6786) > Cebeci (0.5922) > Yenibatı (0.4519) > Koru (0.3163)"
     },
-    "cost_and_water_parameters": {
-        "afforestation_cost_tl_per_m2": 850.0,
-        "afforestation_water_m3_per_m2_yr": 0.6,
-        "afforestation_om_tl_per_m2_yr": 45.0,
-        "cool_surface_cost_tl_per_m2": 420.0,
-        "cool_surface_water_m3_per_m2_yr": 0.0,
-        "cool_surface_om_tl_per_m2_yr": 0.0
+    {
+      "scenario": "H +0.10 (0.50/0.29/0.21)",
+      "w_H": 0.5,
+      "w_E": 0.2917,
+      "w_V": 0.2083,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6828) > Cebeci (0.5982) > Yenibatı (0.4906) > Koru (0.3470)"
     },
-    "sensitivity_summary": [
-        {
-            "scenario": "Baz (0.40 / 0.35 / 0.25)",
-            "w_H": 0.4,
-            "w_E": 0.35,
-            "w_V": 0.25,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7724) > Cebeci (0.5804) > Yenibatı (0.3314) > Koru (0.1384)"
+    {
+      "scenario": "H -0.10 (0.30/0.41/0.29)",
+      "w_H": 0.3,
+      "w_E": 0.4083,
+      "w_V": 0.2917,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6743) > Cebeci (0.5862) > Yenibatı (0.4132) > Koru (0.2855)"
+    },
+    {
+      "scenario": "E +0.10 (0.34/0.45/0.21)",
+      "w_H": 0.3385,
+      "w_E": 0.45,
+      "w_V": 0.2115,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6755) > Cebeci (0.5882) > Yenibatı (0.4279) > Koru (0.2974)"
+    },
+    {
+      "scenario": "E -0.10 (0.46/0.25/0.29)",
+      "w_H": 0.4615,
+      "w_E": 0.25,
+      "w_V": 0.2885,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6817) > Cebeci (0.5963) > Yenibatı (0.4759) > Koru (0.3352)"
+    },
+    {
+      "scenario": "V +0.10 (0.35/0.30/0.35)",
+      "w_H": 0.3467,
+      "w_E": 0.3033,
+      "w_V": 0.35,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6769) > Cebeci (0.5895) > Yenibatı (0.4315) > Koru (0.2999)"
+    },
+    {
+      "scenario": "V -0.10 (0.45/0.40/0.15)",
+      "w_H": 0.4533,
+      "w_E": 0.3967,
+      "w_V": 0.15,
+      "top1_mahalle": "Demetevler",
+      "top1_stable": true,
+      "spearman_rho": 1.0,
+      "full_ranking": "Demetevler (0.6803) > Cebeci (0.5950) > Yenibatı (0.4723) > Koru (0.3326)"
+    }
+  ],
+  "mahalle_summaries": [
+    {
+      "mahalle_id": 1,
+      "mahalle_name": "Demetevler",
+      "ilce": "Yenimahalle",
+      "core_cells": 225,
+      "mean_lst_obs_c": 42.92,
+      "mean_lst_pred_c": 42.97,
+      "mean_ndvi": 0.1856,
+      "mean_ndbi": 0.0711,
+      "mean_priority_score": 0.6786,
+      "calibrated_pop_total": 47760.0,
+      "calibrated_pop_0_14": 9299.1,
+      "calibrated_pop_65_plus": 4298.8,
+      "calibrated_pop_vulnerable": 13598.0,
+      "high_priority_cells": 192,
+      "critical_facility_nearby_high_priority_cells": 140,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 162,
+        "Karma Paket": 33,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 20,
+        "Ağaçlandırma / Küçük Park": 10
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 606783.9,
+        "road_parking_area_m2": 392491.7,
+        "public_open_area_m2": 110060.6
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 365007393.5,
+          "annual_water_m3": 7114.53,
+          "annual_om_tl": 533589.75,
+          "reached_population": 43343.9,
+          "pop_per_1m_tl": 118.75
         },
-        {
-            "scenario": "H +0.10 (0.50/0.29/0.21)",
-            "w_H": 0.5,
-            "w_E": 0.2917,
-            "w_V": 0.2083,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.8001) > Cebeci (0.5835) > Yenibatı (0.3400) > Koru (0.1247)"
+        "afforestation_only": {
+          "capex_tl": 93551510.0,
+          "annual_water_m3": 66036.36,
+          "annual_om_tl": 4952727.0,
+          "reached_population": 10389.9,
+          "pop_per_1m_tl": 111.06
         },
-        {
-            "scenario": "H -0.10 (0.30/0.41/0.29)",
-            "w_H": 0.3,
-            "w_E": 0.4083,
-            "w_V": 0.2917,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7447) > Cebeci (0.5774) > Yenibatı (0.3228) > Koru (0.1522)"
-        },
-        {
-            "scenario": "E +0.10 (0.34/0.45/0.21)",
-            "w_H": 0.3385,
-            "w_E": 0.45,
-            "w_V": 0.2115,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7549) > Cebeci (0.5782) > Yenibatı (0.3259) > Koru (0.1469)"
-        },
-        {
-            "scenario": "E -0.10 (0.46/0.25/0.29)",
-            "w_H": 0.4615,
-            "w_E": 0.25,
-            "w_V": 0.2885,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7899) > Cebeci (0.5827) > Yenibatı (0.3369) > Koru (0.1300)"
-        },
-        {
-            "scenario": "V +0.10 (0.35/0.30/0.35)",
-            "w_H": 0.3467,
-            "w_E": 0.3033,
-            "w_V": 0.35,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7582) > Cebeci (0.5792) > Yenibatı (0.3271) > Koru (0.1458)"
-        },
-        {
-            "scenario": "V -0.10 (0.45/0.40/0.15)",
-            "w_H": 0.4533,
-            "w_E": 0.3967,
-            "w_V": 0.15,
-            "top1_mahalle": "Demetevler",
-            "top1_stable": true,
-            "spearman_rho": 1.0,
-            "full_ranking": "Demetevler (0.7866) > Cebeci (0.5816) > Yenibatı (0.3357) > Koru (0.1311)"
+        "cool_surface_zero_water": {
+          "capex_tl": 419695752.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 47760.0,
+          "pop_per_1m_tl": 113.8
         }
-    ],
-    "mahalle_summaries": [
-        {
-            "mahalle_id": 1,
-            "mahalle_name": "Demetevler",
-            "ilce": "Yenimahalle",
-            "core_cells": 225,
-            "mean_lst_pred_c": 51.61,
-            "mean_priority_score": 0.7724,
-            "calibrated_pop_total": 47760.0,
-            "calibrated_pop_0_14": 9299.0,
-            "calibrated_pop_65_plus": 4299.0,
-            "calibrated_pop_vulnerable": 13598.0,
-            "high_priority_cells": 215,
-            "critical_facility_nearby_high_priority_cells": 208,
-            "intervention_distribution": {
-                "Serin Çatı / Serin Kaplama": 153,
-                "Karma Paket": 72
-            },
-            "suitability_areas_m2": {
-                "building_area_m2": 606783.9,
-                "road_parking_area_m2": 392491.7,
-                "public_open_area_m2": 110060.6
-            },
-            "scenarios": {
-                "shap_recommended": {
-                    "capex_tl": 440276632.0,
-                    "annual_water_m3": 14527.68,
-                    "annual_om_tl": 1089576.0,
-                    "reached_population": 47760.0,
-                    "pop_per_1m_tl": 108.48
-                },
-                "afforestation_only": {
-                    "capex_tl": 93551510.0,
-                    "annual_water_m3": 66036.36,
-                    "annual_om_tl": 4952727.0,
-                    "reached_population": 10390.0,
-                    "pop_per_1m_tl": 111.06
-                },
-                "cool_surface_zero_water": {
-                    "capex_tl": 419695752.0,
-                    "annual_water_m3": 0.0,
-                    "annual_om_tl": 0.0,
-                    "reached_population": 47760.0,
-                    "pop_per_1m_tl": 113.8
-                }
-            },
-            "priority_rank": 1
+      },
+      "code": "M01",
+      "mahalle_adi": "Demetevler",
+      "priority_score": 0.6786,
+      "h_score": 0.7041,
+      "e_score": 0.6585,
+      "v_score": 0.6658,
+      "vulnerable_share": 0.2847,
+      "r_ndvi": 0.3397,
+      "r_ndbi": 0.6603,
+      "positive_surface_cells": 205,
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 2
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 110060.6,
+          "reached_pop": 10390
         },
-        {
-            "mahalle_id": 2,
-            "mahalle_name": "Cebeci",
-            "ilce": "Çankaya",
-            "core_cells": 225,
-            "mean_lst_pred_c": 41.5,
-            "mean_priority_score": 0.5804,
-            "calibrated_pop_total": 41052.0,
-            "calibrated_pop_0_14": 7119.0,
-            "calibrated_pop_65_plus": 4554.0,
-            "calibrated_pop_vulnerable": 11672.0,
-            "high_priority_cells": 73,
-            "critical_facility_nearby_high_priority_cells": 73,
-            "intervention_distribution": {
-                "Serin Çatı / Serin Kaplama": 140,
-                "Karma Paket": 58,
-                "Ağaçlandırma / Küçük Park": 27
-            },
-            "suitability_areas_m2": {
-                "building_area_m2": 584780.3,
-                "road_parking_area_m2": 372241.2,
-                "public_open_area_m2": 118663.3
-            },
-            "scenarios": {
-                "shap_recommended": {
-                    "capex_tl": 403798985.0,
-                    "annual_water_m3": 35997.06,
-                    "annual_om_tl": 2699779.5,
-                    "reached_population": 41052.0,
-                    "pop_per_1m_tl": 101.66
-                },
-                "afforestation_only": {
-                    "capex_tl": 100863805.0,
-                    "annual_water_m3": 71197.98,
-                    "annual_om_tl": 5339848.5,
-                    "reached_population": 11713.0,
-                    "pop_per_1m_tl": 116.12
-                },
-                "cool_surface_zero_water": {
-                    "capex_tl": 401949030.0,
-                    "annual_water_m3": 0.0,
-                    "annual_om_tl": 0.0,
-                    "reached_population": 41052.0,
-                    "pop_per_1m_tl": 102.13
-                }
-            },
-            "priority_rank": 2
-        },
-        {
-            "mahalle_id": 3,
-            "mahalle_name": "Yenibatı",
-            "ilce": "Yenimahalle",
-            "core_cells": 240,
-            "mean_lst_pred_c": 35.08,
-            "mean_priority_score": 0.3314,
-            "calibrated_pop_total": 22891.0,
-            "calibrated_pop_0_14": 4457.0,
-            "calibrated_pop_65_plus": 2060.0,
-            "calibrated_pop_vulnerable": 6517.0,
-            "high_priority_cells": 0,
-            "critical_facility_nearby_high_priority_cells": 0,
-            "intervention_distribution": {
-                "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 174,
-                "Ağaçlandırma / Küçük Park": 33,
-                "Serin Çatı / Serin Kaplama": 33
-            },
-            "suitability_areas_m2": {
-                "building_area_m2": 325383.9,
-                "road_parking_area_m2": 577874.6,
-                "public_open_area_m2": 268082.4
-            },
-            "scenarios": {
-                "shap_recommended": {
-                    "capex_tl": 79405100.0,
-                    "annual_water_m3": 19614.72,
-                    "annual_om_tl": 1471104.0,
-                    "reached_population": 6057.0,
-                    "pop_per_1m_tl": 76.28
-                },
-                "afforestation_only": {
-                    "capex_tl": 227870040.0,
-                    "annual_water_m3": 160849.44,
-                    "annual_om_tl": 12063708.0,
-                    "reached_population": 9969.0,
-                    "pop_per_1m_tl": 43.75
-                },
-                "cool_surface_zero_water": {
-                    "capex_tl": 379368570.0,
-                    "annual_water_m3": 0.0,
-                    "annual_om_tl": 0.0,
-                    "reached_population": 22891.0,
-                    "pop_per_1m_tl": 60.34
-                }
-            },
-            "priority_rank": 3
-        },
-        {
-            "mahalle_id": 4,
-            "mahalle_name": "Koru",
-            "ilce": "Çankaya",
-            "core_cells": 256,
-            "mean_lst_pred_c": 25.35,
-            "mean_priority_score": 0.1384,
-            "calibrated_pop_total": 15977.0,
-            "calibrated_pop_0_14": 2569.0,
-            "calibrated_pop_65_plus": 1930.0,
-            "calibrated_pop_vulnerable": 4499.0,
-            "high_priority_cells": 0,
-            "critical_facility_nearby_high_priority_cells": 0,
-            "intervention_distribution": {
-                "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 256
-            },
-            "suitability_areas_m2": {
-                "building_area_m2": 108236.5,
-                "road_parking_area_m2": 350820.4,
-                "public_open_area_m2": 144434.4
-            },
-            "scenarios": {
-                "shap_recommended": {
-                    "capex_tl": 0.0,
-                    "annual_water_m3": 0.0,
-                    "annual_om_tl": 0.0,
-                    "reached_population": 0.0,
-                    "pop_per_1m_tl": 0.0
-                },
-                "afforestation_only": {
-                    "capex_tl": 122769240.0,
-                    "annual_water_m3": 86660.64,
-                    "annual_om_tl": 6499548.0,
-                    "reached_population": 4381.0,
-                    "pop_per_1m_tl": 35.68
-                },
-                "cool_surface_zero_water": {
-                    "capex_tl": 192803898.0,
-                    "annual_water_m3": 0.0,
-                    "annual_om_tl": 0.0,
-                    "reached_population": 15889.0,
-                    "pop_per_1m_tl": 82.41
-                }
-            },
-            "priority_rank": 4
+        "serin_yuzey": {
+          "suitable_area_m2": 999275.6,
+          "reached_pop": 47760
         }
-    ]
+      },
+      "priority_rank": 1,
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    {
+      "mahalle_id": 2,
+      "mahalle_name": "Cebeci",
+      "ilce": "Çankaya",
+      "core_cells": 225,
+      "mean_lst_obs_c": 42.33,
+      "mean_lst_pred_c": 42.41,
+      "mean_ndvi": 0.1866,
+      "mean_ndbi": 0.0788,
+      "mean_priority_score": 0.5922,
+      "calibrated_pop_total": 41051.5,
+      "calibrated_pop_0_14": 7118.6,
+      "calibrated_pop_65_plus": 4553.6,
+      "calibrated_pop_vulnerable": 11672.3,
+      "high_priority_cells": 99,
+      "critical_facility_nearby_high_priority_cells": 81,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 156,
+        "Karma Paket": 37,
+        "Ağaçlandırma / Küçük Park": 16,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 16
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 584780.3,
+        "road_parking_area_m2": 372241.2,
+        "public_open_area_m2": 118663.3
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 358169464.0,
+          "annual_water_m3": 23343.72,
+          "annual_om_tl": 1750779.0,
+          "reached_population": 37552.3,
+          "pop_per_1m_tl": 104.85
+        },
+        "afforestation_only": {
+          "capex_tl": 100863805.0,
+          "annual_water_m3": 71197.98,
+          "annual_om_tl": 5339848.5,
+          "reached_population": 11712.6,
+          "pop_per_1m_tl": 116.12
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 401949030.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 41051.5,
+          "pop_per_1m_tl": 102.13
+        }
+      },
+      "code": "M02",
+      "mahalle_adi": "Cebeci",
+      "priority_score": 0.5922,
+      "h_score": 0.6282,
+      "e_score": 0.5659,
+      "v_score": 0.5714,
+      "vulnerable_share": 0.2843,
+      "r_ndvi": 0.3214,
+      "r_ndbi": 0.6786,
+      "positive_surface_cells": 209,
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 8
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 118663.3,
+          "reached_pop": 11713
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 957021.5,
+          "reached_pop": 41052
+        }
+      },
+      "priority_rank": 2,
+      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    {
+      "mahalle_id": 3,
+      "mahalle_name": "Yenibatı",
+      "ilce": "Yenimahalle",
+      "core_cells": 240,
+      "mean_lst_obs_c": 43.1,
+      "mean_lst_pred_c": 42.82,
+      "mean_ndvi": 0.2419,
+      "mean_ndbi": 0.0098,
+      "mean_priority_score": 0.4519,
+      "calibrated_pop_total": 22890.7,
+      "calibrated_pop_0_14": 4457.0,
+      "calibrated_pop_65_plus": 2060.4,
+      "calibrated_pop_vulnerable": 6517.4,
+      "high_priority_cells": 2,
+      "critical_facility_nearby_high_priority_cells": 0,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 84,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 67,
+        "Ağaçlandırma / Küçük Park": 57,
+        "Karma Paket": 32
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 325383.9,
+        "road_parking_area_m2": 577874.6,
+        "public_open_area_m2": 268082.4
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 206743752.0,
+          "annual_water_m3": 32029.92,
+          "annual_om_tl": 2402244.0,
+          "reached_population": 15215.8,
+          "pop_per_1m_tl": 73.6
+        },
+        "afforestation_only": {
+          "capex_tl": 227870040.0,
+          "annual_water_m3": 160849.44,
+          "annual_om_tl": 12063708.0,
+          "reached_population": 9969.0,
+          "pop_per_1m_tl": 43.75
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 379368570.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 22890.7,
+          "pop_per_1m_tl": 60.34
+        }
+      },
+      "code": "M03",
+      "mahalle_adi": "Yenibatı",
+      "priority_score": 0.4519,
+      "h_score": 0.6841,
+      "e_score": 0.2957,
+      "v_score": 0.299,
+      "vulnerable_share": 0.2847,
+      "r_ndvi": 0.415,
+      "r_ndbi": 0.585,
+      "positive_surface_cells": 173,
+      "critical_facilities_300m": {
+        "okul": 14,
+        "saglik": 4
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 268082.4,
+          "reached_pop": 9969
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 903258.5,
+          "reached_pop": 22891
+        }
+      },
+      "priority_rank": 3,
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    {
+      "mahalle_id": 4,
+      "mahalle_name": "Koru",
+      "ilce": "Çankaya",
+      "core_cells": 256,
+      "mean_lst_obs_c": 40.91,
+      "mean_lst_pred_c": 41.48,
+      "mean_ndvi": 0.2487,
+      "mean_ndbi": -0.0007,
+      "mean_priority_score": 0.3163,
+      "calibrated_pop_total": 15977.5,
+      "calibrated_pop_0_14": 2569.2,
+      "calibrated_pop_65_plus": 1930.1,
+      "calibrated_pop_vulnerable": 4499.3,
+      "high_priority_cells": 0,
+      "critical_facility_nearby_high_priority_cells": 0,
+      "intervention_distribution": {
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 118,
+        "Serin Çatı / Serin Kaplama": 61,
+        "Ağaçlandırma / Küçük Park": 56,
+        "Karma Paket": 21
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 108236.5,
+        "road_parking_area_m2": 350820.4,
+        "public_open_area_m2": 144434.4
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 49692656.0,
+          "annual_water_m3": 5377.62,
+          "annual_om_tl": 403321.5,
+          "reached_population": 5227.2,
+          "pop_per_1m_tl": 105.19
+        },
+        "afforestation_only": {
+          "capex_tl": 122769240.0,
+          "annual_water_m3": 86660.64,
+          "annual_om_tl": 6499548.0,
+          "reached_population": 4380.9,
+          "pop_per_1m_tl": 35.68
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 192803898.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 15889.2,
+          "pop_per_1m_tl": 82.41
+        }
+      },
+      "code": "M04",
+      "mahalle_adi": "Koru",
+      "priority_score": 0.3163,
+      "h_score": 0.5006,
+      "e_score": 0.1934,
+      "v_score": 0.1934,
+      "vulnerable_share": 0.2816,
+      "r_ndvi": 0.5407,
+      "r_ndbi": 0.4593,
+      "positive_surface_cells": 138,
+      "critical_facilities_300m": {
+        "okul": 9,
+        "saglik": 2
+      },
+      "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 144434.4,
+          "reached_pop": 4381
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 459056.9,
+          "reached_pop": 15889
+        }
+      },
+      "priority_rank": 4,
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    }
+  ],
+  "by_code": {
+    "M01": {
+      "mahalle_id": 1,
+      "mahalle_name": "Demetevler",
+      "ilce": "Yenimahalle",
+      "core_cells": 225,
+      "mean_lst_obs_c": 42.92,
+      "mean_lst_pred_c": 42.97,
+      "mean_ndvi": 0.1856,
+      "mean_ndbi": 0.0711,
+      "mean_priority_score": 0.6786,
+      "calibrated_pop_total": 47760.0,
+      "calibrated_pop_0_14": 9299.1,
+      "calibrated_pop_65_plus": 4298.8,
+      "calibrated_pop_vulnerable": 13598.0,
+      "high_priority_cells": 192,
+      "critical_facility_nearby_high_priority_cells": 140,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 162,
+        "Karma Paket": 33,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 20,
+        "Ağaçlandırma / Küçük Park": 10
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 606783.9,
+        "road_parking_area_m2": 392491.7,
+        "public_open_area_m2": 110060.6
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 365007393.5,
+          "annual_water_m3": 7114.53,
+          "annual_om_tl": 533589.75,
+          "reached_population": 43343.9,
+          "pop_per_1m_tl": 118.75
+        },
+        "afforestation_only": {
+          "capex_tl": 93551510.0,
+          "annual_water_m3": 66036.36,
+          "annual_om_tl": 4952727.0,
+          "reached_population": 10389.9,
+          "pop_per_1m_tl": 111.06
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 419695752.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 47760.0,
+          "pop_per_1m_tl": 113.8
+        }
+      },
+      "code": "M01",
+      "mahalle_adi": "Demetevler",
+      "priority_score": 0.6786,
+      "h_score": 0.7041,
+      "e_score": 0.6585,
+      "v_score": 0.6658,
+      "vulnerable_share": 0.2847,
+      "r_ndvi": 0.3397,
+      "r_ndbi": 0.6603,
+      "positive_surface_cells": 205,
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 2
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 110060.6,
+          "reached_pop": 10390
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 999275.6,
+          "reached_pop": 47760
+        }
+      },
+      "priority_rank": 1,
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    "M02": {
+      "mahalle_id": 2,
+      "mahalle_name": "Cebeci",
+      "ilce": "Çankaya",
+      "core_cells": 225,
+      "mean_lst_obs_c": 42.33,
+      "mean_lst_pred_c": 42.41,
+      "mean_ndvi": 0.1866,
+      "mean_ndbi": 0.0788,
+      "mean_priority_score": 0.5922,
+      "calibrated_pop_total": 41051.5,
+      "calibrated_pop_0_14": 7118.6,
+      "calibrated_pop_65_plus": 4553.6,
+      "calibrated_pop_vulnerable": 11672.3,
+      "high_priority_cells": 99,
+      "critical_facility_nearby_high_priority_cells": 81,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 156,
+        "Karma Paket": 37,
+        "Ağaçlandırma / Küçük Park": 16,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 16
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 584780.3,
+        "road_parking_area_m2": 372241.2,
+        "public_open_area_m2": 118663.3
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 358169464.0,
+          "annual_water_m3": 23343.72,
+          "annual_om_tl": 1750779.0,
+          "reached_population": 37552.3,
+          "pop_per_1m_tl": 104.85
+        },
+        "afforestation_only": {
+          "capex_tl": 100863805.0,
+          "annual_water_m3": 71197.98,
+          "annual_om_tl": 5339848.5,
+          "reached_population": 11712.6,
+          "pop_per_1m_tl": 116.12
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 401949030.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 41051.5,
+          "pop_per_1m_tl": 102.13
+        }
+      },
+      "code": "M02",
+      "mahalle_adi": "Cebeci",
+      "priority_score": 0.5922,
+      "h_score": 0.6282,
+      "e_score": 0.5659,
+      "v_score": 0.5714,
+      "vulnerable_share": 0.2843,
+      "r_ndvi": 0.3214,
+      "r_ndbi": 0.6786,
+      "positive_surface_cells": 209,
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 8
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 118663.3,
+          "reached_pop": 11713
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 957021.5,
+          "reached_pop": 41052
+        }
+      },
+      "priority_rank": 2,
+      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    "M03": {
+      "mahalle_id": 3,
+      "mahalle_name": "Yenibatı",
+      "ilce": "Yenimahalle",
+      "core_cells": 240,
+      "mean_lst_obs_c": 43.1,
+      "mean_lst_pred_c": 42.82,
+      "mean_ndvi": 0.2419,
+      "mean_ndbi": 0.0098,
+      "mean_priority_score": 0.4519,
+      "calibrated_pop_total": 22890.7,
+      "calibrated_pop_0_14": 4457.0,
+      "calibrated_pop_65_plus": 2060.4,
+      "calibrated_pop_vulnerable": 6517.4,
+      "high_priority_cells": 2,
+      "critical_facility_nearby_high_priority_cells": 0,
+      "intervention_distribution": {
+        "Serin Çatı / Serin Kaplama": 84,
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 67,
+        "Ağaçlandırma / Küçük Park": 57,
+        "Karma Paket": 32
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 325383.9,
+        "road_parking_area_m2": 577874.6,
+        "public_open_area_m2": 268082.4
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 206743752.0,
+          "annual_water_m3": 32029.92,
+          "annual_om_tl": 2402244.0,
+          "reached_population": 15215.8,
+          "pop_per_1m_tl": 73.6
+        },
+        "afforestation_only": {
+          "capex_tl": 227870040.0,
+          "annual_water_m3": 160849.44,
+          "annual_om_tl": 12063708.0,
+          "reached_population": 9969.0,
+          "pop_per_1m_tl": 43.75
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 379368570.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 22890.7,
+          "pop_per_1m_tl": 60.34
+        }
+      },
+      "code": "M03",
+      "mahalle_adi": "Yenibatı",
+      "priority_score": 0.4519,
+      "h_score": 0.6841,
+      "e_score": 0.2957,
+      "v_score": 0.299,
+      "vulnerable_share": 0.2847,
+      "r_ndvi": 0.415,
+      "r_ndbi": 0.585,
+      "positive_surface_cells": 173,
+      "critical_facilities_300m": {
+        "okul": 14,
+        "saglik": 4
+      },
+      "suggested_action": "Serin Çatı / Serin Kaplama",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 268082.4,
+          "reached_pop": 9969
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 903258.5,
+          "reached_pop": 22891
+        }
+      },
+      "priority_rank": 3,
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    },
+    "M04": {
+      "mahalle_id": 4,
+      "mahalle_name": "Koru",
+      "ilce": "Çankaya",
+      "core_cells": 256,
+      "mean_lst_obs_c": 40.91,
+      "mean_lst_pred_c": 41.48,
+      "mean_ndvi": 0.2487,
+      "mean_ndbi": -0.0007,
+      "mean_priority_score": 0.3163,
+      "calibrated_pop_total": 15977.5,
+      "calibrated_pop_0_14": 2569.2,
+      "calibrated_pop_65_plus": 1930.1,
+      "calibrated_pop_vulnerable": 4499.3,
+      "high_priority_cells": 0,
+      "critical_facility_nearby_high_priority_cells": 0,
+      "intervention_distribution": {
+        "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 118,
+        "Serin Çatı / Serin Kaplama": 61,
+        "Ağaçlandırma / Küçük Park": 56,
+        "Karma Paket": 21
+      },
+      "suitability_areas_m2": {
+        "building_area_m2": 108236.5,
+        "road_parking_area_m2": 350820.4,
+        "public_open_area_m2": 144434.4
+      },
+      "scenarios": {
+        "shap_recommended": {
+          "capex_tl": 49692656.0,
+          "annual_water_m3": 5377.62,
+          "annual_om_tl": 403321.5,
+          "reached_population": 5227.2,
+          "pop_per_1m_tl": 105.19
+        },
+        "afforestation_only": {
+          "capex_tl": 122769240.0,
+          "annual_water_m3": 86660.64,
+          "annual_om_tl": 6499548.0,
+          "reached_population": 4380.9,
+          "pop_per_1m_tl": 35.68
+        },
+        "cool_surface_zero_water": {
+          "capex_tl": 192803898.0,
+          "annual_water_m3": 0.0,
+          "annual_om_tl": 0.0,
+          "reached_population": 15889.2,
+          "pop_per_1m_tl": 82.41
+        }
+      },
+      "code": "M04",
+      "mahalle_adi": "Koru",
+      "priority_score": 0.3163,
+      "h_score": 0.5006,
+      "e_score": 0.1934,
+      "v_score": 0.1934,
+      "vulnerable_share": 0.2816,
+      "r_ndvi": 0.5407,
+      "r_ndbi": 0.4593,
+      "positive_surface_cells": 138,
+      "critical_facilities_300m": {
+        "okul": 9,
+        "saglik": 2
+      },
+      "suggested_action": "Bölgesel Isı Dalgası / Acil Durum Uyarısı",
+      "web_scenarios": {
+        "agaclandirma": {
+          "suitable_area_m2": 144434.4,
+          "reached_pop": 4381
+        },
+        "serin_yuzey": {
+          "suitable_area_m2": 459056.9,
+          "reached_pop": 15889
+        }
+      },
+      "priority_rank": 4,
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir."
+    }
+  }
 }
