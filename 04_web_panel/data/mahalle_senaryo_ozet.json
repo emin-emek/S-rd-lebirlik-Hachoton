@@ -4,7 +4,7 @@
     "module": "Gerçek Uydu (Landsat 8/9 + Sentinel-2 + ERA5) + WorldPop 2025 + TÜİK 2025 + OSM",
     "output_crs": "EPSG:4326",
     "analysis_crs": "EPSG:32636",
-    "date_range": "2023-06-10 – 2026-08-22 (33 Gerçek Yaz Sahnesi, 100,902 gözlem)",
+    "date_range": "2023-06-10 – 2026-08-22 (62 Gerçek Yaz Sahnesi, 100,902 gözlem)",
     "total_cells": 2576,
     "core_cells": 946,
     "exact_gee_matched_cells": 2574,
@@ -54,9 +54,9 @@
     }
   },
   "critical_facilities_summary": {
-    "schools_count": 154,
-    "health_count": 286,
-    "total_facilities": 440,
+    "schools_count": 127,
+    "health_count": 32,
+    "total_facilities": 159,
     "high_priority_threshold_q75": 0.6084,
     "high_priority_cells": 644,
     "high_priority_within_300m_count": 517
