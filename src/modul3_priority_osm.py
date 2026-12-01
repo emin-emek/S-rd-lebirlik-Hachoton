@@ -10,6 +10,7 @@ EcoPulse Modül 3 & 4 — Görev 2, 3, 4 ve 5:
 """
 
 import os
+import json
 import numpy as np
 import pandas as pd
 import geopandas as gpd
@@ -212,6 +213,43 @@ def apply_shap_intervention_matrix(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return out
 
 
+def _load_ankara_species(config: Modul34Config) -> list[dict]:
+    """Ankara soğutma adayı ağaç türleri veri setini yükler."""
+    path = config.tree_species_json
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return data.get("species", [])
+
+
+def _recommend_species_for_mahalle(mahalle_name: str, species_list: list[dict]) -> list[dict]:
+    """Mahalle dokusuna uygun doğrulanmış Ankara soğutucu ağaç türlerini seçer."""
+    m_low = mahalle_name.lower()
+    recs = []
+    for sp in species_list:
+        textures = sp.get("recommended_ankara_textures", [])
+        if any(m_low in t.lower() for t in textures):
+            recs.append({
+                "id": sp["id"],
+                "latin_name": sp["latin_name"],
+                "turkish_name": sp["turkish_name"],
+                "category": sp["category"],
+                "crown_diameter_m": [sp["crown_diameter_m_min"], sp["crown_diameter_m_max"]],
+                "height_m": [sp["height_m_min"], sp["height_m_max"]],
+                "wucols_ks_category": sp["wucols_ks_category"],
+                "wucols_ks_range": sp["wucols_ks_range"],
+                "growth_rate": sp["growth_rate"],
+                "maturity_years_range": sp["maturity_years_range"],
+                "drought_tolerance": sp["drought_tolerance"],
+                "ts8146_min_pipe_distance_m": sp["ts8146_min_pipe_distance_m"],
+                "ogm_price_small_tl": sp["ogm_price_small_tl"],
+                "ogm_price_large_tl": sp["ogm_price_large_tl"],
+                "cooling_role": sp["cooling_role"],
+            })
+    return recs
+
+
 def compute_osm_suitability_and_scenarios(gdf: gpd.GeoDataFrame, config: Modul34Config) -> tuple[gpd.GeoDataFrame, dict]:
     """
     Görev 5: OSM bina ayak izleri, yol/otopark ve kamusal açık alan katmanlarıyla
@@ -307,6 +345,7 @@ def compute_osm_suitability_and_scenarios(gdf: gpd.GeoDataFrame, config: Modul34
 
     # Mahalle bazında senaryo özetleri (Çekirdek hücreler: is_buffer == 0)
     core = out[out["is_buffer"] == 0].copy()
+    species_list = _load_ankara_species(config)
     mahalle_summaries = []
 
     for (m_id, m_name), grp in core.groupby(["mahalle_id", "mahalle_name"]):
@@ -380,6 +419,7 @@ def compute_osm_suitability_and_scenarios(gdf: gpd.GeoDataFrame, config: Modul34
                     "pop_per_1m_tl": _per_1m(cool_reached_pop, cool_capex),
                 },
             },
+            "recommended_tree_species": _recommend_species_for_mahalle(m_name, species_list),
         })
 
     # Öncelik puanına göre sırala
