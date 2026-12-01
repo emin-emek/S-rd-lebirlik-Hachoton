@@ -12,6 +12,7 @@ class Modul34Config:
     # Girdi Dosyaları
     ml_shap_csv: str = "ml_shap_100m.csv"
     pilot_geojson: str = "pilot_mahalleler.geojson"
+    tree_species_json: str = "data/ankara_agac_turleri.json"
 
     # İndirilen Ham Veri Klasörleri (Scratch)
     worldpop_dir: str = r"C:\Users\Eylül\.gemini\antigravity\brain\a8731857-f31c-4853-a569-099f24cf0e51\scratch\worldpop"
@@ -79,5 +80,9 @@ class Modul34Config:
         "worldpop_agesex_2025_dir": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/",
         "tuik_adnks_2025": "https://data.tuik.gov.tr/ (ADNKS 2025 İl/İlçe/Mahalle Nüfus İstatistikleri)",
         "osm_overpass": "https://overpass-api.de/api/interpreter (OpenStreetMap via osmnx 2.2.0)",
-        "abb_seffaf_ankara": "https://seffaf.ankara.bel.tr/ & https://ulasav.csb.gov.tr/"
+        "abb_seffaf_ankara": "https://seffaf.ankara.bel.tr/ & https://ulasav.csb.gov.tr/",
+        "abb_tree_guides": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı (Ankara İklimine Uygun Yerli Yapraklı & İbreli Ağaç Rehberleri)",
+        "ogm_fidan_prices": "https://www.ogm.gov.tr/ (OGM 2025-2026 Fidan Satış Fiyat Listeleri)",
+        "wucols_fao56": "UCANR WUCOLS IV & MGM Ankara FAO-56 ETo",
+        "ts8146_standard": "TS 8146 Şehiriçi Yol ve Meydan Ağaçlandırması Tasarım ve Dikim Kuralları"
     })
