@@ -1,0 +1,450 @@
+{
+  "metadata": {
+    "project": "EcoPulse - Ankara Urban Heat Island (UHI)",
+    "dataset": "Ankara Kentsel Ağaçlandırma ve Soğutma Aday Türleri Veri Seti",
+    "region": "Ankara, Türkiye",
+    "sources": {
+      "abb_yaprakli_pdf": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı - Ankara İklimine Uygun Yerli Yapraklı Ağaç ve Ağaççıklar",
+      "abb_ibreli_pdf": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı - Ankara İklimine Uygun Yerli İbreli Ağaç ve Ağaççık Türleri",
+      "wucols_iv": "UC Davis / UCANR WUCOLS IV (Water Use Classification of Landscape Species)",
+      "fao56_eto_mgm": "FAO-56 Penman-Monteith & MGM Ankara Referans Evapotranspirasyon (ETo) Normal Haritaları",
+      "ogm_prices": "Orman Genel Müdürlüğü (OGM) 2025-2026 Fidan Satış Fiyat Listeleri",
+      "ts8146": "TS 8146 Şehiriçi Yol ve Meydan Ağaçlandırması Tasarım ve Dikim Kuralları"
+    },
+    "ankara_irrigation_norm": {
+      "abb_first_4_years": "Sıcak dönemlerde haftada 1 sulama",
+      "abb_after_4_years": "Ayda 1 sulama yeterli",
+      "ankara_eto_annual_mm": [
+        900,
+        1200
+      ],
+      "ankara_eto_summer_peak_mm_month": "170-220+ (Temmuz-Ağustos, ~5.5-7.0 mm/gün)",
+      "wucols_formula": "ET_L = ETo * Kd * Kmc * Ks"
+    },
+    "ts8146_infrastructure_rules": {
+      "min_pipe_distance_m": 2.5,
+      "min_sidewalk_width_m": 1.5,
+      "min_root_area_normal_m2": 3.0,
+      "min_root_area_small_m2": 2.0,
+      "min_root_radius_from_trunk_m": 1.0,
+      "min_clearance_pedestrian_m": 2.5,
+      "min_clearance_vehicle_m": 4.5,
+      "typical_building_distance_m": "3.0-5.0",
+      "typical_street_spacing_m": "6.0-12.0"
+    }
+  },
+  "species": [
+    {
+      "id": "celtis_australis",
+      "latin_name": "Celtis australis",
+      "turkish_name": "Çitlembik",
+      "category": "Yapraklı",
+      "height_m_min": 10.0,
+      "height_m_max": 12.0,
+      "crown_diameter_m_min": 10.0,
+      "crown_diameter_m_max": 12.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "Yakın tür C. sinensis referansı",
+      "growth_rate": "Hızlı (50-80 cm/yıl)",
+      "maturity_years_range": "10-20 yıl (fonksiyonel)",
+      "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+      "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+      "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+      "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+      "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+      "recommended_ankara_textures": [
+        "Demetevler",
+        "Cebeci",
+        "Yenibatı"
+      ]
+    },
+    {
+      "id": "sophora_japonica",
+      "latin_name": "Sophora japonica",
+      "turkish_name": "Japon Soforası",
+      "category": "Yapraklı",
+      "height_m_min": 25.0,
+      "height_m_max": 30.0,
+      "crown_diameter_m_min": 15.0,
+      "crown_diameter_m_max": 20.0,
+      "wucols_ks_category": "Düşük-Orta (L-M)",
+      "wucols_ks_range": [
+        0.2,
+        0.5
+      ],
+      "wucols_note": "WUCOLS IV (Styphnolobium japonicum)",
+      "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+      "maturity_years_range": "20-30+ yıl",
+      "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+      "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+      "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+      "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+      "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+      "recommended_ankara_textures": [
+        "Cebeci",
+        "Yenibatı",
+        "Koru"
+      ]
+    },
+    {
+      "id": "platanus_orientalis",
+      "latin_name": "Platanus orientalis",
+      "turkish_name": "Doğu Çınarı",
+      "category": "Yapraklı",
+      "height_m_min": 30.0,
+      "height_m_max": 40.0,
+      "crown_diameter_m_min": 25.0,
+      "crown_diameter_m_max": 30.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV",
+      "growth_rate": "Hızlı",
+      "maturity_years_range": "30-50 yıl",
+      "ogm_price_small_tl": null,
+      "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+      "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+      "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+      "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+      "recommended_ankara_textures": [
+        "Yenibatı",
+        "Koru",
+        "Cebeci (park/kampüs)"
+      ]
+    },
+    {
+      "id": "tilia_tomentosa",
+      "latin_name": "Tilia tomentosa",
+      "turkish_name": "Gümüşi Ihlamur",
+      "category": "Yapraklı",
+      "height_m_min": 25.0,
+      "height_m_max": 30.0,
+      "crown_diameter_m_min": 8.0,
+      "crown_diameter_m_max": 15.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV Tilia spp. (T. argentea taç: 12-15 m)",
+      "growth_rate": "Orta / Dengeli",
+      "maturity_years_range": "40-80+ yıl",
+      "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+      "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+      "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+      "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+      "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+      "recommended_ankara_textures": [
+        "Cebeci",
+        "Yenibatı",
+        "Koru"
+      ]
+    },
+    {
+      "id": "acer_platanoides",
+      "latin_name": "Acer platanoides",
+      "turkish_name": "Çınar Yapraklı Akçaağaç",
+      "category": "Yapraklı",
+      "height_m_min": 15.0,
+      "height_m_max": 20.0,
+      "crown_diameter_m_min": 8.0,
+      "crown_diameter_m_max": 15.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV",
+      "growth_rate": "Orta-Hızlı",
+      "maturity_years_range": "20-50 yıl",
+      "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+      "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+      "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+      "drought_tolerance": "Orta (şiddetli kuraklıkta ek sulama ister)",
+      "root_spread_and_invasiveness": "Sığ, yoğun, lifli yüzey kökleri yüksek riskli; ekolojik istilacılık yüksek",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Geniş yeşil alanlarda yoğun gölgeleme (dar kaldırımlarda kök riski)",
+      "recommended_ankara_textures": [
+        "Yenibatı",
+        "Koru"
+      ]
+    },
+    {
+      "id": "fraxinus_excelsior",
+      "latin_name": "Fraxinus excelsior",
+      "turkish_name": "Dişbudak",
+      "category": "Yapraklı",
+      "height_m_min": 20.0,
+      "height_m_max": 30.0,
+      "crown_diameter_m_min": 10.0,
+      "crown_diameter_m_max": 15.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV Fraxinus spp.",
+      "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+      "maturity_years_range": "~25 yıl",
+      "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+      "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+      "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+      "drought_tolerance": "Orta",
+      "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+      "recommended_ankara_textures": [
+        "Yenibatı",
+        "Koru",
+        "Cebeci"
+      ]
+    },
+    {
+      "id": "quercus_robur",
+      "latin_name": "Quercus robur",
+      "turkish_name": "Saplı Meşe",
+      "category": "Yapraklı",
+      "height_m_min": 30.0,
+      "height_m_max": 40.0,
+      "crown_diameter_m_min": 20.0,
+      "crown_diameter_m_max": 30.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV",
+      "growth_rate": "Yavaş (önce derin kök)",
+      "maturity_years_range": "40-80+ yıl",
+      "ogm_price_small_tl": "67.00 (Tüplü-Kaplı 3+0)",
+      "ogm_price_large_tl": "430.00 (10-12 cm); 512.00 (12-14 cm); 599.00 (14-16 cm Rootball)",
+      "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+      "drought_tolerance": "Yüksek (olgunlukta kurak dönemlere dayanıklı)",
+      "root_spread_and_invasiveness": "Güçlü derin kazık kök + geniş yayılım; istilacılık düşük",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Uzun ömürlü büyük park ve yeşil koridor ana gölge ağacı",
+      "recommended_ankara_textures": [
+        "Koru",
+        "Yenibatı"
+      ]
+    },
+    {
+      "id": "robinia_pseudoacacia",
+      "latin_name": "Robinia pseudoacacia",
+      "turkish_name": "Yalancı Akasya",
+      "category": "Yapraklı",
+      "height_m_min": 25.0,
+      "height_m_max": 30.0,
+      "crown_diameter_m_min": null,
+      "crown_diameter_m_max": null,
+      "wucols_ks_category": "Düşük-Orta (L-M)",
+      "wucols_ks_range": [
+        0.2,
+        0.3
+      ],
+      "wucols_note": "ABB PDF'te taç çapı belirtilmemiş",
+      "growth_rate": "Çok Hızlı (ilk 10-15 yıl)",
+      "maturity_years_range": "20-40 yıl",
+      "ogm_price_small_tl": "7-14 (1+0); 10-17 (2+0); 14-20 (3+0 çıplak köklü)",
+      "ogm_price_large_tl": "673-942 (Rootball 18-20 cm)",
+      "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+      "drought_tolerance": "Çok Yüksek (fakir ve kuru topraklara uyumlu)",
+      "root_spread_and_invasiveness": "Yatay, agresif, yoğun kök sürgünü (suckering); istilacılık yüksek",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Hızlı öncü soğutma (kök sürgünü nedeniyle yalnızca şev/kontrollü açık alan)",
+      "recommended_ankara_textures": [
+        "Yenibatı (şev/boş alan)",
+        "Koru (çeper)"
+      ]
+    },
+    {
+      "id": "cercis_siliquastrum",
+      "latin_name": "Cercis siliquastrum",
+      "turkish_name": "Erguvan",
+      "category": "Yapraklı",
+      "height_m_min": 7.0,
+      "height_m_max": 15.0,
+      "crown_diameter_m_min": 3.0,
+      "crown_diameter_m_max": 4.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "WUCOLS IV",
+      "growth_rate": "Yavaş-Orta",
+      "maturity_years_range": "20 yıl (küçük ağaç); 20-50 yıl (tam)",
+      "ogm_price_small_tl": "91.00 (Kaplı 2+2 yaş, 2026; 2025 2+1: 52.00)",
+      "ogm_price_large_tl": null,
+      "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+      "drought_tolerance": "Orta-Yüksek (kireçli/kurak topraklara uyumlu)",
+      "root_spread_and_invasiveness": "Küçük taç ve sınırlı kök; dar sokak/refüj için güvenli",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Dar kaldırım ve cep parklarda altyapı dostu gölgeleme",
+      "recommended_ankara_textures": [
+        "Demetevler",
+        "Cebeci"
+      ]
+    },
+    {
+      "id": "catalpa_bignonioides",
+      "latin_name": "Catalpa bignonioides",
+      "turkish_name": "Katalpa",
+      "category": "Yapraklı",
+      "height_m_min": 7.0,
+      "height_m_max": 15.0,
+      "crown_diameter_m_min": null,
+      "crown_diameter_m_max": null,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "ABB PDF'te taç çapı belirtilmemiş",
+      "growth_rate": "Hızlı-Orta",
+      "maturity_years_range": "20-30 yıl",
+      "ogm_price_small_tl": "91.00 (Kaplı)",
+      "ogm_price_large_tl": "430.00 (Saksılı <6)",
+      "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+      "drought_tolerance": "Orta (geniş yapraklar yazın nem ister)",
+      "root_spread_and_invasiveness": "Etli, yayvan kökler; orta risk",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Geniş yaprakları ile noktasal gölgeleme",
+      "recommended_ankara_textures": [
+        "Cebeci",
+        "Yenibatı"
+      ]
+    },
+    {
+      "id": "acer_negundo",
+      "latin_name": "Acer negundo",
+      "turkish_name": "Dişbudak Yapraklı Akçaağaç",
+      "category": "Yapraklı",
+      "height_m_min": 10.0,
+      "height_m_max": 20.0,
+      "crown_diameter_m_min": 6.0,
+      "crown_diameter_m_max": 8.0,
+      "wucols_ks_category": "Orta (M)",
+      "wucols_ks_range": [
+        0.4,
+        0.6
+      ],
+      "wucols_note": "ABB PDF: kısa ömürlü öncü ağaç",
+      "growth_rate": "Hızlı",
+      "maturity_years_range": "15-30 yıl",
+      "ogm_price_small_tl": "70-100 (OGM küçük boy tüplü/kaplı)",
+      "ogm_price_large_tl": "350-3600 (piyasa büyük boy)",
+      "ogm_price_source": "OGM 2025-2026 küçük boy + piyasa büyük boy ref.",
+      "drought_tolerance": "Yüksek (ABB: düşük nemde de yaşar, rüzgara dayanıksız)",
+      "root_spread_and_invasiveness": "Yaygın yüzey kökleri; rüzgarda dal kırılma riski",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Geçici hızlı gölgeleme (yavaş büyüyen uzun ömürlü türlerle birlikte)",
+      "recommended_ankara_textures": [
+        "Yenibatı",
+        "Koru"
+      ]
+    },
+    {
+      "id": "pinus_nigra",
+      "latin_name": "Pinus nigra",
+      "turkish_name": "Karaçam",
+      "category": "İbreli",
+      "height_m_min": 15.0,
+      "height_m_max": 30.0,
+      "crown_diameter_m_min": null,
+      "crown_diameter_m_max": null,
+      "wucols_ks_category": "Düşük-Orta (L-M)",
+      "wucols_ks_range": [
+        0.2,
+        0.4
+      ],
+      "wucols_note": "ABB İbreli PDF'te taç çapı belirtilmemiş",
+      "growth_rate": "Orta-Hızlı (30-60 cm/yıl)",
+      "maturity_years_range": "25 yıl (fonksiyonel); 25-50 yıl (tam)",
+      "ogm_price_small_tl": "46.00 (Kaplı 1+2, 2+2)",
+      "ogm_price_large_tl": "1079.00 (Saksılı 125-150 cm)",
+      "ogm_price_source": "OGM Eskişehir 2026 Fidan Satış Fiyat Listesi",
+      "drought_tolerance": "Yüksek (Ankara doğal örtüsü, don/kuraklık direnci)",
+      "root_spread_and_invasiveness": "Gevşek toprakta kazık, sıkışık kentte yatay yüzey kökü; istilacılık düşük/orta",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Kış-yaz herdemyeşil çeper/rüzgar perdesi (yaz LST soğutması yapraklıdan düşük)",
+      "recommended_ankara_textures": [
+        "Koru",
+        "Yenibatı"
+      ]
+    },
+    {
+      "id": "cedrus_libani",
+      "latin_name": "Cedrus libani",
+      "turkish_name": "Lübnan / Toros Sediri",
+      "category": "İbreli",
+      "height_m_min": 15.0,
+      "height_m_max": 25.0,
+      "crown_diameter_m_min": null,
+      "crown_diameter_m_max": null,
+      "wucols_ks_category": "Düşük-Orta (L-M)",
+      "wucols_ks_range": [
+        0.2,
+        0.4
+      ],
+      "wucols_note": "ABB İbreli PDF'te taç çapı belirtilmemiş",
+      "growth_rate": "Yavaş (ilk 20 yıl kök ağırlıklı)",
+      "maturity_years_range": "20-50+ yıl",
+      "ogm_price_small_tl": "31.00 (Topraklı 2+0); 56.00 (Kaplı 1+2); 60.00 (Kaplı 1+3)",
+      "ogm_price_large_tl": null,
+      "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+      "drought_tolerance": "Yüksek (karasal iklime uyumlu)",
+      "root_spread_and_invasiveness": "Gençte kazık, yaşlıda ağır/geniş yüzey kökleri; büyük park ister",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Geniş park ve yeşil koridorlarda kalıcı herdemyeşil gölge",
+      "recommended_ankara_textures": [
+        "Koru",
+        "Yenibatı"
+      ]
+    },
+    {
+      "id": "cupressus_arizonica",
+      "latin_name": "Cupressus arizonica",
+      "turkish_name": "Mavi Arizona Servisi",
+      "category": "İbreli",
+      "height_m_min": 10.0,
+      "height_m_max": 15.0,
+      "crown_diameter_m_min": null,
+      "crown_diameter_m_max": null,
+      "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+      "wucols_ks_range": [
+        0.1,
+        0.3
+      ],
+      "wucols_note": "ABB İbreli PDF'te taç çapı belirtilmemiş",
+      "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+      "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+      "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+      "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+      "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+      "drought_tolerance": "Çok Yüksek",
+      "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+      "ts8146_min_pipe_distance_m": 2.5,
+      "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+      "recommended_ankara_textures": [
+        "Koru",
+        "Yenibatı",
+        "Demetevler (refüj)"
+      ]
+    }
+  ]
+}
