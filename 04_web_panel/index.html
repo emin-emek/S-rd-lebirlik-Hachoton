@@ -584,6 +584,145 @@
           </div>
         </section>
 
+        <!-- Modül C1: Gerçek Veri Tabanlı Serin Çatı (Cool Roof) Eleme Hunisi & Fiziksel Enerji Modülü -->
+        <section id="cool-roof-panel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700">Sentinel-2 Albedo + PVGIS + CRRC</div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-tight mt-0.5">Serin Çatı Eleme Hunisi &amp; Enerji Analizi</h3>
+            </div>
+            <span id="cr-mahalle-badge" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-900 border border-sky-200">
+              —
+            </span>
+          </div>
+
+          <!-- 4 Adımlı Şeffaf Eleme Hunisi -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2 text-[11px]">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Şeffaf Çatı Eleme Hunisi (EPSG:32636 Metrik)</div>
+
+            <div>
+              <div class="flex justify-between gap-2 mb-0.5">
+                <span class="font-semibold text-slate-700">1. Toplam OSM Çatı Alanı</span>
+                <span id="cr-funnel-1-val" class="font-bold text-slate-900 text-right">—</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-slate-500 rounded-full" style="width:100%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-2 mb-0.5">
+                <span class="font-semibold text-slate-700">2. Ölçek Uygun Çatı (≥ 300 m²)</span>
+                <span id="cr-funnel-2-val" class="font-bold text-slate-900 text-right">—</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="cr-funnel-2-bar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width:40%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-2 mb-0.5">
+                <span class="font-semibold text-slate-700">3. Koyu Çatı (S2 α &lt; 0,25, -3 m tampon)</span>
+                <span id="cr-funnel-3-val" class="font-bold text-sky-900 text-right">—</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="cr-funnel-3-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width:35%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-2 mb-0.5">
+                <span class="font-semibold text-slate-800">4. SHAP Öncelikli Koyu Çatı (r_NDBI ≥ %40)</span>
+                <span id="cr-funnel-4-val" class="font-extrabold text-teal-800 text-right">—</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="cr-funnel-4-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width:30%"></div>
+              </div>
+            </div>
+
+            <p id="cr-audit-note" class="text-[10px] text-slate-600 pt-1 border-t border-slate-200 leading-snug"></p>
+          </div>
+
+          <!-- Seçili 100 m Hücre Koyu Çatı Kutusu (Yalnızca hücre seçilince görünür) -->
+          <div id="cr-cell-box" class="hidden rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-2 text-[10px] text-indigo-950 font-medium leading-snug">
+            <span id="cr-cell-text"></span>
+          </div>
+
+          <!-- CRRC Malzeme + Eleme Kapsamı + Güncellenebilir Maliyet -->
+          <div class="bg-sky-50/40 border border-sky-200 rounded-lg p-2.5 space-y-2">
+            <div>
+              <label for="cr-material" class="block text-[11px] font-bold text-slate-800 mb-1">
+                CRRC Doğrulanmış Çatı Malzemesi (3 Yıllık Yaşlanmış α)
+              </label>
+              <select id="cr-material" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+              <p id="cr-mat-source" class="text-[10px] text-slate-600 mt-1 leading-snug"></p>
+            </div>
+
+            <div>
+              <label for="cr-filter-mode" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Hedef Koyu Çatı Kapsamı
+              </label>
+              <select id="cr-filter-mode" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="shap_dark_025">SHAP + Koyu Çatı (r_NDBI ≥ %40 &amp; α &lt; 0,25) — Önerilen</option>
+                <option value="all_dark_025">Tüm Büyük Koyu Çatılar (≥ 300 m² &amp; α &lt; 0,25)</option>
+                <option value="all_dark_030">Genişletilmiş Eşik (≥ 300 m² &amp; α &lt; 0,30)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-700 font-medium">Serin Çatı Birim Maliyeti (Güncellenebilir)</span>
+                <span id="cr-cost-label" class="font-bold text-slate-900">450 TL/m²</span>
+              </div>
+              <input id="cr-cost-slider" type="range" min="200" max="1800" step="25" value="450" class="eco-slider" />
+            </div>
+          </div>
+
+          <!-- 4 Fiziksel & Ekonomik Çıktı Kartı -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-lg bg-amber-50/70 border border-amber-200 p-2.5">
+              <div class="text-[10px] font-semibold text-amber-900">Geri Yansıtılan Yaz Enerjisi (ΔE<sub>yaz</sub>)</div>
+              <div id="cr-energy-mwh" class="text-sm font-extrabold text-amber-950 mt-0.5">—</div>
+              <div class="text-[9px] text-amber-800 leading-tight mt-0.5">Haz–Ağu emilmeyip yansıtılan güneş enerjisi (klima tasarrufu değildir)</div>
+            </div>
+
+            <div class="rounded-lg bg-sky-50/70 border border-sky-200 p-2.5">
+              <div class="text-[10px] font-semibold text-sky-900">Albedo Artışı (Δα — 3 Yıl Yaşlanmış)</div>
+              <div id="cr-albedo-jump" class="text-xs font-extrabold text-sky-950 mt-1">—</div>
+              <div class="text-[9px] text-sky-800 leading-tight mt-0.5">Sentinel-2 (Bonafoni &amp; Sekertekin 2020) → CRRC</div>
+            </div>
+
+            <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+              <div class="text-[10px] font-semibold text-slate-600">Tahmini Maliyet &amp; Su Avantajı</div>
+              <div id="cr-cost-total" class="text-sm font-extrabold text-slate-900 mt-0.5">—</div>
+              <div class="text-[10px] font-bold text-emerald-700 mt-0.5">Yıllık Sulama: 0 L</div>
+            </div>
+
+            <div class="rounded-lg bg-teal-50/70 border border-teal-200 p-2.5">
+              <div class="text-[10px] font-semibold text-teal-900">Tahmini LST Aralığı (Ön Değ.)</div>
+              <div class="text-[10px] text-teal-950 mt-0.5">Çatı: <strong id="cr-lst-roof">—</strong></div>
+              <div class="text-[10px] text-teal-950">Mahalle: <strong id="cr-lst-mahalle">—</strong></div>
+              <div class="text-[9px] text-teal-800 leading-tight mt-0.5">Literatür ön değerlendirmesi (3B CFD değildir)</div>
+            </div>
+          </div>
+
+          <!-- Sosyal & Kritik Tesis Özeti -->
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] bg-slate-50 border border-slate-200 rounded-lg p-2">
+            <div>
+              <div class="text-slate-500">Erişilen Nüfus</div>
+              <div id="cr-pop-reached" class="font-bold text-slate-900">—</div>
+            </div>
+            <div>
+              <div class="text-slate-500">300 m Kritik Tesis</div>
+              <div id="cr-fac-300m" class="font-bold text-slate-900">—</div>
+            </div>
+            <div>
+              <div class="text-slate-500">Kamu / Büyük Koyu</div>
+              <div id="cr-pub-dark" class="font-bold text-slate-900">—</div>
+            </div>
+          </div>
+        </section>
+
         <!-- Modül C2: Doğrulanmış Ankara Soğutucu Ağaç Türleri Kataloğu (ABB, OGM 2025–2026 & TS 8146) -->
         <section id="species-panel-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
@@ -721,6 +860,7 @@
             <li>• <strong>Fidan Maliyeti, Su İhtiyacı &amp; Altyapı Normları:</strong> <a class="text-teal-700 underline" href="https://www.ogm.gov.tr/" target="_blank" rel="noopener">OGM 2025–2026 Fidan Satış Fiyat Listeleri</a>, UCANR WUCOLS IV, MGM Ankara FAO-56 ET₀ ve <strong>TS 8146</strong> Şehiriçi Yol ve Meydan Ağaçlandırması Standardı</li>
             <li>• <strong>Türkiye &amp; Ankara Resmî Asfalt Envanteri:</strong> <a class="text-teal-700 underline" href="https://www.asmud.org.tr/Tair.asp" target="_blank" rel="noopener">ASMÜD 2024</a> (26,7M ton BSK), <a class="text-teal-700 underline" href="https://www.kgm.gov.tr/" target="_blank" rel="noopener">KGM 01.01.2026</a> (Ankara 1.806,8 km), İSFALT 2024 (s. 50), ABB 2024 (2,54M ton) &amp; Çankaya 2024</li>
             <li>• <strong>Hakemli Asfalt Saha Soğuma Ölçümleri (DOI):</strong> <a class="text-teal-700 underline" href="https://doi.org/10.1038/s41467-023-36972-5" target="_blank" rel="noopener">Schneider vd. 2023 (<em>Nature Communications</em>)</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/ma14123431" target="_blank" rel="noopener"><em>Materials</em> 2021</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/coatings9120802" target="_blank" rel="noopener"><em>Coatings</em> 2019</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/buildings11030094" target="_blank" rel="noopener"><em>Buildings</em> 2021</a> &amp; <a class="text-teal-700 underline" href="https://doi.org/10.3390/ma19235080" target="_blank" rel="noopener"><em>Materials</em> 2026</a></li>
+            <li>• <strong>Serin Çatı Albedosu, GHI &amp; CRRC:</strong> Sentinel-2 L2A 10 m yaz medyan albedosu (Bonafoni &amp; Sekertekin 2020; ≥ 300 m² &amp; −3 m iç tampon), <a class="text-teal-700 underline" href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">AB JRC PVGIS-SARAH3 API</a> (yalnızca Haz–Ağu GHI) ve <a class="text-teal-700 underline" href="https://coolroofs.org/directory" target="_blank" rel="noopener">CRRC 3 Yıllık Yaşlanmış Albedo</a> kataloğu</li>
           </ul>
         </div>
       </div>
@@ -737,11 +877,12 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js?v=20261202"></script>
-  <script src="js/warnings.js?v=20261202"></script>
-  <script src="js/scenario.js?v=20261202"></script>
-  <script src="js/panel.js?v=20261202"></script>
-  <script src="js/map.js?v=20261202"></script>
-  <script src="js/app.js?v=20261202"></script>
+  <script src="js/utils.js?v=20261202b"></script>
+  <script src="js/warnings.js?v=20261202b"></script>
+  <script src="js/scenario.js?v=20261202b"></script>
+  <script src="js/cool_roof.js?v=20261202b"></script>
+  <script src="js/panel.js?v=20261202b"></script>
+  <script src="js/map.js?v=20261202b"></script>
+  <script src="js/app.js?v=20261202b"></script>
 </body>
 </html>

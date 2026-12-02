@@ -1,0 +1,3737 @@
+{
+  "project": "EcoPulse — %100 Gerçek Veri Tabanlı Serin Çatı (Cool Roof) Analizi",
+  "zero_synthetic_data": true,
+  "crs": "EPSG:32636 (WGS 84 / UTM Zone 36N — Metrik)",
+  "methodology": {
+    "building_source": "OpenStreetMap Overpass API (çekirdek poligona EPSG:32636 kesimli bina ayak izleri)",
+    "mixed_pixel_guard": "≥ 300 m² ölçek filtresi + -3 m iç tampon (negative buffer) üzerinden 10 m Sentinel-2 piksel örneklemesi",
+    "albedo_source": {
+      "collection": "COPERNICUS/S2_SR_HARMONIZED (Planetary Computer sentinel-2-l2a)",
+      "resolution_m": 10,
+      "formula": "Bonafoni & Sekertekin (2020): 0.2266*B2 + 0.1236*B3 + 0.1573*B4 + 0.3417*B8 + 0.1170*B11 + 0.0338*B12",
+      "scl_kept_classes": [
+        4,
+        5,
+        7
+      ],
+      "scene_count": 4,
+      "scenes": [
+        {
+          "scene_id": "S2A_MSIL2A_20230804T083601_R064_T36TVK_20230804T142136",
+          "date": "2023-08-04",
+          "cloud_cover_pct": 0.0
+        },
+        {
+          "scene_id": "S2B_MSIL2A_20240803T083559_R064_T36TVK_20240803T112301",
+          "date": "2024-08-03",
+          "cloud_cover_pct": 0.0
+        },
+        {
+          "scene_id": "S2B_MSIL2A_20250729T083559_R064_T36TVK_20250729T112449",
+          "date": "2025-07-29",
+          "cloud_cover_pct": 0.0
+        },
+        {
+          "scene_id": "S2A_MSIL2A_20260701T084501_R064_T36TVK_20260701T134111",
+          "date": "2026-07-01",
+          "cloud_cover_pct": 0.02
+        }
+      ]
+    },
+    "ghi_note": "AB JRC PVGIS API üzerinden yalnızca Haziran–Ağustos (JJA) toplam yatay güneş ışınımı; kış ısıtma yükü yan etkisi nedeniyle yıllık toplam kullanılmaz.",
+    "energy_formula": "ΔE_yaz (MWh) = (GHI_Haz-Ağu × max(0, α_hedef_aged − α_mevcut) × A_uygun) / 1000",
+    "energy_disclaimer": "Yaz boyunca yüzey tarafından emilmeyip geri yansıtılan güneş enerjisidir; kesin klima elektrik tasarrufu değildir.",
+    "lst_disclaimer": "Literatür tabanlı ön değerlendirme aralığıdır; kesin °C düşüşü veya 3B hava sıcaklığı (CFD) simülasyonu değildir.",
+    "osm_completeness_note": "OSM Türkiye konut stokunda binaların çoğu building=yes etiketlidir; yapı ayrımı 'kamu/büyük yapı vs. diğer' olarak sadeleştirilmiştir. Pilot dışı genişlemede Overture Maps / Microsoft Building Footprints ile tamamlayıcı kontrol önerilir."
+  },
+  "materials": [
+    {
+      "id": "elastomeric_white",
+      "name": "Yüksek Yansıtıcılı Beyaz Elastomerik Çatı Kaplaması",
+      "short_name": "Beyaz Elastomerik Boya",
+      "crrc_class": "Liquid-Applied Elastomeric Roof Coating (CRRC Rated)",
+      "initial_albedo": 0.83,
+      "aged_albedo": 0.7,
+      "thermal_emittance": 0.89,
+      "default_cost_tl_m2": 450,
+      "roof_lst_delta_min_c": -7.0,
+      "roof_lst_delta_max_c": -12.0,
+      "suitable_roof_types": "Düz/az eğimli teras çatılar, okul, hastane, kamu ve büyük apartman blokları",
+      "source": "CRRC Rated Roof Products Directory (3-year aged benchmark ~0,68–0,72); ÇŞİDB birim fiyat & piyasa referansı"
+    },
+    {
+      "id": "cool_tpo_membrane",
+      "name": "Serin Beyaz TPO / PVC veya Serin Bitümlü Membran",
+      "short_name": "Serin TPO / Bitümlü Membran",
+      "crrc_class": "Single-Ply Cool Membrane / Cap Sheet (CRRC Rated)",
+      "initial_albedo": 0.78,
+      "aged_albedo": 0.65,
+      "thermal_emittance": 0.87,
+      "default_cost_tl_m2": 750,
+      "roof_lst_delta_min_c": -5.5,
+      "roof_lst_delta_max_c": -10.0,
+      "suitable_roof_types": "Geniş ticari/kamu çatıları, AVM, depo ve düz betonarme teras çatılar",
+      "source": "CRRC Rated Roof Products Directory (3-year aged benchmark ~0,63–0,68); ÇŞİDB su yalıtım pozları referansı"
+    },
+    {
+      "id": "cool_tile_metal",
+      "name": "Serin Pigmentli Kiremit / Yüksek Yansıtıcılı Metal Çatı",
+      "short_name": "Serin Kiremit / Metal Çatı",
+      "crrc_class": "Cool-Color Steep-Slope Tile / PVDF Coated Metal (CRRC Rated)",
+      "initial_albedo": 0.5,
+      "aged_albedo": 0.45,
+      "thermal_emittance": 0.85,
+      "default_cost_tl_m2": 950,
+      "roof_lst_delta_min_c": -3.5,
+      "roof_lst_delta_max_c": -6.5,
+      "suitable_roof_types": "Eğimli konut çatıları (Ankara apartman stoku) ve çelik/panel çatı kaplamaları",
+      "source": "CRRC Rated Roof Products Directory (steep-slope 3-year aged ~0,40–0,50); üretici teknik föyleri"
+    }
+  ],
+  "by_code": {
+    "M01": {
+      "code": "M01",
+      "mahalle_id": 1,
+      "mahalle_name": "Demetevler",
+      "ilce": "Yenimahalle",
+      "core_cells": 225,
+      "core_area_m2": 2250000.0,
+      "pvgis": {
+        "source": "EU JRC PVGIS API (PVGIS-SARAH3)",
+        "api_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+        "lat": 39.97093,
+        "lon": 32.80151,
+        "years_span": "2005–2023",
+        "june_kwh_m2": 209.38,
+        "july_kwh_m2": 239.13,
+        "august_kwh_m2": 215.46,
+        "summer_jja_ghi_kwh_m2": 663.97
+      },
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 2
+      },
+      "funnel": {
+        "total_buildings_count": 2777,
+        "total_roof_area_m2": 606778.5,
+        "total_roof_share_pct": 27.0,
+        "scale_eligible_min_m2": 300,
+        "scale_eligible_count": 466,
+        "scale_eligible_area_m2": 225997.6,
+        "scale_eligible_mean_albedo": 0.217,
+        "dark_threshold_025": {
+          "threshold": 0.25,
+          "count": 436,
+          "area_m2": 206463.9,
+          "core_share_pct": 9.18,
+          "mean_albedo": 0.206,
+          "public_or_large_count": 20,
+          "public_or_large_area_m2": 18160.8,
+          "reached_pop": 42627,
+          "shap_r_ndbi_40_area_m2": 188325.5,
+          "shap_r_ndbi_40_share_pct": 8.37,
+          "shap_r_ndbi_40_mean_albedo": 0.206,
+          "shap_r_ndbi_40_cells": 175,
+          "shap_r_ndbi_40_reached_pop": 38145,
+          "shap_r_ndbi_60_area_m2": 159860.4
+        },
+        "dark_threshold_030": {
+          "threshold": 0.3,
+          "count": 462,
+          "area_m2": 220612.0,
+          "core_share_pct": 9.8,
+          "mean_albedo": 0.21
+        }
+      },
+      "existing_osm_audit": {
+        "existing_panel_building_area_m2": 606783.9,
+        "existing_panel_road_parking_m2": 392491.7,
+        "existing_panel_combined_cool_m2": 999275.6
+      }
+    },
+    "M02": {
+      "code": "M02",
+      "mahalle_id": 2,
+      "mahalle_name": "Cebeci",
+      "ilce": "Çankaya",
+      "core_cells": 225,
+      "core_area_m2": 2250000.0,
+      "pvgis": {
+        "source": "EU JRC PVGIS API (PVGIS-SARAH3)",
+        "api_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+        "lat": 39.935,
+        "lon": 32.87769,
+        "years_span": "2005–2023",
+        "june_kwh_m2": 206.18,
+        "july_kwh_m2": 236.82,
+        "august_kwh_m2": 212.77,
+        "summer_jja_ghi_kwh_m2": 655.78
+      },
+      "critical_facilities_300m": {
+        "okul": 16,
+        "saglik": 8
+      },
+      "funnel": {
+        "total_buildings_count": 1889,
+        "total_roof_area_m2": 598987.8,
+        "total_roof_share_pct": 26.6,
+        "scale_eligible_min_m2": 300,
+        "scale_eligible_count": 734,
+        "scale_eligible_area_m2": 379570.0,
+        "scale_eligible_mean_albedo": 0.24,
+        "dark_threshold_025": {
+          "threshold": 0.25,
+          "count": 626,
+          "area_m2": 299378.9,
+          "core_share_pct": 13.31,
+          "mean_albedo": 0.206,
+          "public_or_large_count": 82,
+          "public_or_large_area_m2": 80666.7,
+          "reached_pop": 37123,
+          "shap_r_ndbi_40_area_m2": 273909.8,
+          "shap_r_ndbi_40_share_pct": 12.17,
+          "shap_r_ndbi_40_mean_albedo": 0.207,
+          "shap_r_ndbi_40_cells": 176,
+          "shap_r_ndbi_40_reached_pop": 33971,
+          "shap_r_ndbi_60_area_m2": 237065.2
+        },
+        "dark_threshold_030": {
+          "threshold": 0.3,
+          "count": 686,
+          "area_m2": 331652.4,
+          "core_share_pct": 14.74,
+          "mean_albedo": 0.212
+        }
+      },
+      "existing_osm_audit": {
+        "existing_panel_building_area_m2": 584780.3,
+        "existing_panel_road_parking_m2": 372241.2,
+        "existing_panel_combined_cool_m2": 957021.5
+      }
+    },
+    "M03": {
+      "code": "M03",
+      "mahalle_id": 3,
+      "mahalle_name": "Yenibatı",
+      "ilce": "Yenimahalle (Batıkent)",
+      "core_cells": 240,
+      "core_area_m2": 2400000.0,
+      "pvgis": {
+        "source": "EU JRC PVGIS API (PVGIS-SARAH3)",
+        "api_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+        "lat": 39.96896,
+        "lon": 32.72014,
+        "years_span": "2005–2023",
+        "june_kwh_m2": 212.38,
+        "july_kwh_m2": 240.2,
+        "august_kwh_m2": 215.86,
+        "summer_jja_ghi_kwh_m2": 668.44
+      },
+      "critical_facilities_300m": {
+        "okul": 14,
+        "saglik": 4
+      },
+      "funnel": {
+        "total_buildings_count": 1259,
+        "total_roof_area_m2": 325382.3,
+        "total_roof_share_pct": 13.6,
+        "scale_eligible_min_m2": 300,
+        "scale_eligible_count": 174,
+        "scale_eligible_area_m2": 182724.7,
+        "scale_eligible_mean_albedo": 0.252,
+        "dark_threshold_025": {
+          "threshold": 0.25,
+          "count": 152,
+          "area_m2": 107695.1,
+          "core_share_pct": 4.49,
+          "mean_albedo": 0.199,
+          "public_or_large_count": 29,
+          "public_or_large_area_m2": 45592.1,
+          "reached_pop": 10197,
+          "shap_r_ndbi_40_area_m2": 52160.0,
+          "shap_r_ndbi_40_share_pct": 2.17,
+          "shap_r_ndbi_40_mean_albedo": 0.206,
+          "shap_r_ndbi_40_cells": 46,
+          "shap_r_ndbi_40_reached_pop": 5038,
+          "shap_r_ndbi_60_area_m2": 25743.1
+        },
+        "dark_threshold_030": {
+          "threshold": 0.3,
+          "count": 163,
+          "area_m2": 145830.3,
+          "core_share_pct": 6.08,
+          "mean_albedo": 0.219
+        }
+      },
+      "existing_osm_audit": {
+        "existing_panel_building_area_m2": 325383.9,
+        "existing_panel_road_parking_m2": 577874.6,
+        "existing_panel_combined_cool_m2": 903258.5
+      }
+    },
+    "M04": {
+      "code": "M04",
+      "mahalle_id": 4,
+      "mahalle_name": "Koru",
+      "ilce": "Çankaya (Çayyolu)",
+      "core_cells": 256,
+      "core_area_m2": 2560000.0,
+      "pvgis": {
+        "source": "EU JRC PVGIS API (PVGIS-SARAH3)",
+        "api_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+        "lat": 39.88648,
+        "lon": 32.70293,
+        "years_span": "2005–2023",
+        "june_kwh_m2": 208.82,
+        "july_kwh_m2": 237.96,
+        "august_kwh_m2": 213.58,
+        "summer_jja_ghi_kwh_m2": 660.36
+      },
+      "critical_facilities_300m": {
+        "okul": 9,
+        "saglik": 2
+      },
+      "funnel": {
+        "total_buildings_count": 319,
+        "total_roof_area_m2": 108238.5,
+        "total_roof_share_pct": 4.2,
+        "scale_eligible_min_m2": 300,
+        "scale_eligible_count": 95,
+        "scale_eligible_area_m2": 72655.9,
+        "scale_eligible_mean_albedo": 0.245,
+        "dark_threshold_025": {
+          "threshold": 0.25,
+          "count": 65,
+          "area_m2": 44021.7,
+          "core_share_pct": 1.72,
+          "mean_albedo": 0.204,
+          "public_or_large_count": 9,
+          "public_or_large_area_m2": 10489.3,
+          "reached_pop": 5037,
+          "shap_r_ndbi_40_area_m2": 4468.5,
+          "shap_r_ndbi_40_share_pct": 0.17,
+          "shap_r_ndbi_40_mean_albedo": 0.21,
+          "shap_r_ndbi_40_cells": 8,
+          "shap_r_ndbi_40_reached_pop": 780,
+          "shap_r_ndbi_60_area_m2": 896.6
+        },
+        "dark_threshold_030": {
+          "threshold": 0.3,
+          "count": 83,
+          "area_m2": 60561.2,
+          "core_share_pct": 2.37,
+          "mean_albedo": 0.221
+        }
+      },
+      "existing_osm_audit": {
+        "existing_panel_building_area_m2": 108236.5,
+        "existing_panel_road_parking_m2": 350820.4,
+        "existing_panel_combined_cool_m2": 459056.9
+      }
+    }
+  },
+  "cell_dark_roof_025": {
+    "CELL_00131": {
+      "dark_roof_area_m2": 1889.8,
+      "dark_roof_frac": 0.189,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00132": {
+      "dark_roof_area_m2": 3054.0,
+      "dark_roof_frac": 0.3054,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_00133": {
+      "dark_roof_area_m2": 1280.7,
+      "dark_roof_frac": 0.1281,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00135": {
+      "dark_roof_area_m2": 369.6,
+      "dark_roof_frac": 0.037,
+      "mean_roof_albedo": 0.177,
+      "shap_eligible": true
+    },
+    "CELL_00137": {
+      "dark_roof_area_m2": 120.8,
+      "dark_roof_frac": 0.0121,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00138": {
+      "dark_roof_area_m2": 504.1,
+      "dark_roof_frac": 0.0504,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00139": {
+      "dark_roof_area_m2": 332.9,
+      "dark_roof_frac": 0.0333,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": true
+    },
+    "CELL_00140": {
+      "dark_roof_area_m2": 227.0,
+      "dark_roof_frac": 0.0227,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_00141": {
+      "dark_roof_area_m2": 745.3,
+      "dark_roof_frac": 0.0745,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00142": {
+      "dark_roof_area_m2": 308.1,
+      "dark_roof_frac": 0.0308,
+      "mean_roof_albedo": 0.237,
+      "shap_eligible": true
+    },
+    "CELL_00143": {
+      "dark_roof_area_m2": 1119.3,
+      "dark_roof_frac": 0.1119,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00144": {
+      "dark_roof_area_m2": 519.7,
+      "dark_roof_frac": 0.052,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00145": {
+      "dark_roof_area_m2": 1246.0,
+      "dark_roof_frac": 0.1246,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00156": {
+      "dark_roof_area_m2": 4684.5,
+      "dark_roof_frac": 0.4684,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00157": {
+      "dark_roof_area_m2": 4583.4,
+      "dark_roof_frac": 0.4583,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00158": {
+      "dark_roof_area_m2": 1166.3,
+      "dark_roof_frac": 0.1166,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": true
+    },
+    "CELL_00160": {
+      "dark_roof_area_m2": 678.6,
+      "dark_roof_frac": 0.0679,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": true
+    },
+    "CELL_00163": {
+      "dark_roof_area_m2": 0.1,
+      "dark_roof_frac": 0.0,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00164": {
+      "dark_roof_area_m2": 794.9,
+      "dark_roof_frac": 0.0795,
+      "mean_roof_albedo": 0.232,
+      "shap_eligible": true
+    },
+    "CELL_00165": {
+      "dark_roof_area_m2": 235.0,
+      "dark_roof_frac": 0.0235,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00168": {
+      "dark_roof_area_m2": 388.1,
+      "dark_roof_frac": 0.0388,
+      "mean_roof_albedo": 0.234,
+      "shap_eligible": true
+    },
+    "CELL_00169": {
+      "dark_roof_area_m2": 445.0,
+      "dark_roof_frac": 0.0445,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": false
+    },
+    "CELL_00170": {
+      "dark_roof_area_m2": 1668.4,
+      "dark_roof_frac": 0.1668,
+      "mean_roof_albedo": 0.183,
+      "shap_eligible": true
+    },
+    "CELL_00181": {
+      "dark_roof_area_m2": 1648.7,
+      "dark_roof_frac": 0.1649,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": true
+    },
+    "CELL_00182": {
+      "dark_roof_area_m2": 2610.6,
+      "dark_roof_frac": 0.2611,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00183": {
+      "dark_roof_area_m2": 1209.4,
+      "dark_roof_frac": 0.1209,
+      "mean_roof_albedo": 0.154,
+      "shap_eligible": false
+    },
+    "CELL_00185": {
+      "dark_roof_area_m2": 239.1,
+      "dark_roof_frac": 0.0239,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": false
+    },
+    "CELL_00187": {
+      "dark_roof_area_m2": 863.8,
+      "dark_roof_frac": 0.0864,
+      "mean_roof_albedo": 0.167,
+      "shap_eligible": true
+    },
+    "CELL_00188": {
+      "dark_roof_area_m2": 930.9,
+      "dark_roof_frac": 0.0931,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00189": {
+      "dark_roof_area_m2": 317.3,
+      "dark_roof_frac": 0.0317,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00191": {
+      "dark_roof_area_m2": 611.6,
+      "dark_roof_frac": 0.0612,
+      "mean_roof_albedo": 0.184,
+      "shap_eligible": true
+    },
+    "CELL_00192": {
+      "dark_roof_area_m2": 957.6,
+      "dark_roof_frac": 0.0958,
+      "mean_roof_albedo": 0.232,
+      "shap_eligible": true
+    },
+    "CELL_00193": {
+      "dark_roof_area_m2": 1311.3,
+      "dark_roof_frac": 0.1311,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00194": {
+      "dark_roof_area_m2": 900.7,
+      "dark_roof_frac": 0.0901,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_00195": {
+      "dark_roof_area_m2": 687.5,
+      "dark_roof_frac": 0.0687,
+      "mean_roof_albedo": 0.241,
+      "shap_eligible": false
+    },
+    "CELL_00206": {
+      "dark_roof_area_m2": 2071.9,
+      "dark_roof_frac": 0.2072,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00207": {
+      "dark_roof_area_m2": 291.8,
+      "dark_roof_frac": 0.0292,
+      "mean_roof_albedo": 0.164,
+      "shap_eligible": false
+    },
+    "CELL_00208": {
+      "dark_roof_area_m2": 132.3,
+      "dark_roof_frac": 0.0132,
+      "mean_roof_albedo": 0.232,
+      "shap_eligible": false
+    },
+    "CELL_00209": {
+      "dark_roof_area_m2": 668.5,
+      "dark_roof_frac": 0.0668,
+      "mean_roof_albedo": 0.232,
+      "shap_eligible": false
+    },
+    "CELL_00210": {
+      "dark_roof_area_m2": 390.7,
+      "dark_roof_frac": 0.0391,
+      "mean_roof_albedo": 0.152,
+      "shap_eligible": false
+    },
+    "CELL_00211": {
+      "dark_roof_area_m2": 462.1,
+      "dark_roof_frac": 0.0462,
+      "mean_roof_albedo": 0.245,
+      "shap_eligible": false
+    },
+    "CELL_00212": {
+      "dark_roof_area_m2": 301.4,
+      "dark_roof_frac": 0.0301,
+      "mean_roof_albedo": 0.133,
+      "shap_eligible": true
+    },
+    "CELL_00213": {
+      "dark_roof_area_m2": 257.8,
+      "dark_roof_frac": 0.0258,
+      "mean_roof_albedo": 0.133,
+      "shap_eligible": true
+    },
+    "CELL_00214": {
+      "dark_roof_area_m2": 309.3,
+      "dark_roof_frac": 0.0309,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00215": {
+      "dark_roof_area_m2": 337.7,
+      "dark_roof_frac": 0.0338,
+      "mean_roof_albedo": 0.235,
+      "shap_eligible": true
+    },
+    "CELL_00216": {
+      "dark_roof_area_m2": 1031.3,
+      "dark_roof_frac": 0.1031,
+      "mean_roof_albedo": 0.191,
+      "shap_eligible": true
+    },
+    "CELL_00217": {
+      "dark_roof_area_m2": 1208.2,
+      "dark_roof_frac": 0.1208,
+      "mean_roof_albedo": 0.222,
+      "shap_eligible": false
+    },
+    "CELL_00218": {
+      "dark_roof_area_m2": 883.0,
+      "dark_roof_frac": 0.0883,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00219": {
+      "dark_roof_area_m2": 565.4,
+      "dark_roof_frac": 0.0565,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00220": {
+      "dark_roof_area_m2": 639.4,
+      "dark_roof_frac": 0.0639,
+      "mean_roof_albedo": 0.222,
+      "shap_eligible": true
+    },
+    "CELL_00231": {
+      "dark_roof_area_m2": 1009.6,
+      "dark_roof_frac": 0.101,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": false
+    },
+    "CELL_00232": {
+      "dark_roof_area_m2": 19.9,
+      "dark_roof_frac": 0.002,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": false
+    },
+    "CELL_00233": {
+      "dark_roof_area_m2": 4.9,
+      "dark_roof_frac": 0.0005,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": false
+    },
+    "CELL_00234": {
+      "dark_roof_area_m2": 147.2,
+      "dark_roof_frac": 0.0147,
+      "mean_roof_albedo": 0.232,
+      "shap_eligible": false
+    },
+    "CELL_00235": {
+      "dark_roof_area_m2": 599.8,
+      "dark_roof_frac": 0.06,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": false
+    },
+    "CELL_00236": {
+      "dark_roof_area_m2": 2871.9,
+      "dark_roof_frac": 0.2872,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": false
+    },
+    "CELL_00237": {
+      "dark_roof_area_m2": 695.1,
+      "dark_roof_frac": 0.0695,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": false
+    },
+    "CELL_00238": {
+      "dark_roof_area_m2": 459.9,
+      "dark_roof_frac": 0.046,
+      "mean_roof_albedo": 0.162,
+      "shap_eligible": true
+    },
+    "CELL_00239": {
+      "dark_roof_area_m2": 485.2,
+      "dark_roof_frac": 0.0485,
+      "mean_roof_albedo": 0.178,
+      "shap_eligible": true
+    },
+    "CELL_00240": {
+      "dark_roof_area_m2": 1374.0,
+      "dark_roof_frac": 0.1374,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00241": {
+      "dark_roof_area_m2": 235.5,
+      "dark_roof_frac": 0.0235,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_00242": {
+      "dark_roof_area_m2": 144.0,
+      "dark_roof_frac": 0.0144,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00243": {
+      "dark_roof_area_m2": 524.2,
+      "dark_roof_frac": 0.0524,
+      "mean_roof_albedo": 0.234,
+      "shap_eligible": true
+    },
+    "CELL_00244": {
+      "dark_roof_area_m2": 371.1,
+      "dark_roof_frac": 0.0371,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00245": {
+      "dark_roof_area_m2": 283.1,
+      "dark_roof_frac": 0.0283,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00256": {
+      "dark_roof_area_m2": 1241.7,
+      "dark_roof_frac": 0.1242,
+      "mean_roof_albedo": 0.171,
+      "shap_eligible": true
+    },
+    "CELL_00257": {
+      "dark_roof_area_m2": 468.5,
+      "dark_roof_frac": 0.0469,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00258": {
+      "dark_roof_area_m2": 1556.1,
+      "dark_roof_frac": 0.1556,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00259": {
+      "dark_roof_area_m2": 700.7,
+      "dark_roof_frac": 0.0701,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00260": {
+      "dark_roof_area_m2": 712.8,
+      "dark_roof_frac": 0.0713,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00261": {
+      "dark_roof_area_m2": 535.3,
+      "dark_roof_frac": 0.0535,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": true
+    },
+    "CELL_00262": {
+      "dark_roof_area_m2": 898.5,
+      "dark_roof_frac": 0.0898,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": false
+    },
+    "CELL_00263": {
+      "dark_roof_area_m2": 17.7,
+      "dark_roof_frac": 0.0018,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00264": {
+      "dark_roof_area_m2": 822.6,
+      "dark_roof_frac": 0.0823,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": true
+    },
+    "CELL_00265": {
+      "dark_roof_area_m2": 719.9,
+      "dark_roof_frac": 0.072,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00266": {
+      "dark_roof_area_m2": 886.8,
+      "dark_roof_frac": 0.0887,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00269": {
+      "dark_roof_area_m2": 445.6,
+      "dark_roof_frac": 0.0446,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": true
+    },
+    "CELL_00270": {
+      "dark_roof_area_m2": 1034.1,
+      "dark_roof_frac": 0.1034,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_00281": {
+      "dark_roof_area_m2": 3435.0,
+      "dark_roof_frac": 0.3435,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00282": {
+      "dark_roof_area_m2": 1400.2,
+      "dark_roof_frac": 0.14,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00283": {
+      "dark_roof_area_m2": 618.6,
+      "dark_roof_frac": 0.0619,
+      "mean_roof_albedo": 0.224,
+      "shap_eligible": true
+    },
+    "CELL_00284": {
+      "dark_roof_area_m2": 86.3,
+      "dark_roof_frac": 0.0086,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_00286": {
+      "dark_roof_area_m2": 22.4,
+      "dark_roof_frac": 0.0022,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_00287": {
+      "dark_roof_area_m2": 385.2,
+      "dark_roof_frac": 0.0385,
+      "mean_roof_albedo": 0.237,
+      "shap_eligible": false
+    },
+    "CELL_00288": {
+      "dark_roof_area_m2": 254.9,
+      "dark_roof_frac": 0.0255,
+      "mean_roof_albedo": 0.196,
+      "shap_eligible": true
+    },
+    "CELL_00289": {
+      "dark_roof_area_m2": 739.3,
+      "dark_roof_frac": 0.0739,
+      "mean_roof_albedo": 0.157,
+      "shap_eligible": true
+    },
+    "CELL_00290": {
+      "dark_roof_area_m2": 1442.7,
+      "dark_roof_frac": 0.1443,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": true
+    },
+    "CELL_00291": {
+      "dark_roof_area_m2": 165.1,
+      "dark_roof_frac": 0.0165,
+      "mean_roof_albedo": 0.235,
+      "shap_eligible": true
+    },
+    "CELL_00292": {
+      "dark_roof_area_m2": 232.2,
+      "dark_roof_frac": 0.0232,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00293": {
+      "dark_roof_area_m2": 657.3,
+      "dark_roof_frac": 0.0657,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00306": {
+      "dark_roof_area_m2": 3094.4,
+      "dark_roof_frac": 0.3094,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00307": {
+      "dark_roof_area_m2": 1103.4,
+      "dark_roof_frac": 0.1103,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00308": {
+      "dark_roof_area_m2": 1263.9,
+      "dark_roof_frac": 0.1264,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00309": {
+      "dark_roof_area_m2": 712.9,
+      "dark_roof_frac": 0.0713,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00310": {
+      "dark_roof_area_m2": 911.4,
+      "dark_roof_frac": 0.0911,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00311": {
+      "dark_roof_area_m2": 960.1,
+      "dark_roof_frac": 0.096,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00312": {
+      "dark_roof_area_m2": 1266.8,
+      "dark_roof_frac": 0.1267,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": false
+    },
+    "CELL_00313": {
+      "dark_roof_area_m2": 648.1,
+      "dark_roof_frac": 0.0648,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00314": {
+      "dark_roof_area_m2": 1117.2,
+      "dark_roof_frac": 0.1117,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00315": {
+      "dark_roof_area_m2": 1415.2,
+      "dark_roof_frac": 0.1415,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_00316": {
+      "dark_roof_area_m2": 402.1,
+      "dark_roof_frac": 0.0402,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_00318": {
+      "dark_roof_area_m2": 541.1,
+      "dark_roof_frac": 0.0541,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_00320": {
+      "dark_roof_area_m2": 344.1,
+      "dark_roof_frac": 0.0344,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00331": {
+      "dark_roof_area_m2": 3085.9,
+      "dark_roof_frac": 0.3086,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": true
+    },
+    "CELL_00332": {
+      "dark_roof_area_m2": 2214.8,
+      "dark_roof_frac": 0.2215,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": true
+    },
+    "CELL_00333": {
+      "dark_roof_area_m2": 1162.1,
+      "dark_roof_frac": 0.1162,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": true
+    },
+    "CELL_00334": {
+      "dark_roof_area_m2": 179.4,
+      "dark_roof_frac": 0.0179,
+      "mean_roof_albedo": 0.161,
+      "shap_eligible": true
+    },
+    "CELL_00335": {
+      "dark_roof_area_m2": 136.8,
+      "dark_roof_frac": 0.0137,
+      "mean_roof_albedo": 0.161,
+      "shap_eligible": true
+    },
+    "CELL_00336": {
+      "dark_roof_area_m2": 394.1,
+      "dark_roof_frac": 0.0394,
+      "mean_roof_albedo": 0.24,
+      "shap_eligible": true
+    },
+    "CELL_00337": {
+      "dark_roof_area_m2": 1190.6,
+      "dark_roof_frac": 0.1191,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": true
+    },
+    "CELL_00338": {
+      "dark_roof_area_m2": 879.6,
+      "dark_roof_frac": 0.088,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00339": {
+      "dark_roof_area_m2": 1163.7,
+      "dark_roof_frac": 0.1164,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00340": {
+      "dark_roof_area_m2": 907.1,
+      "dark_roof_frac": 0.0907,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_00341": {
+      "dark_roof_area_m2": 520.7,
+      "dark_roof_frac": 0.0521,
+      "mean_roof_albedo": 0.241,
+      "shap_eligible": true
+    },
+    "CELL_00342": {
+      "dark_roof_area_m2": 2033.4,
+      "dark_roof_frac": 0.2033,
+      "mean_roof_albedo": 0.234,
+      "shap_eligible": true
+    },
+    "CELL_00343": {
+      "dark_roof_area_m2": 1201.6,
+      "dark_roof_frac": 0.1202,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_00356": {
+      "dark_roof_area_m2": 4254.8,
+      "dark_roof_frac": 0.4255,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00357": {
+      "dark_roof_area_m2": 2302.9,
+      "dark_roof_frac": 0.2303,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00358": {
+      "dark_roof_area_m2": 1362.6,
+      "dark_roof_frac": 0.1363,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00360": {
+      "dark_roof_area_m2": 708.5,
+      "dark_roof_frac": 0.0708,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00361": {
+      "dark_roof_area_m2": 30.2,
+      "dark_roof_frac": 0.003,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": true
+    },
+    "CELL_00362": {
+      "dark_roof_area_m2": 1018.8,
+      "dark_roof_frac": 0.1019,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": false
+    },
+    "CELL_00363": {
+      "dark_roof_area_m2": 1808.1,
+      "dark_roof_frac": 0.1808,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00364": {
+      "dark_roof_area_m2": 1297.6,
+      "dark_roof_frac": 0.1298,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00365": {
+      "dark_roof_area_m2": 1751.6,
+      "dark_roof_frac": 0.1752,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00366": {
+      "dark_roof_area_m2": 922.3,
+      "dark_roof_frac": 0.0922,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_00367": {
+      "dark_roof_area_m2": 1369.2,
+      "dark_roof_frac": 0.1369,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00368": {
+      "dark_roof_area_m2": 1247.7,
+      "dark_roof_frac": 0.1248,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_00369": {
+      "dark_roof_area_m2": 1100.8,
+      "dark_roof_frac": 0.1101,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_00370": {
+      "dark_roof_area_m2": 52.2,
+      "dark_roof_frac": 0.0052,
+      "mean_roof_albedo": 0.233,
+      "shap_eligible": true
+    },
+    "CELL_00381": {
+      "dark_roof_area_m2": 3401.2,
+      "dark_roof_frac": 0.3401,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00382": {
+      "dark_roof_area_m2": 1996.7,
+      "dark_roof_frac": 0.1997,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00383": {
+      "dark_roof_area_m2": 398.0,
+      "dark_roof_frac": 0.0398,
+      "mean_roof_albedo": 0.246,
+      "shap_eligible": true
+    },
+    "CELL_00384": {
+      "dark_roof_area_m2": 396.2,
+      "dark_roof_frac": 0.0396,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_00385": {
+      "dark_roof_area_m2": 1365.7,
+      "dark_roof_frac": 0.1366,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00386": {
+      "dark_roof_area_m2": 1180.2,
+      "dark_roof_frac": 0.118,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00387": {
+      "dark_roof_area_m2": 662.0,
+      "dark_roof_frac": 0.0662,
+      "mean_roof_albedo": 0.179,
+      "shap_eligible": false
+    },
+    "CELL_00388": {
+      "dark_roof_area_m2": 1493.0,
+      "dark_roof_frac": 0.1493,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00389": {
+      "dark_roof_area_m2": 1272.4,
+      "dark_roof_frac": 0.1272,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00390": {
+      "dark_roof_area_m2": 1482.3,
+      "dark_roof_frac": 0.1482,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_00391": {
+      "dark_roof_area_m2": 35.8,
+      "dark_roof_frac": 0.0036,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_00392": {
+      "dark_roof_area_m2": 271.7,
+      "dark_roof_frac": 0.0272,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": false
+    },
+    "CELL_00394": {
+      "dark_roof_area_m2": 755.5,
+      "dark_roof_frac": 0.0755,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00395": {
+      "dark_roof_area_m2": 797.0,
+      "dark_roof_frac": 0.0797,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_00406": {
+      "dark_roof_area_m2": 2607.8,
+      "dark_roof_frac": 0.2608,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00407": {
+      "dark_roof_area_m2": 4013.6,
+      "dark_roof_frac": 0.4014,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00408": {
+      "dark_roof_area_m2": 953.8,
+      "dark_roof_frac": 0.0954,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": true
+    },
+    "CELL_00409": {
+      "dark_roof_area_m2": 547.7,
+      "dark_roof_frac": 0.0548,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00411": {
+      "dark_roof_area_m2": 1152.9,
+      "dark_roof_frac": 0.1153,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00412": {
+      "dark_roof_area_m2": 1204.8,
+      "dark_roof_frac": 0.1205,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": false
+    },
+    "CELL_00413": {
+      "dark_roof_area_m2": 2145.8,
+      "dark_roof_frac": 0.2146,
+      "mean_roof_albedo": 0.206,
+      "shap_eligible": true
+    },
+    "CELL_00414": {
+      "dark_roof_area_m2": 1963.5,
+      "dark_roof_frac": 0.1963,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00415": {
+      "dark_roof_area_m2": 1521.2,
+      "dark_roof_frac": 0.1521,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00416": {
+      "dark_roof_area_m2": 302.2,
+      "dark_roof_frac": 0.0302,
+      "mean_roof_albedo": 0.247,
+      "shap_eligible": true
+    },
+    "CELL_00417": {
+      "dark_roof_area_m2": 891.8,
+      "dark_roof_frac": 0.0892,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": true
+    },
+    "CELL_00419": {
+      "dark_roof_area_m2": 468.7,
+      "dark_roof_frac": 0.0469,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00420": {
+      "dark_roof_area_m2": 6.8,
+      "dark_roof_frac": 0.0007,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": false
+    },
+    "CELL_00431": {
+      "dark_roof_area_m2": 2369.9,
+      "dark_roof_frac": 0.237,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00432": {
+      "dark_roof_area_m2": 712.0,
+      "dark_roof_frac": 0.0712,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00433": {
+      "dark_roof_area_m2": 786.2,
+      "dark_roof_frac": 0.0786,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_00434": {
+      "dark_roof_area_m2": 1548.8,
+      "dark_roof_frac": 0.1549,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00435": {
+      "dark_roof_area_m2": 992.4,
+      "dark_roof_frac": 0.0992,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": true
+    },
+    "CELL_00436": {
+      "dark_roof_area_m2": 1381.2,
+      "dark_roof_frac": 0.1381,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00437": {
+      "dark_roof_area_m2": 1752.2,
+      "dark_roof_frac": 0.1752,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00438": {
+      "dark_roof_area_m2": 1357.5,
+      "dark_roof_frac": 0.1357,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_00439": {
+      "dark_roof_area_m2": 241.5,
+      "dark_roof_frac": 0.0241,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00440": {
+      "dark_roof_area_m2": 1139.3,
+      "dark_roof_frac": 0.1139,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": true
+    },
+    "CELL_00441": {
+      "dark_roof_area_m2": 193.8,
+      "dark_roof_frac": 0.0194,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00442": {
+      "dark_roof_area_m2": 993.2,
+      "dark_roof_frac": 0.0993,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00443": {
+      "dark_roof_area_m2": 1591.6,
+      "dark_roof_frac": 0.1592,
+      "mean_roof_albedo": 0.191,
+      "shap_eligible": true
+    },
+    "CELL_00444": {
+      "dark_roof_area_m2": 299.2,
+      "dark_roof_frac": 0.0299,
+      "mean_roof_albedo": 0.246,
+      "shap_eligible": true
+    },
+    "CELL_00445": {
+      "dark_roof_area_m2": 462.3,
+      "dark_roof_frac": 0.0462,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": true
+    },
+    "CELL_00456": {
+      "dark_roof_area_m2": 1016.3,
+      "dark_roof_frac": 0.1016,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00457": {
+      "dark_roof_area_m2": 1194.2,
+      "dark_roof_frac": 0.1194,
+      "mean_roof_albedo": 0.182,
+      "shap_eligible": true
+    },
+    "CELL_00458": {
+      "dark_roof_area_m2": 447.0,
+      "dark_roof_frac": 0.0447,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_00459": {
+      "dark_roof_area_m2": 1015.6,
+      "dark_roof_frac": 0.1016,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00460": {
+      "dark_roof_area_m2": 404.7,
+      "dark_roof_frac": 0.0405,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_00461": {
+      "dark_roof_area_m2": 771.0,
+      "dark_roof_frac": 0.0771,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": true
+    },
+    "CELL_00462": {
+      "dark_roof_area_m2": 601.3,
+      "dark_roof_frac": 0.0601,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": false
+    },
+    "CELL_00463": {
+      "dark_roof_area_m2": 2509.9,
+      "dark_roof_frac": 0.251,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_00464": {
+      "dark_roof_area_m2": 424.2,
+      "dark_roof_frac": 0.0424,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00465": {
+      "dark_roof_area_m2": 1192.6,
+      "dark_roof_frac": 0.1193,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00466": {
+      "dark_roof_area_m2": 1374.1,
+      "dark_roof_frac": 0.1374,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00467": {
+      "dark_roof_area_m2": 1079.3,
+      "dark_roof_frac": 0.1079,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00468": {
+      "dark_roof_area_m2": 1300.0,
+      "dark_roof_frac": 0.13,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_00469": {
+      "dark_roof_area_m2": 1092.2,
+      "dark_roof_frac": 0.1092,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00470": {
+      "dark_roof_area_m2": 161.5,
+      "dark_roof_frac": 0.0161,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_00481": {
+      "dark_roof_area_m2": 1932.8,
+      "dark_roof_frac": 0.1933,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00482": {
+      "dark_roof_area_m2": 1973.2,
+      "dark_roof_frac": 0.1973,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00483": {
+      "dark_roof_area_m2": 1480.4,
+      "dark_roof_frac": 0.148,
+      "mean_roof_albedo": 0.187,
+      "shap_eligible": true
+    },
+    "CELL_00484": {
+      "dark_roof_area_m2": 555.1,
+      "dark_roof_frac": 0.0555,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": true
+    },
+    "CELL_00485": {
+      "dark_roof_area_m2": 1799.2,
+      "dark_roof_frac": 0.1799,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00486": {
+      "dark_roof_area_m2": 2034.1,
+      "dark_roof_frac": 0.2034,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00487": {
+      "dark_roof_area_m2": 191.9,
+      "dark_roof_frac": 0.0192,
+      "mean_roof_albedo": 0.186,
+      "shap_eligible": true
+    },
+    "CELL_00488": {
+      "dark_roof_area_m2": 1516.4,
+      "dark_roof_frac": 0.1516,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00489": {
+      "dark_roof_area_m2": 1239.2,
+      "dark_roof_frac": 0.1239,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_00490": {
+      "dark_roof_area_m2": 32.4,
+      "dark_roof_frac": 0.0032,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00491": {
+      "dark_roof_area_m2": 1045.0,
+      "dark_roof_frac": 0.1045,
+      "mean_roof_albedo": 0.222,
+      "shap_eligible": true
+    },
+    "CELL_00492": {
+      "dark_roof_area_m2": 1231.1,
+      "dark_roof_frac": 0.1231,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_00493": {
+      "dark_roof_area_m2": 1694.1,
+      "dark_roof_frac": 0.1694,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00494": {
+      "dark_roof_area_m2": 322.8,
+      "dark_roof_frac": 0.0323,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00495": {
+      "dark_roof_area_m2": 737.7,
+      "dark_roof_frac": 0.0738,
+      "mean_roof_albedo": 0.145,
+      "shap_eligible": false
+    },
+    "CELL_00756": {
+      "dark_roof_area_m2": 683.2,
+      "dark_roof_frac": 0.0683,
+      "mean_roof_albedo": 0.144,
+      "shap_eligible": false
+    },
+    "CELL_00757": {
+      "dark_roof_area_m2": 2719.9,
+      "dark_roof_frac": 0.272,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00758": {
+      "dark_roof_area_m2": 2447.3,
+      "dark_roof_frac": 0.2447,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00759": {
+      "dark_roof_area_m2": 1211.5,
+      "dark_roof_frac": 0.1212,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00760": {
+      "dark_roof_area_m2": 127.2,
+      "dark_roof_frac": 0.0127,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_00761": {
+      "dark_roof_area_m2": 1462.4,
+      "dark_roof_frac": 0.1462,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00762": {
+      "dark_roof_area_m2": 1465.6,
+      "dark_roof_frac": 0.1466,
+      "mean_roof_albedo": 0.224,
+      "shap_eligible": true
+    },
+    "CELL_00763": {
+      "dark_roof_area_m2": 580.6,
+      "dark_roof_frac": 0.0581,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": true
+    },
+    "CELL_00764": {
+      "dark_roof_area_m2": 255.7,
+      "dark_roof_frac": 0.0256,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": true
+    },
+    "CELL_00765": {
+      "dark_roof_area_m2": 363.2,
+      "dark_roof_frac": 0.0363,
+      "mean_roof_albedo": 0.165,
+      "shap_eligible": true
+    },
+    "CELL_00766": {
+      "dark_roof_area_m2": 647.2,
+      "dark_roof_frac": 0.0647,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_00781": {
+      "dark_roof_area_m2": 406.6,
+      "dark_roof_frac": 0.0407,
+      "mean_roof_albedo": 0.146,
+      "shap_eligible": true
+    },
+    "CELL_00782": {
+      "dark_roof_area_m2": 994.1,
+      "dark_roof_frac": 0.0994,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00783": {
+      "dark_roof_area_m2": 987.8,
+      "dark_roof_frac": 0.0988,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00784": {
+      "dark_roof_area_m2": 1185.1,
+      "dark_roof_frac": 0.1185,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_00785": {
+      "dark_roof_area_m2": 1473.0,
+      "dark_roof_frac": 0.1473,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00786": {
+      "dark_roof_area_m2": 1889.4,
+      "dark_roof_frac": 0.1889,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00787": {
+      "dark_roof_area_m2": 742.9,
+      "dark_roof_frac": 0.0743,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_00788": {
+      "dark_roof_area_m2": 399.1,
+      "dark_roof_frac": 0.0399,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00789": {
+      "dark_roof_area_m2": 136.8,
+      "dark_roof_frac": 0.0137,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": true
+    },
+    "CELL_00790": {
+      "dark_roof_area_m2": 423.4,
+      "dark_roof_frac": 0.0423,
+      "mean_roof_albedo": 0.147,
+      "shap_eligible": false
+    },
+    "CELL_00791": {
+      "dark_roof_area_m2": 409.3,
+      "dark_roof_frac": 0.0409,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00806": {
+      "dark_roof_area_m2": 2999.1,
+      "dark_roof_frac": 0.2999,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": false
+    },
+    "CELL_00807": {
+      "dark_roof_area_m2": 297.9,
+      "dark_roof_frac": 0.0298,
+      "mean_roof_albedo": 0.169,
+      "shap_eligible": true
+    },
+    "CELL_00810": {
+      "dark_roof_area_m2": 628.8,
+      "dark_roof_frac": 0.0629,
+      "mean_roof_albedo": 0.235,
+      "shap_eligible": false
+    },
+    "CELL_00811": {
+      "dark_roof_area_m2": 1425.5,
+      "dark_roof_frac": 0.1426,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00812": {
+      "dark_roof_area_m2": 618.3,
+      "dark_roof_frac": 0.0618,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00813": {
+      "dark_roof_area_m2": 1271.8,
+      "dark_roof_frac": 0.1272,
+      "mean_roof_albedo": 0.183,
+      "shap_eligible": true
+    },
+    "CELL_00814": {
+      "dark_roof_area_m2": 1732.8,
+      "dark_roof_frac": 0.1733,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00815": {
+      "dark_roof_area_m2": 333.3,
+      "dark_roof_frac": 0.0333,
+      "mean_roof_albedo": 0.185,
+      "shap_eligible": false
+    },
+    "CELL_00831": {
+      "dark_roof_area_m2": 2190.6,
+      "dark_roof_frac": 0.2191,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": false
+    },
+    "CELL_00832": {
+      "dark_roof_area_m2": 571.3,
+      "dark_roof_frac": 0.0571,
+      "mean_roof_albedo": 0.233,
+      "shap_eligible": true
+    },
+    "CELL_00833": {
+      "dark_roof_area_m2": 1359.6,
+      "dark_roof_frac": 0.136,
+      "mean_roof_albedo": 0.185,
+      "shap_eligible": true
+    },
+    "CELL_00836": {
+      "dark_roof_area_m2": 693.2,
+      "dark_roof_frac": 0.0693,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00837": {
+      "dark_roof_area_m2": 2474.7,
+      "dark_roof_frac": 0.2475,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00838": {
+      "dark_roof_area_m2": 559.5,
+      "dark_roof_frac": 0.0559,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00839": {
+      "dark_roof_area_m2": 1384.5,
+      "dark_roof_frac": 0.1384,
+      "mean_roof_albedo": 0.186,
+      "shap_eligible": true
+    },
+    "CELL_00840": {
+      "dark_roof_area_m2": 789.7,
+      "dark_roof_frac": 0.079,
+      "mean_roof_albedo": 0.191,
+      "shap_eligible": true
+    },
+    "CELL_00841": {
+      "dark_roof_area_m2": 2007.2,
+      "dark_roof_frac": 0.2007,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": false
+    },
+    "CELL_00842": {
+      "dark_roof_area_m2": 1187.1,
+      "dark_roof_frac": 0.1187,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": true
+    },
+    "CELL_00844": {
+      "dark_roof_area_m2": 443.2,
+      "dark_roof_frac": 0.0443,
+      "mean_roof_albedo": 0.242,
+      "shap_eligible": true
+    },
+    "CELL_00856": {
+      "dark_roof_area_m2": 600.7,
+      "dark_roof_frac": 0.0601,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": true
+    },
+    "CELL_00857": {
+      "dark_roof_area_m2": 3096.8,
+      "dark_roof_frac": 0.3097,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00858": {
+      "dark_roof_area_m2": 829.0,
+      "dark_roof_frac": 0.0829,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00859": {
+      "dark_roof_area_m2": 426.4,
+      "dark_roof_frac": 0.0426,
+      "mean_roof_albedo": 0.179,
+      "shap_eligible": true
+    },
+    "CELL_00861": {
+      "dark_roof_area_m2": 1678.1,
+      "dark_roof_frac": 0.1678,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00862": {
+      "dark_roof_area_m2": 3146.5,
+      "dark_roof_frac": 0.3146,
+      "mean_roof_albedo": 0.186,
+      "shap_eligible": true
+    },
+    "CELL_00863": {
+      "dark_roof_area_m2": 553.5,
+      "dark_roof_frac": 0.0553,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00864": {
+      "dark_roof_area_m2": 1188.3,
+      "dark_roof_frac": 0.1188,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00865": {
+      "dark_roof_area_m2": 1617.4,
+      "dark_roof_frac": 0.1617,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00866": {
+      "dark_roof_area_m2": 26.3,
+      "dark_roof_frac": 0.0026,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": false
+    },
+    "CELL_00867": {
+      "dark_roof_area_m2": 2229.7,
+      "dark_roof_frac": 0.223,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_00868": {
+      "dark_roof_area_m2": 134.0,
+      "dark_roof_frac": 0.0134,
+      "mean_roof_albedo": 0.246,
+      "shap_eligible": true
+    },
+    "CELL_00869": {
+      "dark_roof_area_m2": 1118.0,
+      "dark_roof_frac": 0.1118,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_00870": {
+      "dark_roof_area_m2": 1340.0,
+      "dark_roof_frac": 0.134,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_00881": {
+      "dark_roof_area_m2": 1788.5,
+      "dark_roof_frac": 0.1788,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": true
+    },
+    "CELL_00882": {
+      "dark_roof_area_m2": 2969.8,
+      "dark_roof_frac": 0.297,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00883": {
+      "dark_roof_area_m2": 3220.6,
+      "dark_roof_frac": 0.3221,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_00884": {
+      "dark_roof_area_m2": 1722.8,
+      "dark_roof_frac": 0.1723,
+      "mean_roof_albedo": 0.187,
+      "shap_eligible": true
+    },
+    "CELL_00885": {
+      "dark_roof_area_m2": 858.2,
+      "dark_roof_frac": 0.0858,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00886": {
+      "dark_roof_area_m2": 166.1,
+      "dark_roof_frac": 0.0166,
+      "mean_roof_albedo": 0.166,
+      "shap_eligible": false
+    },
+    "CELL_00887": {
+      "dark_roof_area_m2": 3046.0,
+      "dark_roof_frac": 0.3046,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_00888": {
+      "dark_roof_area_m2": 940.3,
+      "dark_roof_frac": 0.094,
+      "mean_roof_albedo": 0.184,
+      "shap_eligible": true
+    },
+    "CELL_00889": {
+      "dark_roof_area_m2": 2497.7,
+      "dark_roof_frac": 0.2498,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00890": {
+      "dark_roof_area_m2": 3987.6,
+      "dark_roof_frac": 0.3988,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_00891": {
+      "dark_roof_area_m2": 2540.5,
+      "dark_roof_frac": 0.254,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_00892": {
+      "dark_roof_area_m2": 62.8,
+      "dark_roof_frac": 0.0063,
+      "mean_roof_albedo": 0.147,
+      "shap_eligible": false
+    },
+    "CELL_00893": {
+      "dark_roof_area_m2": 916.2,
+      "dark_roof_frac": 0.0916,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": false
+    },
+    "CELL_00894": {
+      "dark_roof_area_m2": 479.9,
+      "dark_roof_frac": 0.048,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_00895": {
+      "dark_roof_area_m2": 1015.7,
+      "dark_roof_frac": 0.1016,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00906": {
+      "dark_roof_area_m2": 2580.1,
+      "dark_roof_frac": 0.258,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_00907": {
+      "dark_roof_area_m2": 1480.8,
+      "dark_roof_frac": 0.1481,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_00908": {
+      "dark_roof_area_m2": 2666.1,
+      "dark_roof_frac": 0.2666,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00909": {
+      "dark_roof_area_m2": 1010.6,
+      "dark_roof_frac": 0.1011,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00910": {
+      "dark_roof_area_m2": 395.6,
+      "dark_roof_frac": 0.0396,
+      "mean_roof_albedo": 0.167,
+      "shap_eligible": true
+    },
+    "CELL_00911": {
+      "dark_roof_area_m2": 660.0,
+      "dark_roof_frac": 0.066,
+      "mean_roof_albedo": 0.228,
+      "shap_eligible": true
+    },
+    "CELL_00912": {
+      "dark_roof_area_m2": 334.1,
+      "dark_roof_frac": 0.0334,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": false
+    },
+    "CELL_00913": {
+      "dark_roof_area_m2": 2532.3,
+      "dark_roof_frac": 0.2532,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_00914": {
+      "dark_roof_area_m2": 121.3,
+      "dark_roof_frac": 0.0121,
+      "mean_roof_albedo": 0.191,
+      "shap_eligible": false
+    },
+    "CELL_00915": {
+      "dark_roof_area_m2": 1528.2,
+      "dark_roof_frac": 0.1528,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_00916": {
+      "dark_roof_area_m2": 1358.5,
+      "dark_roof_frac": 0.1358,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00917": {
+      "dark_roof_area_m2": 1868.6,
+      "dark_roof_frac": 0.1869,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_00918": {
+      "dark_roof_area_m2": 239.4,
+      "dark_roof_frac": 0.0239,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": false
+    },
+    "CELL_00919": {
+      "dark_roof_area_m2": 1028.1,
+      "dark_roof_frac": 0.1028,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_00920": {
+      "dark_roof_area_m2": 850.5,
+      "dark_roof_frac": 0.0851,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00931": {
+      "dark_roof_area_m2": 2386.4,
+      "dark_roof_frac": 0.2386,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_00932": {
+      "dark_roof_area_m2": 1774.3,
+      "dark_roof_frac": 0.1774,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_00933": {
+      "dark_roof_area_m2": 684.7,
+      "dark_roof_frac": 0.0685,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00934": {
+      "dark_roof_area_m2": 2287.6,
+      "dark_roof_frac": 0.2288,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_00935": {
+      "dark_roof_area_m2": 3475.8,
+      "dark_roof_frac": 0.3476,
+      "mean_roof_albedo": 0.177,
+      "shap_eligible": true
+    },
+    "CELL_00936": {
+      "dark_roof_area_m2": 3159.5,
+      "dark_roof_frac": 0.316,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_00937": {
+      "dark_roof_area_m2": 202.0,
+      "dark_roof_frac": 0.0202,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_00938": {
+      "dark_roof_area_m2": 3538.2,
+      "dark_roof_frac": 0.3538,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_00941": {
+      "dark_roof_area_m2": 40.3,
+      "dark_roof_frac": 0.004,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_00942": {
+      "dark_roof_area_m2": 245.7,
+      "dark_roof_frac": 0.0246,
+      "mean_roof_albedo": 0.228,
+      "shap_eligible": true
+    },
+    "CELL_00943": {
+      "dark_roof_area_m2": 23.8,
+      "dark_roof_frac": 0.0024,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_00944": {
+      "dark_roof_area_m2": 1460.2,
+      "dark_roof_frac": 0.146,
+      "mean_roof_albedo": 0.164,
+      "shap_eligible": true
+    },
+    "CELL_00945": {
+      "dark_roof_area_m2": 1247.6,
+      "dark_roof_frac": 0.1248,
+      "mean_roof_albedo": 0.154,
+      "shap_eligible": true
+    },
+    "CELL_00956": {
+      "dark_roof_area_m2": 915.3,
+      "dark_roof_frac": 0.0915,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00957": {
+      "dark_roof_area_m2": 3198.0,
+      "dark_roof_frac": 0.3198,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00958": {
+      "dark_roof_area_m2": 2500.9,
+      "dark_roof_frac": 0.2501,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_00959": {
+      "dark_roof_area_m2": 1140.8,
+      "dark_roof_frac": 0.1141,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00960": {
+      "dark_roof_area_m2": 1211.6,
+      "dark_roof_frac": 0.1212,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00961": {
+      "dark_roof_area_m2": 1505.1,
+      "dark_roof_frac": 0.1505,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00962": {
+      "dark_roof_area_m2": 967.2,
+      "dark_roof_frac": 0.0967,
+      "mean_roof_albedo": 0.185,
+      "shap_eligible": true
+    },
+    "CELL_00964": {
+      "dark_roof_area_m2": 725.5,
+      "dark_roof_frac": 0.0726,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00965": {
+      "dark_roof_area_m2": 1198.6,
+      "dark_roof_frac": 0.1199,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_00966": {
+      "dark_roof_area_m2": 2556.9,
+      "dark_roof_frac": 0.2557,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_00967": {
+      "dark_roof_area_m2": 733.3,
+      "dark_roof_frac": 0.0733,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_00969": {
+      "dark_roof_area_m2": 405.6,
+      "dark_roof_frac": 0.0406,
+      "mean_roof_albedo": 0.168,
+      "shap_eligible": false
+    },
+    "CELL_00970": {
+      "dark_roof_area_m2": 2220.1,
+      "dark_roof_frac": 0.222,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_00981": {
+      "dark_roof_area_m2": 2568.4,
+      "dark_roof_frac": 0.2568,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00982": {
+      "dark_roof_area_m2": 1789.8,
+      "dark_roof_frac": 0.179,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_00983": {
+      "dark_roof_area_m2": 2725.6,
+      "dark_roof_frac": 0.2726,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_00984": {
+      "dark_roof_area_m2": 1209.1,
+      "dark_roof_frac": 0.1209,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_00985": {
+      "dark_roof_area_m2": 815.0,
+      "dark_roof_frac": 0.0815,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_00986": {
+      "dark_roof_area_m2": 2402.3,
+      "dark_roof_frac": 0.2402,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_00987": {
+      "dark_roof_area_m2": 1910.4,
+      "dark_roof_frac": 0.191,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_00988": {
+      "dark_roof_area_m2": 343.3,
+      "dark_roof_frac": 0.0343,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": true
+    },
+    "CELL_00989": {
+      "dark_roof_area_m2": 918.3,
+      "dark_roof_frac": 0.0918,
+      "mean_roof_albedo": 0.196,
+      "shap_eligible": true
+    },
+    "CELL_00990": {
+      "dark_roof_area_m2": 610.4,
+      "dark_roof_frac": 0.061,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": true
+    },
+    "CELL_00991": {
+      "dark_roof_area_m2": 3360.1,
+      "dark_roof_frac": 0.336,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_00992": {
+      "dark_roof_area_m2": 945.6,
+      "dark_roof_frac": 0.0946,
+      "mean_roof_albedo": 0.198,
+      "shap_eligible": true
+    },
+    "CELL_00993": {
+      "dark_roof_area_m2": 1391.8,
+      "dark_roof_frac": 0.1392,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_00994": {
+      "dark_roof_area_m2": 1235.8,
+      "dark_roof_frac": 0.1236,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_00995": {
+      "dark_roof_area_m2": 1080.9,
+      "dark_roof_frac": 0.1081,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01006": {
+      "dark_roof_area_m2": 937.5,
+      "dark_roof_frac": 0.0937,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_01007": {
+      "dark_roof_area_m2": 2074.6,
+      "dark_roof_frac": 0.2075,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_01008": {
+      "dark_roof_area_m2": 2519.9,
+      "dark_roof_frac": 0.252,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01009": {
+      "dark_roof_area_m2": 715.5,
+      "dark_roof_frac": 0.0715,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_01010": {
+      "dark_roof_area_m2": 2222.7,
+      "dark_roof_frac": 0.2223,
+      "mean_roof_albedo": 0.222,
+      "shap_eligible": true
+    },
+    "CELL_01011": {
+      "dark_roof_area_m2": 1738.4,
+      "dark_roof_frac": 0.1738,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_01012": {
+      "dark_roof_area_m2": 1968.7,
+      "dark_roof_frac": 0.1969,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_01013": {
+      "dark_roof_area_m2": 1889.7,
+      "dark_roof_frac": 0.189,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_01014": {
+      "dark_roof_area_m2": 1282.8,
+      "dark_roof_frac": 0.1283,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_01015": {
+      "dark_roof_area_m2": 2421.7,
+      "dark_roof_frac": 0.2422,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": true
+    },
+    "CELL_01016": {
+      "dark_roof_area_m2": 1568.9,
+      "dark_roof_frac": 0.1569,
+      "mean_roof_albedo": 0.214,
+      "shap_eligible": true
+    },
+    "CELL_01017": {
+      "dark_roof_area_m2": 2036.6,
+      "dark_roof_frac": 0.2037,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_01018": {
+      "dark_roof_area_m2": 2618.2,
+      "dark_roof_frac": 0.2618,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_01019": {
+      "dark_roof_area_m2": 997.5,
+      "dark_roof_frac": 0.0998,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": false
+    },
+    "CELL_01031": {
+      "dark_roof_area_m2": 689.0,
+      "dark_roof_frac": 0.0689,
+      "mean_roof_albedo": 0.239,
+      "shap_eligible": true
+    },
+    "CELL_01032": {
+      "dark_roof_area_m2": 1367.8,
+      "dark_roof_frac": 0.1368,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": true
+    },
+    "CELL_01033": {
+      "dark_roof_area_m2": 551.4,
+      "dark_roof_frac": 0.0551,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_01034": {
+      "dark_roof_area_m2": 1751.7,
+      "dark_roof_frac": 0.1752,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_01035": {
+      "dark_roof_area_m2": 2435.3,
+      "dark_roof_frac": 0.2435,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": false
+    },
+    "CELL_01036": {
+      "dark_roof_area_m2": 1797.1,
+      "dark_roof_frac": 0.1797,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": false
+    },
+    "CELL_01037": {
+      "dark_roof_area_m2": 3776.1,
+      "dark_roof_frac": 0.3776,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_01038": {
+      "dark_roof_area_m2": 616.4,
+      "dark_roof_frac": 0.0616,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_01039": {
+      "dark_roof_area_m2": 1298.9,
+      "dark_roof_frac": 0.1299,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_01040": {
+      "dark_roof_area_m2": 2012.1,
+      "dark_roof_frac": 0.2012,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_01041": {
+      "dark_roof_area_m2": 1547.8,
+      "dark_roof_frac": 0.1548,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01042": {
+      "dark_roof_area_m2": 699.2,
+      "dark_roof_frac": 0.0699,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": true
+    },
+    "CELL_01043": {
+      "dark_roof_area_m2": 793.9,
+      "dark_roof_frac": 0.0794,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_01044": {
+      "dark_roof_area_m2": 1986.2,
+      "dark_roof_frac": 0.1986,
+      "mean_roof_albedo": 0.186,
+      "shap_eligible": true
+    },
+    "CELL_01045": {
+      "dark_roof_area_m2": 1352.8,
+      "dark_roof_frac": 0.1353,
+      "mean_roof_albedo": 0.2,
+      "shap_eligible": false
+    },
+    "CELL_01056": {
+      "dark_roof_area_m2": 2118.7,
+      "dark_roof_frac": 0.2119,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": true
+    },
+    "CELL_01057": {
+      "dark_roof_area_m2": 598.4,
+      "dark_roof_frac": 0.0598,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_01058": {
+      "dark_roof_area_m2": 1949.7,
+      "dark_roof_frac": 0.195,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01059": {
+      "dark_roof_area_m2": 1476.4,
+      "dark_roof_frac": 0.1476,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_01060": {
+      "dark_roof_area_m2": 2292.6,
+      "dark_roof_frac": 0.2293,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": false
+    },
+    "CELL_01061": {
+      "dark_roof_area_m2": 1186.0,
+      "dark_roof_frac": 0.1186,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": false
+    },
+    "CELL_01062": {
+      "dark_roof_area_m2": 2164.1,
+      "dark_roof_frac": 0.2164,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": false
+    },
+    "CELL_01063": {
+      "dark_roof_area_m2": 1420.1,
+      "dark_roof_frac": 0.142,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_01064": {
+      "dark_roof_area_m2": 2428.7,
+      "dark_roof_frac": 0.2429,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_01065": {
+      "dark_roof_area_m2": 1631.0,
+      "dark_roof_frac": 0.1631,
+      "mean_roof_albedo": 0.184,
+      "shap_eligible": true
+    },
+    "CELL_01066": {
+      "dark_roof_area_m2": 1309.1,
+      "dark_roof_frac": 0.1309,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_01067": {
+      "dark_roof_area_m2": 1976.1,
+      "dark_roof_frac": 0.1976,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01068": {
+      "dark_roof_area_m2": 1189.9,
+      "dark_roof_frac": 0.119,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_01069": {
+      "dark_roof_area_m2": 2012.3,
+      "dark_roof_frac": 0.2012,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": true
+    },
+    "CELL_01070": {
+      "dark_roof_area_m2": 1861.3,
+      "dark_roof_frac": 0.1861,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": true
+    },
+    "CELL_01081": {
+      "dark_roof_area_m2": 966.9,
+      "dark_roof_frac": 0.0967,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_01082": {
+      "dark_roof_area_m2": 2973.3,
+      "dark_roof_frac": 0.2973,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_01083": {
+      "dark_roof_area_m2": 1339.9,
+      "dark_roof_frac": 0.134,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01084": {
+      "dark_roof_area_m2": 2516.5,
+      "dark_roof_frac": 0.2516,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_01085": {
+      "dark_roof_area_m2": 2973.3,
+      "dark_roof_frac": 0.2973,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_01086": {
+      "dark_roof_area_m2": 1701.6,
+      "dark_roof_frac": 0.1702,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": false
+    },
+    "CELL_01087": {
+      "dark_roof_area_m2": 2906.1,
+      "dark_roof_frac": 0.2906,
+      "mean_roof_albedo": 0.194,
+      "shap_eligible": true
+    },
+    "CELL_01088": {
+      "dark_roof_area_m2": 2058.2,
+      "dark_roof_frac": 0.2058,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": true
+    },
+    "CELL_01089": {
+      "dark_roof_area_m2": 3454.6,
+      "dark_roof_frac": 0.3455,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_01090": {
+      "dark_roof_area_m2": 2634.0,
+      "dark_roof_frac": 0.2634,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_01091": {
+      "dark_roof_area_m2": 2600.8,
+      "dark_roof_frac": 0.2601,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": true
+    },
+    "CELL_01092": {
+      "dark_roof_area_m2": 1515.7,
+      "dark_roof_frac": 0.1516,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_01093": {
+      "dark_roof_area_m2": 76.4,
+      "dark_roof_frac": 0.0076,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_01094": {
+      "dark_roof_area_m2": 1493.4,
+      "dark_roof_frac": 0.1493,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": true
+    },
+    "CELL_01095": {
+      "dark_roof_area_m2": 602.9,
+      "dark_roof_frac": 0.0603,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": true
+    },
+    "CELL_01106": {
+      "dark_roof_area_m2": 2498.2,
+      "dark_roof_frac": 0.2498,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_01107": {
+      "dark_roof_area_m2": 2266.1,
+      "dark_roof_frac": 0.2266,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": true
+    },
+    "CELL_01108": {
+      "dark_roof_area_m2": 2961.5,
+      "dark_roof_frac": 0.2961,
+      "mean_roof_albedo": 0.196,
+      "shap_eligible": true
+    },
+    "CELL_01109": {
+      "dark_roof_area_m2": 1037.7,
+      "dark_roof_frac": 0.1038,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": true
+    },
+    "CELL_01110": {
+      "dark_roof_area_m2": 2613.4,
+      "dark_roof_frac": 0.2613,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_01111": {
+      "dark_roof_area_m2": 3394.6,
+      "dark_roof_frac": 0.3395,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01112": {
+      "dark_roof_area_m2": 2708.9,
+      "dark_roof_frac": 0.2709,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": true
+    },
+    "CELL_01113": {
+      "dark_roof_area_m2": 1891.1,
+      "dark_roof_frac": 0.1891,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": true
+    },
+    "CELL_01114": {
+      "dark_roof_area_m2": 455.1,
+      "dark_roof_frac": 0.0455,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_01115": {
+      "dark_roof_area_m2": 1527.0,
+      "dark_roof_frac": 0.1527,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_01116": {
+      "dark_roof_area_m2": 821.7,
+      "dark_roof_frac": 0.0822,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_01117": {
+      "dark_roof_area_m2": 1160.4,
+      "dark_roof_frac": 0.116,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_01118": {
+      "dark_roof_area_m2": 1007.0,
+      "dark_roof_frac": 0.1007,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": true
+    },
+    "CELL_01119": {
+      "dark_roof_area_m2": 1992.8,
+      "dark_roof_frac": 0.1993,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": true
+    },
+    "CELL_01383": {
+      "dark_roof_area_m2": 159.9,
+      "dark_roof_frac": 0.016,
+      "mean_roof_albedo": 0.134,
+      "shap_eligible": false
+    },
+    "CELL_01384": {
+      "dark_roof_area_m2": 1394.3,
+      "dark_roof_frac": 0.1394,
+      "mean_roof_albedo": 0.134,
+      "shap_eligible": true
+    },
+    "CELL_01385": {
+      "dark_roof_area_m2": 1132.6,
+      "dark_roof_frac": 0.1133,
+      "mean_roof_albedo": 0.148,
+      "shap_eligible": false
+    },
+    "CELL_01386": {
+      "dark_roof_area_m2": 549.9,
+      "dark_roof_frac": 0.055,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_01388": {
+      "dark_roof_area_m2": 1618.0,
+      "dark_roof_frac": 0.1618,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": false
+    },
+    "CELL_01389": {
+      "dark_roof_area_m2": 296.9,
+      "dark_roof_frac": 0.0297,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_01391": {
+      "dark_roof_area_m2": 2102.1,
+      "dark_roof_frac": 0.2102,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": false
+    },
+    "CELL_01410": {
+      "dark_roof_area_m2": 0.8,
+      "dark_roof_frac": 0.0001,
+      "mean_roof_albedo": 0.127,
+      "shap_eligible": false
+    },
+    "CELL_01413": {
+      "dark_roof_area_m2": 572.7,
+      "dark_roof_frac": 0.0573,
+      "mean_roof_albedo": 0.249,
+      "shap_eligible": false
+    },
+    "CELL_01414": {
+      "dark_roof_area_m2": 185.3,
+      "dark_roof_frac": 0.0185,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": false
+    },
+    "CELL_01415": {
+      "dark_roof_area_m2": 129.2,
+      "dark_roof_frac": 0.0129,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": false
+    },
+    "CELL_01416": {
+      "dark_roof_area_m2": 388.3,
+      "dark_roof_frac": 0.0388,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": false
+    },
+    "CELL_01417": {
+      "dark_roof_area_m2": 1672.9,
+      "dark_roof_frac": 0.1673,
+      "mean_roof_albedo": 0.164,
+      "shap_eligible": false
+    },
+    "CELL_01437": {
+      "dark_roof_area_m2": 385.5,
+      "dark_roof_frac": 0.0385,
+      "mean_roof_albedo": 0.167,
+      "shap_eligible": false
+    },
+    "CELL_01438": {
+      "dark_roof_area_m2": 1848.8,
+      "dark_roof_frac": 0.1849,
+      "mean_roof_albedo": 0.16,
+      "shap_eligible": false
+    },
+    "CELL_01439": {
+      "dark_roof_area_m2": 709.8,
+      "dark_roof_frac": 0.071,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": false
+    },
+    "CELL_01440": {
+      "dark_roof_area_m2": 1397.1,
+      "dark_roof_frac": 0.1397,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": false
+    },
+    "CELL_01441": {
+      "dark_roof_area_m2": 1522.7,
+      "dark_roof_frac": 0.1523,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": false
+    },
+    "CELL_01442": {
+      "dark_roof_area_m2": 3.8,
+      "dark_roof_frac": 0.0004,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": false
+    },
+    "CELL_01445": {
+      "dark_roof_area_m2": 1789.6,
+      "dark_roof_frac": 0.179,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": false
+    },
+    "CELL_01460": {
+      "dark_roof_area_m2": 2043.4,
+      "dark_roof_frac": 0.2043,
+      "mean_roof_albedo": 0.18,
+      "shap_eligible": false
+    },
+    "CELL_01461": {
+      "dark_roof_area_m2": 2077.7,
+      "dark_roof_frac": 0.2078,
+      "mean_roof_albedo": 0.202,
+      "shap_eligible": false
+    },
+    "CELL_01462": {
+      "dark_roof_area_m2": 1772.1,
+      "dark_roof_frac": 0.1772,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": true
+    },
+    "CELL_01470": {
+      "dark_roof_area_m2": 887.7,
+      "dark_roof_frac": 0.0888,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": false
+    },
+    "CELL_01485": {
+      "dark_roof_area_m2": 1340.2,
+      "dark_roof_frac": 0.134,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": false
+    },
+    "CELL_01486": {
+      "dark_roof_area_m2": 2801.2,
+      "dark_roof_frac": 0.2801,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": false
+    },
+    "CELL_01487": {
+      "dark_roof_area_m2": 2784.3,
+      "dark_roof_frac": 0.2784,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": false
+    },
+    "CELL_01492": {
+      "dark_roof_area_m2": 314.0,
+      "dark_roof_frac": 0.0314,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_01493": {
+      "dark_roof_area_m2": 42.7,
+      "dark_roof_frac": 0.0043,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_01506": {
+      "dark_roof_area_m2": 1356.9,
+      "dark_roof_frac": 0.1357,
+      "mean_roof_albedo": 0.156,
+      "shap_eligible": true
+    },
+    "CELL_01508": {
+      "dark_roof_area_m2": 1570.5,
+      "dark_roof_frac": 0.157,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": false
+    },
+    "CELL_01510": {
+      "dark_roof_area_m2": 987.4,
+      "dark_roof_frac": 0.0987,
+      "mean_roof_albedo": 0.197,
+      "shap_eligible": false
+    },
+    "CELL_01511": {
+      "dark_roof_area_m2": 3624.0,
+      "dark_roof_frac": 0.3624,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": false
+    },
+    "CELL_01512": {
+      "dark_roof_area_m2": 90.5,
+      "dark_roof_frac": 0.0091,
+      "mean_roof_albedo": 0.178,
+      "shap_eligible": false
+    },
+    "CELL_01517": {
+      "dark_roof_area_m2": 837.9,
+      "dark_roof_frac": 0.0838,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_01518": {
+      "dark_roof_area_m2": 77.0,
+      "dark_roof_frac": 0.0077,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": false
+    },
+    "CELL_01531": {
+      "dark_roof_area_m2": 2225.3,
+      "dark_roof_frac": 0.2225,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": true
+    },
+    "CELL_01532": {
+      "dark_roof_area_m2": 252.5,
+      "dark_roof_frac": 0.0253,
+      "mean_roof_albedo": 0.16,
+      "shap_eligible": true
+    },
+    "CELL_01533": {
+      "dark_roof_area_m2": 1971.5,
+      "dark_roof_frac": 0.1971,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_01534": {
+      "dark_roof_area_m2": 2354.2,
+      "dark_roof_frac": 0.2354,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": true
+    },
+    "CELL_01535": {
+      "dark_roof_area_m2": 485.3,
+      "dark_roof_frac": 0.0485,
+      "mean_roof_albedo": 0.151,
+      "shap_eligible": false
+    },
+    "CELL_01536": {
+      "dark_roof_area_m2": 1393.8,
+      "dark_roof_frac": 0.1394,
+      "mean_roof_albedo": 0.147,
+      "shap_eligible": false
+    },
+    "CELL_01559": {
+      "dark_roof_area_m2": 19.0,
+      "dark_roof_frac": 0.0019,
+      "mean_roof_albedo": 0.201,
+      "shap_eligible": false
+    },
+    "CELL_01560": {
+      "dark_roof_area_m2": 560.3,
+      "dark_roof_frac": 0.056,
+      "mean_roof_albedo": 0.148,
+      "shap_eligible": false
+    },
+    "CELL_01561": {
+      "dark_roof_area_m2": 34.3,
+      "dark_roof_frac": 0.0034,
+      "mean_roof_albedo": 0.143,
+      "shap_eligible": false
+    },
+    "CELL_01565": {
+      "dark_roof_area_m2": 1120.9,
+      "dark_roof_frac": 0.1121,
+      "mean_roof_albedo": 0.18,
+      "shap_eligible": false
+    },
+    "CELL_01566": {
+      "dark_roof_area_m2": 1099.2,
+      "dark_roof_frac": 0.1099,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": false
+    },
+    "CELL_01567": {
+      "dark_roof_area_m2": 237.2,
+      "dark_roof_frac": 0.0237,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_01590": {
+      "dark_roof_area_m2": 1143.6,
+      "dark_roof_frac": 0.1144,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": false
+    },
+    "CELL_01591": {
+      "dark_roof_area_m2": 536.5,
+      "dark_roof_frac": 0.0536,
+      "mean_roof_albedo": 0.188,
+      "shap_eligible": false
+    },
+    "CELL_01592": {
+      "dark_roof_area_m2": 334.3,
+      "dark_roof_frac": 0.0334,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": false
+    },
+    "CELL_01610": {
+      "dark_roof_area_m2": 84.0,
+      "dark_roof_frac": 0.0084,
+      "mean_roof_albedo": 0.228,
+      "shap_eligible": false
+    },
+    "CELL_01615": {
+      "dark_roof_area_m2": 572.8,
+      "dark_roof_frac": 0.0573,
+      "mean_roof_albedo": 0.179,
+      "shap_eligible": false
+    },
+    "CELL_01616": {
+      "dark_roof_area_m2": 828.6,
+      "dark_roof_frac": 0.0829,
+      "mean_roof_albedo": 0.189,
+      "shap_eligible": false
+    },
+    "CELL_01617": {
+      "dark_roof_area_m2": 2136.7,
+      "dark_roof_frac": 0.2137,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": false
+    },
+    "CELL_01618": {
+      "dark_roof_area_m2": 2088.7,
+      "dark_roof_frac": 0.2089,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": false
+    },
+    "CELL_01631": {
+      "dark_roof_area_m2": 1197.9,
+      "dark_roof_frac": 0.1198,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_01632": {
+      "dark_roof_area_m2": 1084.1,
+      "dark_roof_frac": 0.1084,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": true
+    },
+    "CELL_01633": {
+      "dark_roof_area_m2": 86.1,
+      "dark_roof_frac": 0.0086,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": true
+    },
+    "CELL_01635": {
+      "dark_roof_area_m2": 954.6,
+      "dark_roof_frac": 0.0955,
+      "mean_roof_albedo": 0.23,
+      "shap_eligible": true
+    },
+    "CELL_01636": {
+      "dark_roof_area_m2": 641.7,
+      "dark_roof_frac": 0.0642,
+      "mean_roof_albedo": 0.239,
+      "shap_eligible": false
+    },
+    "CELL_01643": {
+      "dark_roof_area_m2": 305.4,
+      "dark_roof_frac": 0.0305,
+      "mean_roof_albedo": 0.213,
+      "shap_eligible": true
+    },
+    "CELL_01656": {
+      "dark_roof_area_m2": 1299.4,
+      "dark_roof_frac": 0.1299,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_01657": {
+      "dark_roof_area_m2": 750.0,
+      "dark_roof_frac": 0.075,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01658": {
+      "dark_roof_area_m2": 605.5,
+      "dark_roof_frac": 0.0606,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": true
+    },
+    "CELL_01659": {
+      "dark_roof_area_m2": 321.6,
+      "dark_roof_frac": 0.0322,
+      "mean_roof_albedo": 0.226,
+      "shap_eligible": true
+    },
+    "CELL_01660": {
+      "dark_roof_area_m2": 183.0,
+      "dark_roof_frac": 0.0183,
+      "mean_roof_albedo": 0.247,
+      "shap_eligible": true
+    },
+    "CELL_01665": {
+      "dark_roof_area_m2": 149.9,
+      "dark_roof_frac": 0.015,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_01666": {
+      "dark_roof_area_m2": 595.3,
+      "dark_roof_frac": 0.0595,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_01682": {
+      "dark_roof_area_m2": 595.6,
+      "dark_roof_frac": 0.0596,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_01683": {
+      "dark_roof_area_m2": 23.5,
+      "dark_roof_frac": 0.0023,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": false
+    },
+    "CELL_01684": {
+      "dark_roof_area_m2": 607.2,
+      "dark_roof_frac": 0.0607,
+      "mean_roof_albedo": 0.177,
+      "shap_eligible": false
+    },
+    "CELL_01685": {
+      "dark_roof_area_m2": 284.6,
+      "dark_roof_frac": 0.0285,
+      "mean_roof_albedo": 0.131,
+      "shap_eligible": true
+    },
+    "CELL_01686": {
+      "dark_roof_area_m2": 1518.6,
+      "dark_roof_frac": 0.1519,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": true
+    },
+    "CELL_01687": {
+      "dark_roof_area_m2": 79.7,
+      "dark_roof_frac": 0.008,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": true
+    },
+    "CELL_01690": {
+      "dark_roof_area_m2": 727.5,
+      "dark_roof_frac": 0.0727,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": true
+    },
+    "CELL_01691": {
+      "dark_roof_area_m2": 291.1,
+      "dark_roof_frac": 0.0291,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_01709": {
+      "dark_roof_area_m2": 1058.0,
+      "dark_roof_frac": 0.1058,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01710": {
+      "dark_roof_area_m2": 594.6,
+      "dark_roof_frac": 0.0595,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": false
+    },
+    "CELL_01711": {
+      "dark_roof_area_m2": 2381.5,
+      "dark_roof_frac": 0.2381,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": true
+    },
+    "CELL_01712": {
+      "dark_roof_area_m2": 5149.5,
+      "dark_roof_frac": 0.515,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": true
+    },
+    "CELL_01713": {
+      "dark_roof_area_m2": 3241.6,
+      "dark_roof_frac": 0.3242,
+      "mean_roof_albedo": 0.235,
+      "shap_eligible": false
+    },
+    "CELL_01714": {
+      "dark_roof_area_m2": 2196.9,
+      "dark_roof_frac": 0.2197,
+      "mean_roof_albedo": 0.237,
+      "shap_eligible": true
+    },
+    "CELL_01732": {
+      "dark_roof_area_m2": 275.9,
+      "dark_roof_frac": 0.0276,
+      "mean_roof_albedo": 0.184,
+      "shap_eligible": true
+    },
+    "CELL_01733": {
+      "dark_roof_area_m2": 1348.4,
+      "dark_roof_frac": 0.1348,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": true
+    },
+    "CELL_01734": {
+      "dark_roof_area_m2": 1297.5,
+      "dark_roof_frac": 0.1297,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_01735": {
+      "dark_roof_area_m2": 2617.3,
+      "dark_roof_frac": 0.2617,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": true
+    },
+    "CELL_01736": {
+      "dark_roof_area_m2": 1724.2,
+      "dark_roof_frac": 0.1724,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01737": {
+      "dark_roof_area_m2": 775.3,
+      "dark_roof_frac": 0.0775,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": false
+    },
+    "CELL_01738": {
+      "dark_roof_area_m2": 162.9,
+      "dark_roof_frac": 0.0163,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": false
+    },
+    "CELL_01739": {
+      "dark_roof_area_m2": 37.9,
+      "dark_roof_frac": 0.0038,
+      "mean_roof_albedo": 0.25,
+      "shap_eligible": false
+    },
+    "CELL_01743": {
+      "dark_roof_area_m2": 357.9,
+      "dark_roof_frac": 0.0358,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_01756": {
+      "dark_roof_area_m2": 1655.2,
+      "dark_roof_frac": 0.1655,
+      "mean_roof_albedo": 0.179,
+      "shap_eligible": false
+    },
+    "CELL_01757": {
+      "dark_roof_area_m2": 2324.9,
+      "dark_roof_frac": 0.2325,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": true
+    },
+    "CELL_01758": {
+      "dark_roof_area_m2": 1451.9,
+      "dark_roof_frac": 0.1452,
+      "mean_roof_albedo": 0.178,
+      "shap_eligible": false
+    },
+    "CELL_01759": {
+      "dark_roof_area_m2": 2943.2,
+      "dark_roof_frac": 0.2943,
+      "mean_roof_albedo": 0.208,
+      "shap_eligible": true
+    },
+    "CELL_01760": {
+      "dark_roof_area_m2": 2185.7,
+      "dark_roof_frac": 0.2186,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": true
+    },
+    "CELL_01761": {
+      "dark_roof_area_m2": 1221.8,
+      "dark_roof_frac": 0.1222,
+      "mean_roof_albedo": 0.219,
+      "shap_eligible": true
+    },
+    "CELL_01768": {
+      "dark_roof_area_m2": 442.0,
+      "dark_roof_frac": 0.0442,
+      "mean_roof_albedo": 0.199,
+      "shap_eligible": true
+    },
+    "CELL_02047": {
+      "dark_roof_area_m2": 610.3,
+      "dark_roof_frac": 0.061,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": false
+    },
+    "CELL_02068": {
+      "dark_roof_area_m2": 458.6,
+      "dark_roof_frac": 0.0459,
+      "mean_roof_albedo": 0.239,
+      "shap_eligible": true
+    },
+    "CELL_02069": {
+      "dark_roof_area_m2": 10.3,
+      "dark_roof_frac": 0.001,
+      "mean_roof_albedo": 0.239,
+      "shap_eligible": true
+    },
+    "CELL_02070": {
+      "dark_roof_area_m2": 896.5,
+      "dark_roof_frac": 0.0897,
+      "mean_roof_albedo": 0.241,
+      "shap_eligible": true
+    },
+    "CELL_02075": {
+      "dark_roof_area_m2": 224.7,
+      "dark_roof_frac": 0.0225,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": false
+    },
+    "CELL_02076": {
+      "dark_roof_area_m2": 251.5,
+      "dark_roof_frac": 0.0252,
+      "mean_roof_albedo": 0.178,
+      "shap_eligible": false
+    },
+    "CELL_02099": {
+      "dark_roof_area_m2": 329.8,
+      "dark_roof_frac": 0.033,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": false
+    },
+    "CELL_02101": {
+      "dark_roof_area_m2": 583.4,
+      "dark_roof_frac": 0.0583,
+      "mean_roof_albedo": 0.217,
+      "shap_eligible": false
+    },
+    "CELL_02102": {
+      "dark_roof_area_m2": 1137.1,
+      "dark_roof_frac": 0.1137,
+      "mean_roof_albedo": 0.175,
+      "shap_eligible": false
+    },
+    "CELL_02103": {
+      "dark_roof_area_m2": 0.0,
+      "dark_roof_frac": 0.0,
+      "mean_roof_albedo": 0.178,
+      "shap_eligible": false
+    },
+    "CELL_02124": {
+      "dark_roof_area_m2": 138.3,
+      "dark_roof_frac": 0.0138,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": false
+    },
+    "CELL_02125": {
+      "dark_roof_area_m2": 779.1,
+      "dark_roof_frac": 0.0779,
+      "mean_roof_albedo": 0.176,
+      "shap_eligible": false
+    },
+    "CELL_02126": {
+      "dark_roof_area_m2": 1144.7,
+      "dark_roof_frac": 0.1145,
+      "mean_roof_albedo": 0.183,
+      "shap_eligible": false
+    },
+    "CELL_02128": {
+      "dark_roof_area_m2": 661.2,
+      "dark_roof_frac": 0.0661,
+      "mean_roof_albedo": 0.165,
+      "shap_eligible": false
+    },
+    "CELL_02129": {
+      "dark_roof_area_m2": 704.5,
+      "dark_roof_frac": 0.0705,
+      "mean_roof_albedo": 0.165,
+      "shap_eligible": false
+    },
+    "CELL_02149": {
+      "dark_roof_area_m2": 18.7,
+      "dark_roof_frac": 0.0019,
+      "mean_roof_albedo": 0.151,
+      "shap_eligible": true
+    },
+    "CELL_02150": {
+      "dark_roof_area_m2": 506.4,
+      "dark_roof_frac": 0.0506,
+      "mean_roof_albedo": 0.152,
+      "shap_eligible": false
+    },
+    "CELL_02151": {
+      "dark_roof_area_m2": 1366.7,
+      "dark_roof_frac": 0.1367,
+      "mean_roof_albedo": 0.209,
+      "shap_eligible": false
+    },
+    "CELL_02152": {
+      "dark_roof_area_m2": 227.4,
+      "dark_roof_frac": 0.0227,
+      "mean_roof_albedo": 0.183,
+      "shap_eligible": false
+    },
+    "CELL_02167": {
+      "dark_roof_area_m2": 63.0,
+      "dark_roof_frac": 0.0063,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": true
+    },
+    "CELL_02168": {
+      "dark_roof_area_m2": 642.4,
+      "dark_roof_frac": 0.0642,
+      "mean_roof_albedo": 0.174,
+      "shap_eligible": false
+    },
+    "CELL_02173": {
+      "dark_roof_area_m2": 720.1,
+      "dark_roof_frac": 0.072,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": false
+    },
+    "CELL_02175": {
+      "dark_roof_area_m2": 1.1,
+      "dark_roof_frac": 0.0001,
+      "mean_roof_albedo": 0.156,
+      "shap_eligible": false
+    },
+    "CELL_02176": {
+      "dark_roof_area_m2": 1572.9,
+      "dark_roof_frac": 0.1573,
+      "mean_roof_albedo": 0.205,
+      "shap_eligible": false
+    },
+    "CELL_02177": {
+      "dark_roof_area_m2": 1682.2,
+      "dark_roof_frac": 0.1682,
+      "mean_roof_albedo": 0.237,
+      "shap_eligible": false
+    },
+    "CELL_02179": {
+      "dark_roof_area_m2": 330.5,
+      "dark_roof_frac": 0.0331,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": false
+    },
+    "CELL_02199": {
+      "dark_roof_area_m2": 445.6,
+      "dark_roof_frac": 0.0446,
+      "mean_roof_albedo": 0.225,
+      "shap_eligible": false
+    },
+    "CELL_02202": {
+      "dark_roof_area_m2": 118.1,
+      "dark_roof_frac": 0.0118,
+      "mean_roof_albedo": 0.193,
+      "shap_eligible": false
+    },
+    "CELL_02203": {
+      "dark_roof_area_m2": 1205.9,
+      "dark_roof_frac": 0.1206,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": false
+    },
+    "CELL_02204": {
+      "dark_roof_area_m2": 441.5,
+      "dark_roof_frac": 0.0442,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": false
+    },
+    "CELL_02228": {
+      "dark_roof_area_m2": 636.8,
+      "dark_roof_frac": 0.0637,
+      "mean_roof_albedo": 0.127,
+      "shap_eligible": false
+    },
+    "CELL_02232": {
+      "dark_roof_area_m2": 1265.6,
+      "dark_roof_frac": 0.1266,
+      "mean_roof_albedo": 0.195,
+      "shap_eligible": false
+    },
+    "CELL_02252": {
+      "dark_roof_area_m2": 166.4,
+      "dark_roof_frac": 0.0166,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": false
+    },
+    "CELL_02253": {
+      "dark_roof_area_m2": 1443.7,
+      "dark_roof_frac": 0.1444,
+      "mean_roof_albedo": 0.175,
+      "shap_eligible": false
+    },
+    "CELL_02254": {
+      "dark_roof_area_m2": 2206.5,
+      "dark_roof_frac": 0.2207,
+      "mean_roof_albedo": 0.191,
+      "shap_eligible": true
+    },
+    "CELL_02255": {
+      "dark_roof_area_m2": 813.5,
+      "dark_roof_frac": 0.0813,
+      "mean_roof_albedo": 0.237,
+      "shap_eligible": false
+    },
+    "CELL_02278": {
+      "dark_roof_area_m2": 1115.2,
+      "dark_roof_frac": 0.1115,
+      "mean_roof_albedo": 0.215,
+      "shap_eligible": false
+    },
+    "CELL_02279": {
+      "dark_roof_area_m2": 1014.1,
+      "dark_roof_frac": 0.1014,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": false
+    },
+    "CELL_02280": {
+      "dark_roof_area_m2": 706.8,
+      "dark_roof_frac": 0.0707,
+      "mean_roof_albedo": 0.192,
+      "shap_eligible": false
+    },
+    "CELL_02281": {
+      "dark_roof_area_m2": 74.3,
+      "dark_roof_frac": 0.0074,
+      "mean_roof_albedo": 0.204,
+      "shap_eligible": false
+    },
+    "CELL_02282": {
+      "dark_roof_area_m2": 317.6,
+      "dark_roof_frac": 0.0318,
+      "mean_roof_albedo": 0.149,
+      "shap_eligible": false
+    },
+    "CELL_02283": {
+      "dark_roof_area_m2": 20.3,
+      "dark_roof_frac": 0.002,
+      "mean_roof_albedo": 0.149,
+      "shap_eligible": false
+    },
+    "CELL_02305": {
+      "dark_roof_area_m2": 501.2,
+      "dark_roof_frac": 0.0501,
+      "mean_roof_albedo": 0.228,
+      "shap_eligible": false
+    },
+    "CELL_02306": {
+      "dark_roof_area_m2": 1033.5,
+      "dark_roof_frac": 0.1033,
+      "mean_roof_albedo": 0.224,
+      "shap_eligible": false
+    },
+    "CELL_02323": {
+      "dark_roof_area_m2": 2.8,
+      "dark_roof_frac": 0.0003,
+      "mean_roof_albedo": 0.221,
+      "shap_eligible": false
+    },
+    "CELL_02333": {
+      "dark_roof_area_m2": 309.6,
+      "dark_roof_frac": 0.031,
+      "mean_roof_albedo": 0.212,
+      "shap_eligible": false
+    },
+    "CELL_02335": {
+      "dark_roof_area_m2": 370.9,
+      "dark_roof_frac": 0.0371,
+      "mean_roof_albedo": 0.211,
+      "shap_eligible": false
+    },
+    "CELL_02336": {
+      "dark_roof_area_m2": 1385.7,
+      "dark_roof_frac": 0.1386,
+      "mean_roof_albedo": 0.216,
+      "shap_eligible": false
+    },
+    "CELL_02337": {
+      "dark_roof_area_m2": 131.7,
+      "dark_roof_frac": 0.0132,
+      "mean_roof_albedo": 0.22,
+      "shap_eligible": false
+    },
+    "CELL_02348": {
+      "dark_roof_area_m2": 1167.2,
+      "dark_roof_frac": 0.1167,
+      "mean_roof_albedo": 0.224,
+      "shap_eligible": false
+    },
+    "CELL_02349": {
+      "dark_roof_area_m2": 1612.6,
+      "dark_roof_frac": 0.1613,
+      "mean_roof_albedo": 0.207,
+      "shap_eligible": false
+    },
+    "CELL_02357": {
+      "dark_roof_area_m2": 2.9,
+      "dark_roof_frac": 0.0003,
+      "mean_roof_albedo": 0.236,
+      "shap_eligible": true
+    },
+    "CELL_02358": {
+      "dark_roof_area_m2": 543.8,
+      "dark_roof_frac": 0.0544,
+      "mean_roof_albedo": 0.233,
+      "shap_eligible": false
+    },
+    "CELL_02359": {
+      "dark_roof_area_m2": 126.9,
+      "dark_roof_frac": 0.0127,
+      "mean_roof_albedo": 0.227,
+      "shap_eligible": false
+    },
+    "CELL_02361": {
+      "dark_roof_area_m2": 547.5,
+      "dark_roof_frac": 0.0547,
+      "mean_roof_albedo": 0.229,
+      "shap_eligible": false
+    },
+    "CELL_02362": {
+      "dark_roof_area_m2": 811.9,
+      "dark_roof_frac": 0.0812,
+      "mean_roof_albedo": 0.218,
+      "shap_eligible": true
+    },
+    "CELL_02363": {
+      "dark_roof_area_m2": 313.7,
+      "dark_roof_frac": 0.0314,
+      "mean_roof_albedo": 0.223,
+      "shap_eligible": false
+    },
+    "CELL_02374": {
+      "dark_roof_area_m2": 470.7,
+      "dark_roof_frac": 0.0471,
+      "mean_roof_albedo": 0.19,
+      "shap_eligible": false
+    },
+    "CELL_02375": {
+      "dark_roof_area_m2": 306.1,
+      "dark_roof_frac": 0.0306,
+      "mean_roof_albedo": 0.171,
+      "shap_eligible": false
+    },
+    "CELL_02408": {
+      "dark_roof_area_m2": 148.5,
+      "dark_roof_frac": 0.0149,
+      "mean_roof_albedo": 0.249,
+      "shap_eligible": false
+    },
+    "CELL_02426": {
+      "dark_roof_area_m2": 1383.0,
+      "dark_roof_frac": 0.1383,
+      "mean_roof_albedo": 0.152,
+      "shap_eligible": false
+    },
+    "CELL_02431": {
+      "dark_roof_area_m2": 724.7,
+      "dark_roof_frac": 0.0725,
+      "mean_roof_albedo": 0.181,
+      "shap_eligible": false
+    },
+    "CELL_02432": {
+      "dark_roof_area_m2": 711.6,
+      "dark_roof_frac": 0.0712,
+      "mean_roof_albedo": 0.172,
+      "shap_eligible": false
+    },
+    "CELL_02433": {
+      "dark_roof_area_m2": 1390.5,
+      "dark_roof_frac": 0.1391,
+      "mean_roof_albedo": 0.21,
+      "shap_eligible": false
+    },
+    "CELL_02434": {
+      "dark_roof_area_m2": 941.9,
+      "dark_roof_frac": 0.0942,
+      "mean_roof_albedo": 0.249,
+      "shap_eligible": false
+    },
+    "CELL_02437": {
+      "dark_roof_area_m2": 1673.1,
+      "dark_roof_frac": 0.1673,
+      "mean_roof_albedo": 0.247,
+      "shap_eligible": false
+    },
+    "CELL_02441": {
+      "dark_roof_area_m2": 354.5,
+      "dark_roof_frac": 0.0355,
+      "mean_roof_albedo": 0.203,
+      "shap_eligible": false
+    }
+  }
+}

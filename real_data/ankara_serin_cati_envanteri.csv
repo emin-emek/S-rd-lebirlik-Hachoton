@@ -1,0 +1,5 @@
+﻿mahalle_kodu,mahalle_adi,ilce,cekirdek_alan_m2,osm_toplam_bina_sayisi,osm_toplam_cati_alani_m2,olcek_uygun_300m2_bina_sayisi,olcek_uygun_300m2_cati_alani_m2,s2_ort_albedo_300m2,koyu_cati_025_bina_sayisi,koyu_cati_025_alani_m2,koyu_cati_025_ort_albedo,shap_uygun_koyu_cati_025_m2,shap_uygun_hucre_sayisi,koyu_cati_030_alani_m2,pvgis_haz_agu_ghi_kwh_m2,elastomerik_yansitilan_enerji_tum_koyu_mwh,elastomerik_yansitilan_enerji_shap_koyu_mwh,erisilen_nufus_koyu_cati,erisilen_nufus_shap_koyu_cati,okul_300m,saglik_300m
+M01,Demetevler,Yenimahalle,2250000,2777,606778.5,466,225997.6,0.217,436,206463.9,0.206,188325.5,175,220612.0,663.97,67727.3,61774.7,42627,38145,16,2
+M02,Cebeci,Çankaya,2250000,1889,598987.8,734,379570.0,0.24,626,299378.9,0.206,273909.8,176,331652.4,655.78,96897.4,88600.0,37123,33971,16,8
+M03,Yenibatı,Yenimahalle (Batıkent),2400000,1259,325382.3,174,182724.7,0.252,152,107695.1,0.199,52160.0,46,145830.3,668.44,36042.8,17232.2,10197,5038,14,4
+M04,Koru,Çankaya (Çayyolu),2560000,319,108238.5,95,72655.9,0.245,65,44021.7,0.204,4468.5,8,60561.2,660.36,14405.1,1444.7,5037,780,9,2

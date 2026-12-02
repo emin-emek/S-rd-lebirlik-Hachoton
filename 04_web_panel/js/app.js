@@ -39,7 +39,7 @@
   }
 
   try {
-    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, simRes, speciesRes] = await Promise.all([
+    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, simRes, speciesRes, coolRoofRes] = await Promise.all([
       fetch("data/ankara_final_100m.geojson"),
       fetch("data/pilot_mahalleler.geojson"),
       fetch("data/mahalle_senaryo_ozet.json"),
@@ -48,14 +48,15 @@
       fetch("data/validation_metrics.json"),
       fetch("data/sensitivity_report.csv"),
       fetch("data/simulation_presets.json"),
-      fetch("data/ankara_agac_turleri.json").catch(() => ({ ok: false }))
+      fetch("data/ankara_agac_turleri.json").catch(() => ({ ok: false })),
+      fetch("data/cool_roof_analysis.json").catch(() => ({ ok: false }))
     ]);
 
     if (!gridRes.ok || !summaryRes.ok) {
       throw new Error("Veri dosyaları yüklenemedi. Lütfen uygulamayı bir web sunucusu (Live Server) üzerinden açın.");
     }
 
-    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText, simulationPresets, speciesDataset] =
+    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText, simulationPresets, speciesDataset, coolRoofData] =
       await Promise.all([
         gridRes.json(),
         pilotRes.ok ? pilotRes.json() : null,
@@ -65,7 +66,8 @@
         valRes.ok ? valRes.json() : null,
         sensRes.ok ? sensRes.text() : "",
         simRes.ok ? simRes.json() : null,
-        speciesRes.ok ? speciesRes.json() : null
+        speciesRes.ok ? speciesRes.json() : null,
+        coolRoofRes.ok ? coolRoofRes.json() : null
       ]);
 
     const sensitivityRows = sensText ? parseCsv(sensText) : (summaryData.sensitivity_summary || []);
@@ -78,6 +80,9 @@
       allMahalles: summaryData.mahalle_summaries || [],
       onSimulationUpdate: (fn) => EcoMap.applySimulation(fn)
     });
+    if (window.EcoCoolRoof && coolRoofData) {
+      EcoCoolRoof.init(coolRoofData);
+    }
     EcoPanel.init((mahalleCode) => {
       selectMahalle(mahalleCode, false);
     });
@@ -100,6 +105,7 @@
         highlightNavBtn(mahalleCode);
         EcoPanel.renderMahalle(m);
         EcoScenario.setMahalle(m);
+        if (window.EcoCoolRoof) EcoCoolRoof.setMahalle(mahalleCode, null);
       }
     }
 
@@ -135,6 +141,7 @@
           highlightNavBtn(mahalleCode);
           EcoPanel.renderCell(cell, m);
           EcoScenario.setMahalle(m);
+          if (window.EcoCoolRoof) EcoCoolRoof.setMahalle(mahalleCode, cell);
         }
       }
     });

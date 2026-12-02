@@ -457,6 +457,7 @@ window.EcoPanel = (() => {
 
     const s = currentSummary;
     const sc = window.EcoScenario.getLastComputed();
+    const cr = window.EcoCoolRoof ? window.EcoCoolRoof.getLastComputed() : null;
     const topSpecies = getSpeciesForMahalle(s).slice(0, 4);
     const okul = s.critical_facilities_300m?.okul ?? 0;
     const saglik = s.critical_facilities_300m?.saglik ?? 0;
@@ -549,6 +550,18 @@ window.EcoPanel = (() => {
             <tr><td>1 Milyon TL Başına Erişilen Nüfus</td><td>${EcoUtils.fmtInt(sc.verimAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.verimSerin)} kişi</td></tr>
           </tbody>
         </table>
+      </div>` : ""}
+
+      ${cr ? `
+      <div class="print-card">
+        <div style="font-weight:700;margin-bottom:5px;">
+          Serin Çatı Eleme Hunisi &amp; Yaz Güneş Enerjisi Analizi (OSM + Sentinel-2 Albedo + PVGIS + CRRC)
+        </div>
+        <div style="font-size:8.8pt;line-height:1.5;color:#1e293b;">
+          <div><strong>Eleme Hunisi (EPSG:32636):</strong> Toplam OSM Çatı ${EcoUtils.fmtInt(cr.totalRoofAreaM2)} m² → Ölçek Uygun (≥ 300 m²) ${EcoUtils.fmtInt(cr.scaleEligibleAreaM2)} m² → Koyu Çatı (α &lt; 0,25) ${EcoUtils.fmtInt(cr.dark025AreaM2)} m² → SHAP Öncelikli ${EcoUtils.fmtInt(cr.shapDarkAreaM2)} m²</div>
+          <div><strong>Seçili Malzeme:</strong> ${escHtml(cr.materialName)} (3 Yıllık Yaşlanmış α = ${EcoUtils.fmtDec(cr.agedAlbedo, 2)}, Mevcut α = ${EcoUtils.fmtDec(cr.currentAlbedo, 3)}, Δα = +${EcoUtils.fmtDec(cr.deltaAlpha, 3)}) | <strong>PVGIS Haz–Ağu GHI:</strong> ${EcoUtils.fmtDec(cr.ghiJjaKwhM2, 1)} kWh/m²</div>
+          <div><strong>Geri Yansıtılan Yaz Enerjisi:</strong> ${EcoUtils.fmtDec(cr.reflectedEnergyMwh, 1)} MWh | <strong>Tahmini Maliyet:</strong> ${EcoUtils.fmtInt(cr.totalCostTl)} TL (Sulama: 0 L) | <strong>Tahmini LST Aralığı:</strong> Çatı -${EcoUtils.fmtDec(cr.roofLstMin, 1)} ila -${EcoUtils.fmtDec(cr.roofLstMax, 1)} °C, Mahalle -${EcoUtils.fmtDec(cr.mahalleLstMin, 2)} ila -${EcoUtils.fmtDec(cr.mahalleLstMax, 2)} °C</div>
+        </div>
       </div>` : ""}
 
       ${topSpecies.length ? `
