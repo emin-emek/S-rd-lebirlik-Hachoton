@@ -5,7 +5,9 @@
 
 window.EcoMap = (() => {
   let map = null;
+  let beforeMap = null;
   let gridLayer = null;
+  let beforeGridLayer = null;
   let pilotOutlineLayer = null;
   let overlay30m = null;
   let facilitiesLayer = null;
@@ -13,8 +15,14 @@ window.EcoMap = (() => {
   let activeLayerKey = "lst_obs_c";
   let is30mActive = false;
   let isFacilitiesActive = false;
+  let isSplitActive = false;
+  let isSyncingViewport = false;
   let selectedCellId = null;
   let selectedLayerRef = null;
+  let cachedGridGeoJson = null;
+  let cachedPilotGeoJson = null;
+  let lastSimMeta = null;
+  const cellSimLookup = {}; // cell_id -> { base_c, sim_c, delta_c }
 
   const mahalleBoundsMap = {}; // mahalle_id ("M01"..) -> L.LatLngBounds
   let allPilotBounds = null;
@@ -34,6 +42,8 @@ window.EcoMap = (() => {
 
   function init({ gridGeoJson, pilotGeoJson, facilitiesGeoJson, bounds30m, onSelect }) {
     onSelectCallback = onSelect;
+    cachedGridGeoJson = gridGeoJson;
+    cachedPilotGeoJson = pilotGeoJson;
     cleanFacilities = (facilitiesGeoJson && facilitiesGeoJson.features) ? facilitiesGeoJson.features : [];
 
     map = L.map("map", {
@@ -291,11 +301,144 @@ window.EcoMap = (() => {
       }
     }
     updateLegend();
+    updateCompareBarHighlight();
     EcoWarnings.updateBanner(activeLayerKey, is30mActive);
   }
 
-  function applySimulation(computeCellSimFn) {
+  function ensureBeforeMap() {
+    if (beforeMap || !cachedGridGeoJson) return;
+    beforeMap = L.map("map-before", {
+      preferCanvas: true,
+      zoomControl: true,
+      minZoom: 10,
+      maxZoom: 18
+    });
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 19
+    }).addTo(beforeMap);
+
+    if (cachedPilotGeoJson && cachedPilotGeoJson.features) {
+      const coreFeatures = cachedPilotGeoJson.features.filter((f) => !f.properties?.is_buffer);
+      L.geoJSON(
+        { type: "FeatureCollection", features: coreFeatures },
+        {
+          interactive: false,
+          style: { color: "#0f172a", weight: 2, dashArray: "6, 4", fillOpacity: 0 }
+        }
+      ).addTo(beforeMap);
+    }
+
+    beforeGridLayer = L.geoJSON(cachedGridGeoJson, {
+      style: (feature) => {
+        const norm = feature._norm || EcoUtils.normalizeCellProps(feature.properties);
+        const simRec = cellSimLookup[norm.cell_id];
+        const baseVal = simRec ? simRec.base_c : norm.lst_obs_c;
+        const fill = EcoUtils.getColorForLayer("lst_obs_c", { ...norm, lst_obs_c: baseVal });
+        return {
+          fillColor: fill,
+          fillOpacity: norm.is_buffer ? 0.42 : 0.82,
+          color: "rgba(15, 23, 42, 0.14)",
+          weight: 0.5
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const norm = EcoUtils.normalizeCellProps(feature.properties);
+        feature._norm = norm;
+        layer.bindTooltip("", { sticky: true, direction: "top", className: "eco-tooltip", opacity: 0.96 });
+        layer.on("mouseover", () => {
+          const simRec = cellSimLookup[norm.cell_id];
+          const baseVal = simRec ? simRec.base_c : norm.lst_obs_c;
+          layer.setTooltipContent(`${norm.mahalle_adi} | Öncesi (Baz LST): ${EcoUtils.fmtDec(baseVal, 1)} °C`);
+        });
+      }
+    }).addTo(beforeMap);
+
+    // Bidirectional pan/zoom sync
+    map.on("move", () => {
+      if (!isSplitActive || isSyncingViewport || !beforeMap) return;
+      isSyncingViewport = true;
+      beforeMap.setView(map.getCenter(), map.getZoom(), { animate: false });
+      isSyncingViewport = false;
+    });
+    beforeMap.on("move", () => {
+      if (!isSplitActive || isSyncingViewport || !map) return;
+      isSyncingViewport = true;
+      map.setView(beforeMap.getCenter(), beforeMap.getZoom(), { animate: false });
+      isSyncingViewport = false;
+    });
+  }
+
+  function setCompareMode(mode) {
+    const beforeWrap = document.getElementById("map-before-wrap");
+    const afterBadge = document.getElementById("split-after-badge");
+    const layerBox = document.getElementById("layer-control-box");
+    const layerBoxBody = document.getElementById("layer-box-body");
+
+    if (mode === "split") {
+      isSplitActive = true;
+      if (beforeWrap) beforeWrap.classList.remove("hidden");
+      if (afterBadge) afterBadge.classList.remove("hidden");
+      if (layerBox) {
+        layerBox.classList.remove("top-2", "sm:top-3");
+        layerBox.classList.add("top-12");
+      }
+      if (layerBoxBody) layerBoxBody.classList.add("hidden");
+      ensureBeforeMap();
+      setAnalysisLayer("sim_lst_c");
+      setTimeout(() => {
+        if (map) map.invalidateSize();
+        if (beforeMap && map) {
+          beforeMap.invalidateSize();
+          isSyncingViewport = true;
+          beforeMap.setView(map.getCenter(), map.getZoom(), { animate: false });
+          isSyncingViewport = false;
+        }
+      }, 40);
+    } else {
+      isSplitActive = false;
+      if (beforeWrap) beforeWrap.classList.add("hidden");
+      if (afterBadge) afterBadge.classList.add("hidden");
+      if (layerBox) {
+        layerBox.classList.remove("top-12");
+        layerBox.classList.add("top-2", "sm:top-3");
+      }
+      if (mode === "before") setAnalysisLayer("lst_obs_c");
+      else if (mode === "after") setAnalysisLayer("sim_lst_c");
+      else if (mode === "delta") setAnalysisLayer("sim_delta_lst_c");
+      setTimeout(() => {
+        if (map) map.invalidateSize();
+      }, 40);
+    }
+    updateCompareBarHighlight();
+  }
+
+  function updateCompareBarHighlight() {
+    document.querySelectorAll("[data-map-mode]").forEach((btn) => {
+      const m = btn.getAttribute("data-map-mode");
+      const active =
+        (m === "split" && isSplitActive) ||
+        (!isSplitActive && m === "before" && activeLayerKey === "lst_obs_c") ||
+        (!isSplitActive && m === "after" && activeLayerKey === "sim_lst_c") ||
+        (!isSplitActive && m === "delta" && activeLayerKey === "sim_delta_lst_c");
+      btn.classList.toggle("bg-teal-600", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("border-teal-700", active);
+      if (m !== "split") {
+        btn.classList.toggle("bg-slate-50", !active);
+        btn.classList.toggle("text-slate-700", !active);
+      } else {
+        btn.classList.toggle("bg-teal-50", !active);
+        btn.classList.toggle("text-teal-900", !active);
+      }
+    });
+  }
+
+  function applySimulation(computeCellSimFn, summaryMeta = null) {
     if (!gridLayer || typeof computeCellSimFn !== "function") return;
+    lastSimMeta = summaryMeta || lastSimMeta;
+
     gridLayer.eachLayer((layer) => {
       const norm = layer.feature?._norm;
       if (!norm) return;
@@ -303,13 +446,50 @@ window.EcoMap = (() => {
       if (res) {
         norm.sim_base_c = res.base_c;
         norm.sim_lst_c = res.sim_c;
+        norm.sim_delta_lst_c = Number.isFinite(res.delta_c) ? res.delta_c : (res.sim_c - res.base_c);
+        cellSimLookup[norm.cell_id] = {
+          base_c: norm.sim_base_c,
+          sim_c: norm.sim_lst_c,
+          delta_c: norm.sim_delta_lst_c
+        };
       }
     });
-    if (activeLayerKey === "sim_lst_c") {
+
+    if (activeLayerKey === "sim_lst_c" || activeLayerKey === "sim_delta_lst_c") {
       gridLayer.setStyle(styleFeature);
       if (selectedLayerRef && selectedLayerRef.bringToFront) {
         selectedLayerRef.bringToFront();
       }
+    }
+
+    if (beforeGridLayer) {
+      beforeGridLayer.setStyle((feature) => {
+        const norm = feature._norm || EcoUtils.normalizeCellProps(feature.properties);
+        const simRec = cellSimLookup[norm.cell_id];
+        const baseVal = simRec ? simRec.base_c : norm.lst_obs_c;
+        const fill = EcoUtils.getColorForLayer("lst_obs_c", { ...norm, lst_obs_c: baseVal });
+        return {
+          fillColor: fill,
+          fillOpacity: norm.is_buffer ? 0.42 : 0.82,
+          color: "rgba(15, 23, 42, 0.14)",
+          weight: 0.5
+        };
+      });
+    }
+
+    if (lastSimMeta) {
+      const sign = lastSimMeta.deltaMid > 0.005 ? "+" : "";
+      const deltaTxt = Math.abs(lastSimMeta.deltaMid) < 0.0005 ? "0,00 °C" : `${sign}${EcoUtils.fmtDec(lastSimMeta.deltaMid, 2)} °C`;
+      const sumEl = document.getElementById("map-compare-summary");
+      if (sumEl) {
+        sumEl.textContent = `${lastSimMeta.activeMahalleName}: ${EcoUtils.fmtDec(lastSimMeta.baselineLst, 2)} → ${EcoUtils.fmtDec(lastSimMeta.simulatedLst, 2)} °C (${deltaTxt} • Mahalle ölçeği)`;
+      }
+      const bEl = document.getElementById("split-before-val");
+      const aEl = document.getElementById("split-after-val");
+      const dEl = document.getElementById("split-delta-val");
+      if (bEl) bEl.textContent = `${EcoUtils.fmtDec(lastSimMeta.baselineLst, 2)} °C`;
+      if (aEl) aEl.textContent = `${EcoUtils.fmtDec(lastSimMeta.simulatedLst, 2)} °C`;
+      if (dEl) dEl.textContent = `Δ ${deltaTxt}`;
     }
   }
 
@@ -419,6 +599,19 @@ window.EcoMap = (() => {
         layerBoxBody.classList.toggle("hidden");
       });
     }
+
+    // Before/After/Delta/Split comparison toolbar
+    document.querySelectorAll("[data-map-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-map-mode");
+        if (mode === "split" && isSplitActive) {
+          setCompareMode("after");
+        } else {
+          setCompareMode(mode);
+        }
+      });
+    });
+    updateCompareBarHighlight();
   }
 
   return {
@@ -426,7 +619,9 @@ window.EcoMap = (() => {
     flyToMahalle,
     clearCellSelection,
     setAnalysisLayer,
+    setCompareMode,
     applySimulation,
-    getActiveLayer: () => activeLayerKey
+    getActiveLayer: () => activeLayerKey,
+    isSplitComparisonActive: () => isSplitActive
   };
 })();

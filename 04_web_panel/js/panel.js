@@ -515,39 +515,74 @@ window.EcoPanel = (() => {
         <div style="font-size:9.8pt;line-height:1.45;">${s.summary_tr}</div>
       </div>
 
-      ${sc ? `
+      ${sc && sc.combined ? `
       <div class="print-card">
         <div style="font-weight:700;margin-bottom:4px;">
-          Gerçek Veri Simülasyonu &amp; Termal Etki Karşılaştırması
+          Dinamik Kentsel Müdahale Simülasyonu (Ayrı &amp; Birleşik Senaryo — LST ≠ Hava)
           <span style="font-weight:400;font-size:8.5pt;color:#475569;">
-            (Rejim: ${escHtml(sc.regimeLabel || "2023–2026 Yaz Ort.")} | Asfalt: ${escHtml(sc.pavementName || "Serin Kaplama")} | Kapsam: %${sc.params.coveragePct || 100})
+            (Rejim: ${escHtml(sc.regimeLabel || "2023–2026 Yaz Ort.")})
           </span>
         </div>
         <div style="font-size:8.5pt;color:#0f172a;margin-bottom:6px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 8px;border-radius:4px;">
           <strong>Baz Gerçek LST:</strong> ${EcoUtils.fmtDec(sc.baselineLst, 2)} °C →
           <strong>Simüle Ort. LST:</strong> ${EcoUtils.fmtDec(sc.simulatedLst, 2)} °C
-          (<strong>Birleşik Fark:</strong> ${sc.combinedMidDelta > 0.005 ? "+" : ""}${EcoUtils.fmtDec(sc.combinedMidDelta, 2)} °C)
-          ${sc.speciesName ? ` | <strong>Seçili Tür:</strong> ${escHtml(sc.speciesName)} (~${EcoUtils.fmtInt(sc.estimatedTrees)} fidan)` : ""}
+          (<strong>Net ΔLST:</strong> ${sc.combined.deltaMid > 0.005 ? "+" : ""}${EcoUtils.fmtDec(sc.combined.deltaMid, 2)} °C |
+          <strong>Örtüşme Düz.:</strong> ${sc.combined.overlapAdjMid > 0.0005 ? "+" : ""}${EcoUtils.fmtDec(sc.combined.overlapAdjMid, 2)} °C, κ = ${EcoUtils.fmtDec(sc.combined.kappa, 3)})
+          ${sc.tree?.species ? ` | <strong>Seçili Tür:</strong> ${escHtml(sc.tree.species.turkish_name)} (${EcoUtils.fmtInt(sc.tree.count)} adet)` : ""}
         </div>
         <table class="print-table">
           <thead>
             <tr>
               <th>Ölçüt</th>
-              <th>Ağaçlandırma / Küçük Park</th>
-              <th>Asfalt / Serin Kaplama</th>
+              <th>Ağaçlandırma</th>
+              <th>Serin Asfalt</th>
+              <th>Serin Çatı</th>
+              <th>Birleşik</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Uygulanan Alan (m²)</td><td>${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>${EcoUtils.fmtInt(sc.alanSerin)} m²</td></tr>
-            <tr><td>Mahalle Örtü Payı (ΔÖrtü %)</td><td>+%${EcoUtils.fmtDec(sc.agacCoverPct, 1)}</td><td>+%${EcoUtils.fmtDec(sc.serinCoverPct, 1)}</td></tr>
-            <tr style="background:#f0fdf4;"><td><strong>Tahmini Mahalle LST Etkisi</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.lstAgacMax, 2)} °C</strong></td><td><strong>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila +${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C (Isınma!)` : `-${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C`}</strong></td></tr>
-            <tr><td>Doğrudan Müdahale Yüzeyi Etkisi</td><td>-${EcoUtils.fmtDec(sc.localParkMin, 1)} ila -${EcoUtils.fmtDec(sc.localParkMax, 1)} °C (Park İçi)</td><td>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila +${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kuru Isınma!)` : `-${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila -${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kaplama)`}</td></tr>
-            <tr><td>Tahmini Hissedilen Hava Sıcaklığı (Li 2025: %15–30)</td><td>-${EcoUtils.fmtDec(sc.airAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.airAgacMax, 2)} °C</td><td>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila +${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C` : `-${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C`}</td></tr>
-            <tr><td>Erişilen Nüfus (kişi)</td><td>${EcoUtils.fmtInt(sc.popAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.popSerin)} kişi</td></tr>
-            <tr><td>Yeşil Alan Değişimi</td><td>+${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>0 m²</td></tr>
-            <tr><td>Yaklaşık Maliyet (TL)</td><td>${EcoUtils.fmtInt(sc.maliyetAgac)} TL</td><td>${EcoUtils.fmtInt(sc.maliyetSerin)} TL</td></tr>
-            <tr><td>Yıllık Su İhtiyacı (Litre/yıl)</td><td>${EcoUtils.fmtInt(sc.suAgac)} L/yıl</td><td>0 L/yıl</td></tr>
-            <tr><td>1 Milyon TL Başına Erişilen Nüfus</td><td>${EcoUtils.fmtInt(sc.verimAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.verimSerin)} kişi</td></tr>
+            <tr>
+              <td>Uygulanan Miktar / Alan</td>
+              <td>${EcoUtils.fmtInt(sc.tree.count)} adet (${EcoUtils.fmtInt(sc.tree.areaM2)} m²)</td>
+              <td>${EcoUtils.fmtInt(sc.asphalt.areaM2)} m²</td>
+              <td>${EcoUtils.fmtInt(sc.roof.areaM2)} m²</td>
+              <td><strong>${EcoUtils.fmtInt(sc.combined.totalAreaM2)} m²</strong></td>
+            </tr>
+            <tr style="background:#f0fdf4;">
+              <td><strong>Mahalle ΔLST (Orta)</strong></td>
+              <td><strong>${EcoUtils.fmtDec(sc.tree.deltaMid, 2)} °C</strong></td>
+              <td><strong>${sc.asphalt.deltaMid > 0.005 ? "+" : ""}${EcoUtils.fmtDec(sc.asphalt.deltaMid, 2)} °C</strong></td>
+              <td><strong>${EcoUtils.fmtDec(sc.roof.deltaMid, 2)} °C</strong></td>
+              <td><strong>${sc.combined.deltaMid > 0.005 ? "+" : ""}${EcoUtils.fmtDec(sc.combined.deltaMid, 2)} °C</strong></td>
+            </tr>
+            <tr>
+              <td>İkincil Hava Duyarlılığı (Li 2025: %15–30)</td>
+              <td>${EcoUtils.fmtDec(sc.tree.air.min, 2)} ila ${EcoUtils.fmtDec(sc.tree.air.max, 2)} °C</td>
+              <td>${EcoUtils.fmtDec(sc.asphalt.air.min, 2)} ila ${EcoUtils.fmtDec(sc.asphalt.air.max, 2)} °C</td>
+              <td>${EcoUtils.fmtDec(sc.roof.air.min, 2)} ila ${EcoUtils.fmtDec(sc.roof.air.max, 2)} °C</td>
+              <td><strong>${EcoUtils.fmtDec(sc.combined.air.min, 2)} ila ${EcoUtils.fmtDec(sc.combined.air.max, 2)} °C</strong></td>
+            </tr>
+            <tr>
+              <td>Yaklaşık Maliyet (TL)</td>
+              <td>${EcoUtils.fmtInt(sc.tree.costTl)} TL</td>
+              <td>${EcoUtils.fmtInt(sc.asphalt.costTl)} TL</td>
+              <td>${EcoUtils.fmtInt(sc.roof.costTl)} TL</td>
+              <td><strong>${EcoUtils.fmtInt(sc.combined.totalCostTl)} TL</strong></td>
+            </tr>
+            <tr>
+              <td>Yıllık Su İhtiyacı (L/yıl)</td>
+              <td>${EcoUtils.fmtInt(sc.tree.waterLYr)} L/yıl</td>
+              <td>0 L/yıl</td>
+              <td>0 L/yıl</td>
+              <td><strong>${EcoUtils.fmtInt(sc.combined.totalWaterLYr)} L/yıl</strong></td>
+            </tr>
+            <tr>
+              <td>Tahmini Erişilen Nüfus (kişi)</td>
+              <td>${EcoUtils.fmtInt(sc.tree.pop)} kişi</td>
+              <td>${EcoUtils.fmtInt(sc.asphalt.pop)} kişi</td>
+              <td>${EcoUtils.fmtInt(sc.roof.pop)} kişi</td>
+              <td><strong>${EcoUtils.fmtInt(sc.combined.pop)} kişi</strong></td>
+            </tr>
           </tbody>
         </table>
       </div>` : ""}

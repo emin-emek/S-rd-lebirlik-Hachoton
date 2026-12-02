@@ -17,9 +17,12 @@ window.EcoCoolRoof = (() => {
   let selMaterial = null;
   let selFilter = null;
   let slCost = null;
+  let onChangeCb = null;
+  let isSyncingExternal = false;
 
-  function init(data) {
+  function init(data, options = {}) {
     analysisData = data || null;
+    onChangeCb = typeof options.onChange === "function" ? options.onChange : null;
     selMaterial = document.getElementById("cr-material");
     selFilter = document.getElementById("cr-filter-mode");
     slCost = document.getElementById("cr-cost-slider");
@@ -37,6 +40,15 @@ window.EcoCoolRoof = (() => {
       if (slCost) slCost.value = analysisData.materials[0].default_cost_tl_m2;
     }
 
+    const notifyChange = () => {
+      if (isSyncingExternal || !onChangeCb) return;
+      onChangeCb({
+        materialId: selMaterial ? selMaterial.value : null,
+        filterMode: selFilter ? selFilter.value : null,
+        unitCost: slCost ? Number(slCost.value) : null
+      });
+    };
+
     if (selMaterial) {
       selMaterial.addEventListener("change", () => {
         const mat = getSelectedMaterial();
@@ -44,10 +56,35 @@ window.EcoCoolRoof = (() => {
           slCost.value = mat.default_cost_tl_m2;
         }
         recalculate();
+        notifyChange();
       });
     }
-    if (selFilter) selFilter.addEventListener("change", recalculate);
-    if (slCost) slCost.addEventListener("input", recalculate);
+    if (selFilter) {
+      selFilter.addEventListener("change", () => {
+        recalculate();
+        notifyChange();
+      });
+    }
+    if (slCost) {
+      slCost.addEventListener("input", () => {
+        recalculate();
+        notifyChange();
+      });
+    }
+  }
+
+  function syncFromScenario({ materialId, filterMode, unitCost }) {
+    isSyncingExternal = true;
+    try {
+      if (materialId && selMaterial) selMaterial.value = materialId;
+      if (filterMode && selFilter && [...selFilter.options].some((o) => o.value === filterMode)) {
+        selFilter.value = filterMode;
+      }
+      if (Number.isFinite(Number(unitCost)) && slCost) slCost.value = Number(unitCost);
+      recalculate();
+    } finally {
+      isSyncingExternal = false;
+    }
   }
 
   function getSelectedMaterial() {
@@ -226,5 +263,5 @@ window.EcoCoolRoof = (() => {
     return lastComputed;
   }
 
-  return { init, setMahalle, recalculate, getLastComputed };
+  return { init, setMahalle, syncFromScenario, recalculate, getLastComputed };
 })();

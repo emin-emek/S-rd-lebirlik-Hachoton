@@ -90,102 +90,145 @@
         </div>
 
         <!-- Map Container -->
-        <div class="relative flex-1 min-h-0">
-          <div id="map"></div>
-
-          <!-- Offline Basemap Fallback Indicator -->
-          <div id="offline-map-badge" class="hidden absolute bottom-6 left-3 z-[900] bg-slate-900/85 text-slate-100 text-[11px] font-medium px-2.5 py-1 rounded-md shadow border border-slate-700 pointer-events-none">
-            Çevrimdışı Altlık Modu • Yerel GeoJSON/PNG katmanları aktif
-          </div>
-
-          <!-- Floating 8-Layer Control Box (Top-Right of Map) -->
-          <div id="layer-control-box" class="absolute top-2 right-2 sm:top-3 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
-            <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (9)</span>
-              <button id="btn-toggle-layers" type="button" aria-expanded="true" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
-                Gizle/Göster
+        <div class="relative flex-1 min-h-0 flex flex-col">
+          <!-- Öncesi / Sonrası / ΔLST Hızlı Karşılaştırma Çubuğu -->
+          <div id="map-compare-bar" class="px-2.5 py-1.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 text-[11px] shrink-0 z-20">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1">Senaryo Harita Modu:</span>
+              <button type="button" data-map-mode="before" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition">
+                Öncesi (Baz LST)
+              </button>
+              <button type="button" data-map-mode="after" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition">
+                Sonrası (Simüle LST)
+              </button>
+              <button type="button" data-map-mode="delta" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition">
+                Sıcaklık Farkı (ΔLST)
+              </button>
+              <button type="button" id="btn-split-compare" data-map-mode="split" class="px-2.5 py-0.5 rounded-md border border-teal-600 bg-teal-50 hover:bg-teal-100 font-bold text-teal-900 transition">
+                Öncesi / Sonrası Karşılaştır
               </button>
             </div>
-
-            <div id="layer-box-body" class="p-2.5 space-y-2.5 max-h-[68vh] overflow-y-auto text-xs">
-              <!-- 7 Radio Analysis Layers -->
-              <div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">100 m Analiz Katmanı (Tekli)</div>
-                <div class="space-y-1">
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="lst_obs_c" checked class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">Gözlenen LST (°C)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="lst_pred_100m_c" class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">ML Eksik Gün Tahmini (°C)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded bg-teal-50/60 hover:bg-teal-50 border border-teal-200/70 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="sim_lst_c" class="accent-teal-600" />
-                    <span class="font-semibold text-teal-900">Simüle LST (°C) — Canlı</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="priority_score" class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">Öncelik Haritası (H/E/V)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="ndvi" class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">Bitki Örtüsü (NDVI)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="ndbi" class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">Yapılaşma Yoğunluğu (NDBI)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="analysis-layer" value="pop_cal" class="accent-teal-600" />
-                    <span class="font-medium text-slate-800">Nüfus / Hassas Gruplar</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- 2 Checkbox Overlay Layers -->
-              <div class="pt-2 border-t border-slate-200 space-y-2">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ek Üst Katmanlar</div>
-
-                <div class="p-1.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
-                  <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" id="chk-30m-overlay" class="accent-amber-600 rounded" />
-                    <span class="font-semibold text-slate-800">30 m İstatistiksel Keskinleştirme</span>
-                  </label>
-                  <div id="opacity-30m-wrap" class="mt-1.5 pl-5 opacity-45 transition-opacity">
-                    <div class="flex justify-between text-[10px] text-slate-600 mb-0.5">
-                      <span>Saydamlık</span>
-                      <span id="lbl-30m-opacity" class="font-semibold">75%</span>
-                    </div>
-                    <input type="range" id="rng-30m-opacity" min="0" max="100" value="75" class="eco-slider" />
-                  </div>
-                </div>
-
-                <label class="flex items-start gap-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100">
-                  <input type="checkbox" id="chk-facilities" class="accent-blue-600 rounded mt-0.5" />
-                  <div>
-                    <div class="font-semibold text-slate-800">300 m Okul ve Hastane Katmanı</div>
-                    <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-2">
-                      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>Okul</span>
-                      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>Sağlık</span>
-                    </div>
-                  </div>
-                </label>
-              </div>
+            <div id="map-compare-summary" class="text-[10px] font-semibold text-slate-600">
+              Mahalle ölçeği (yapay piksel hassasiyeti üretilmez)
             </div>
           </div>
 
-          <!-- Bottom-Right Dynamic Legend -->
-          <div id="map-legend" class="absolute bottom-3 right-2 sm:bottom-6 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-2 sm:p-2.5">
-            <div id="legend-title" class="text-[11px] font-bold text-slate-800 mb-1.5">Gözlenen Yüzey Sıcaklığı (LST)</div>
-            <div id="legend-gradient" class="h-3 w-full rounded-full border border-slate-300"></div>
-            <div class="flex justify-between text-[10px] font-medium text-slate-600 mt-1">
-              <span id="legend-min">22 °C</span>
-              <span id="legend-mid">38 °C</span>
-              <span id="legend-max">54+ °C</span>
+          <!-- Active Map Viewport (Single or Synchronized Split) -->
+          <div class="relative flex-1 min-h-0 flex">
+            <!-- Left Split Pane (Only visible in Before/After Split Comparison mode) -->
+            <div id="map-before-wrap" class="hidden relative w-1/2 h-full border-r-2 border-slate-900">
+              <div id="map-before" class="w-full h-full"></div>
+              <div class="absolute top-2 left-12 z-[900] bg-slate-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow border border-slate-700 pointer-events-none">
+                ÖNCESİ — Gerçek Baz LST (<span id="split-before-val">—</span>)
+              </div>
             </div>
-            <div id="legend-30m-note" class="hidden mt-1.5 pt-1.5 border-t border-amber-200 text-[10px] text-amber-800 font-medium">
-              + 30 m istatistiksel keskinleştirme katmanı aktif
+
+            <!-- Main Map Pane (Full width normally, right half in Split Comparison mode) -->
+            <div id="map-main-wrap" class="relative flex-1 h-full min-w-0">
+              <div id="map"></div>
+              <div id="split-after-badge" class="hidden absolute top-2 left-12 z-[900] bg-teal-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow border border-teal-500 pointer-events-none">
+                SONRASI — Simüle LST (<span id="split-after-val">—</span> | <span id="split-delta-val">—</span>)
+              </div>
+
+              <!-- Offline Basemap Fallback Indicator -->
+              <div id="offline-map-badge" class="hidden absolute bottom-6 left-3 z-[900] bg-slate-900/85 text-slate-100 text-[11px] font-medium px-2.5 py-1 rounded-md shadow border border-slate-700 pointer-events-none">
+                Çevrimdışı Altlık Modu • Yerel GeoJSON/PNG katmanları aktif
+              </div>
+
+              <!-- Floating 10-Layer Control Box (Top-Right of Map) -->
+              <div id="layer-control-box" class="absolute top-2 right-2 sm:top-3 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (10)</span>
+                  <button id="btn-toggle-layers" type="button" aria-expanded="true" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
+                    Gizle/Göster
+                  </button>
+                </div>
+
+                <div id="layer-box-body" class="p-2.5 space-y-2.5 max-h-[64vh] overflow-y-auto text-xs">
+                  <!-- 8 Radio Analysis Layers -->
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">100 m Analiz Katmanı (Tekli)</div>
+                    <div class="space-y-1">
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="lst_obs_c" checked class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">Gözlenen LST (°C)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="lst_pred_100m_c" class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">ML Eksik Gün Tahmini (°C)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded bg-teal-50/60 hover:bg-teal-50 border border-teal-200/70 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="sim_lst_c" class="accent-teal-600" />
+                        <span class="font-semibold text-teal-900">Simüle LST (°C) — Canlı</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded bg-sky-50/70 hover:bg-sky-50 border border-sky-200/80 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="sim_delta_lst_c" class="accent-sky-600" />
+                        <span class="font-semibold text-sky-900">Sıcaklık Farkı (ΔLST, °C)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="priority_score" class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">Öncelik Haritası (H/E/V)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="ndvi" class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">Bitki Örtüsü (NDVI)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="ndbi" class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">Yapılaşma Yoğunluğu (NDBI)</span>
+                      </label>
+                      <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <input type="radio" name="analysis-layer" value="pop_cal" class="accent-teal-600" />
+                        <span class="font-medium text-slate-800">Nüfus / Hassas Gruplar</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- 2 Checkbox Overlay Layers -->
+                  <div class="pt-2 border-t border-slate-200 space-y-2">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ek Üst Katmanlar</div>
+
+                    <div class="p-1.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="chk-30m-overlay" class="accent-amber-600 rounded" />
+                        <span class="font-semibold text-slate-800">30 m İstatistiksel Keskinleştirme</span>
+                      </label>
+                      <div id="opacity-30m-wrap" class="mt-1.5 pl-5 opacity-45 transition-opacity">
+                        <div class="flex justify-between text-[10px] text-slate-600 mb-0.5">
+                          <span>Saydamlık</span>
+                          <span id="lbl-30m-opacity" class="font-semibold">75%</span>
+                        </div>
+                        <input type="range" id="rng-30m-opacity" min="0" max="100" value="75" class="eco-slider" />
+                      </div>
+                    </div>
+
+                    <label class="flex items-start gap-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100">
+                      <input type="checkbox" id="chk-facilities" class="accent-blue-600 rounded mt-0.5" />
+                      <div>
+                        <div class="font-semibold text-slate-800">300 m Okul ve Hastane Katmanı</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-2">
+                          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>Okul</span>
+                          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>Sağlık</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Dynamic Legend -->
+              <div id="map-legend" class="absolute bottom-3 right-2 sm:bottom-6 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-2 sm:p-2.5">
+                <div id="legend-title" class="text-[11px] font-bold text-slate-800 mb-1.5">Gözlenen Yüzey Sıcaklığı (LST)</div>
+                <div id="legend-gradient" class="h-3 w-full rounded-full border border-slate-300"></div>
+                <div class="flex justify-between text-[10px] font-medium text-slate-600 mt-1">
+                  <span id="legend-min">22 °C</span>
+                  <span id="legend-mid">38 °C</span>
+                  <span id="legend-max">54+ °C</span>
+                </div>
+                <div id="legend-30m-note" class="hidden mt-1.5 pt-1.5 border-t border-amber-200 text-[10px] text-amber-800 font-medium">
+                  + 30 m istatistiksel keskinleştirme katmanı aktif
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -303,36 +346,47 @@
           </button>
         </section>
 
-        <!-- Modül C: Gerçek Veri Tabanlı İklim, Asfalt & Ağaçlandırma Simülatörü -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+        <!-- Modül C: Dinamik Müdahale & LST Senaryo Simülatörü (Ağaç Adedi/Türü + Serin Asfalt m² + Serin Çatı m²) -->
+        <section id="scenario-simulator-panel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Gerçek Veri Simülatörü (Repo Entegre)</div>
-              <h3 class="text-sm font-extrabold text-slate-900">İklim Rejimi, Asfalt Türü &amp; Ağaçlandırma</h3>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Dinamik Müdahale Simülatörü (LST ≠ Hava)</div>
+              <h3 class="text-sm font-extrabold text-slate-900">Ağaçlandırma, Serin Asfalt &amp; Serin Çatı</h3>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="btn-show-sim-map" class="px-2.5 py-1 rounded-md bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-semibold transition shadow-sm">
+            <div class="flex items-center gap-1 flex-wrap">
+              <button id="btn-preset-balanced" type="button" class="px-2 py-1 rounded-md border border-teal-300 bg-teal-50 hover:bg-teal-100 text-[10px] font-bold text-teal-900 transition">
+                Karma Paket
+              </button>
+              <button id="btn-show-sim-map" type="button" class="px-2 py-1 rounded-md bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-semibold transition shadow-sm">
                 Haritada Göster
               </button>
-              <button id="btn-reset-scenario" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
-                Sıfırla
+              <button id="btn-reset-scenario" type="button" class="px-2 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[10px] font-semibold text-slate-700 transition">
+                Sıfırla (0)
               </button>
             </div>
           </div>
 
-          <!-- Mahalle Öncesi -> Sonrası Canlı Simülasyon Özeti -->
-          <div class="grid grid-cols-3 gap-2">
+          <!-- Mahalle Öncesi -> Sonrası Canlı Yüzey Sıcaklığı (LST) Özeti -->
+          <div class="grid grid-cols-2 gap-2">
             <div class="bg-orange-50 border border-orange-200 rounded-lg px-2.5 py-1.5">
-              <div class="text-[10px] text-orange-800 font-medium">Baz Gerçek LST</div>
+              <div class="text-[10px] text-orange-800 font-medium">Öncesi: Gerçek Baz LST</div>
               <div id="sim-base-lst" class="text-sm font-extrabold text-orange-950">—</div>
+              <div id="sim-base-sub" class="text-[9px] text-orange-700">Uydu yüzey sıcaklığı (LST)</div>
             </div>
             <div class="bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5">
-              <div class="text-[10px] text-teal-800 font-medium">Simüle Ort. LST</div>
+              <div class="text-[10px] text-teal-800 font-medium">Sonrası: Tahmini LST</div>
               <div id="sim-after-lst" class="text-sm font-extrabold text-teal-950">—</div>
+              <div id="sim-after-band" class="text-[9px] text-teal-700">Band: —</div>
             </div>
             <div class="bg-slate-900 text-white rounded-lg px-2.5 py-1.5">
-              <div class="text-[10px] text-slate-300 font-medium">Birleşik Fark</div>
+              <div class="text-[10px] text-slate-300 font-medium">Birleşik Net ΔLST (Örtüşme Düzeltmeli)</div>
               <div id="sim-net-delta" class="text-sm font-extrabold text-teal-300">—</div>
+              <div id="sim-net-band" class="text-[9px] text-slate-300">Naif toplamdan çift sayım düşüldü</div>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-amber-900 font-semibold">İkincil Hava Duyarlılığı (Li 2025)</div>
+              <div id="sim-air-delta" class="text-xs font-extrabold text-amber-950 mt-0.5">—</div>
+              <div class="text-[9px] text-amber-800 leading-tight">LST ≠ Hava (%15–30 ikincil aralık)</div>
             </div>
           </div>
 
@@ -346,47 +400,43 @@
             <p id="sim-regime-desc" class="text-[10px] text-slate-600 leading-snug"></p>
           </div>
 
-          <!-- 2. Asfalt / Serin Kaplama Türü & Kapsam Alanı -->
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
-            <div>
-              <label for="sim-pavement-type" class="block text-[11px] font-bold text-slate-800 mb-1">
-                2. Asfalt / Serin Kaplama Türü (Hakemli Saha Verisi)
-              </label>
-              <select id="sim-pavement-type" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
-            </div>
-
-            <div>
-              <label for="sim-target-scope" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Uygulama Alanı Kapsamı (OSM Gerçek m²)
-              </label>
-              <select id="sim-target-scope" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="road_and_roof">Asfalt Yollar + Otopark + Bina Çatısı (Tam Paket)</option>
-                <option value="road_only">Yalnız Asfalt Yollar &amp; Otoparklar (Belediye Asfaltı)</option>
-              </select>
-            </div>
-
-            <div id="sim-porous-warning" class="hidden rounded-md bg-red-50 border border-red-300 px-2.5 py-2 text-[11px] text-red-900 font-semibold leading-snug">
-              ⚠️ Kuru Gündüz Isınma Uyarısı (Materials 2021): Gözenekli asfalt kuru yaz gündüzünde boşluklu yapısı nedeniyle yüzeyi +1 ila +5 °C DAHA SICAK tutar!
-            </div>
-            <p id="sim-pavement-note" class="text-[10px] text-slate-600 leading-snug"></p>
-          </div>
-
-          <!-- 3. Ankara Doğrulanmış Ağaç Türü Seçimi -->
+          <!-- 2. Ağaçlandırma: Tür Seçimi + Adet Girdisi -->
           <div class="bg-emerald-50/50 border border-emerald-200 rounded-lg p-2.5 space-y-2">
-            <div>
-              <label for="sim-tree-species" class="block text-[11px] font-bold text-emerald-950 mb-1">
-                3. Ankara Ağaç Türü (ABB, OGM 2026 &amp; WUCOLS IV)
+            <div class="flex items-center justify-between gap-2">
+              <label for="sim-tree-species" class="block text-[11px] font-bold text-emerald-950">
+                2. Ağaçlandırma (Tür &amp; Adet — ABB, OGM, WUCOLS IV)
               </label>
-              <select id="sim-tree-species" class="w-full text-xs font-medium bg-white border border-emerald-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              <span id="sim-tree-cap-badge" class="text-[10px] font-bold text-emerald-800 bg-white border border-emerald-200 rounded px-1.5 py-0.5">
+                Maks: — adet
+              </span>
             </div>
+
+            <select id="sim-tree-species" class="w-full text-xs font-medium bg-white border border-emerald-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label for="inp-tree-count" class="text-emerald-950 font-semibold">Dikilecek Ağaç Sayısı (Adet)</label>
+                <div class="flex items-center gap-1">
+                  <input id="inp-tree-count" type="number" min="0" max="2000" step="10" value="0" class="w-24 text-right text-xs font-bold bg-white border border-emerald-300 rounded px-2 py-0.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="text-[11px] text-emerald-900 font-semibold">adet</span>
+                </div>
+              </div>
+              <input id="sl-tree-count" type="range" min="0" max="2000" step="10" value="0" class="eco-slider" />
+              <div id="sim-tree-area-sub" class="flex justify-between text-[10px] text-emerald-900">
+                <span>Taç Alanı: 0 m² (%0,0 kapasite)</span>
+                <span>Gölge Alanı: 0 m²</span>
+              </div>
+              <div id="sim-clamp-tree" class="hidden text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded px-2 py-1"></div>
+            </div>
+
             <div class="grid grid-cols-2 gap-1.5 text-[10px]">
               <div class="bg-white border border-emerald-200 rounded px-2 py-1">
-                <span class="text-slate-500">Taç İzdüşümü:</span>
+                <span class="text-slate-500">Taç İzdüşümü &amp; Gölge:</span>
                 <div id="sim-sp-crown" class="font-bold text-slate-800">—</div>
               </div>
               <div class="bg-white border border-emerald-200 rounded px-2 py-1">
-                <span class="text-slate-500">Tahmini Fidan Adedi:</span>
-                <div id="sim-sp-count" class="font-bold text-emerald-800">—</div>
+                <span class="text-slate-500">Tür Soğutma Verimliliği:</span>
+                <div id="sim-sp-eff" class="font-bold text-emerald-800">—</div>
               </div>
               <div class="bg-white border border-emerald-200 rounded px-2 py-1">
                 <span class="text-slate-500">WUCOLS Su İhtiyacı:</span>
@@ -400,45 +450,131 @@
             <p id="sim-sp-role" class="text-[10px] text-emerald-900 leading-snug"></p>
           </div>
 
-          <!-- 4 Sliders -->
-          <div class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-700 font-medium">Ağaçlandırma / Park Birim Maliyeti</span>
-                <span id="lbl-cost-agac" class="font-bold text-slate-900">1.200 TL/m²</span>
-              </div>
-              <input id="sl-cost-agac" type="range" min="500" max="3000" step="50" value="1200" class="eco-slider" />
+          <!-- 3. Serin Asfalt: Kaplama Türü + Alan (m²) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="sim-pavement-type" class="block text-[11px] font-bold text-slate-800">
+                3. Serin Asfalt (m² &amp; Hakemli Kaplama Türü)
+              </label>
+              <span id="sim-asphalt-cap-badge" class="text-[10px] font-bold text-slate-700 bg-white border border-slate-200 rounded px-1.5 py-0.5">
+                Maks: — m²
+              </span>
             </div>
 
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-700 font-medium">Ağaçlandırma Yıllık Sulama İhtiyacı</span>
-                <span id="lbl-water-agac" class="font-bold text-slate-900">180 L/m²/yıl</span>
+            <select id="sim-pavement-type" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label for="inp-asphalt-m2" class="text-slate-800 font-semibold">Serin Asfalt Alanı (m²)</label>
+                <div class="flex items-center gap-1">
+                  <input id="inp-asphalt-m2" type="number" min="0" max="400000" step="1000" value="0" class="w-28 text-right text-xs font-bold bg-white border border-slate-300 rounded px-2 py-0.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <span class="text-[11px] text-slate-700 font-semibold">m²</span>
+                </div>
               </div>
-              <input id="sl-water-agac" type="range" min="50" max="700" step="10" value="180" class="eco-slider" />
+              <input id="sl-asphalt-m2" type="range" min="0" max="400000" step="1000" value="0" class="eco-slider" />
+              <div id="sim-asphalt-sub" class="flex justify-between text-[10px] text-slate-600">
+                <span>OSM Yol/Otopark Kapasitesi: %0,0</span>
+                <span>Tekil ΔLST: 0,00 °C</span>
+              </div>
+              <div id="sim-clamp-asphalt" class="hidden text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded px-2 py-1"></div>
             </div>
 
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-700 font-medium">Asfalt / Serin Kaplama Maliyeti</span>
-                <span id="lbl-cost-serin" class="font-bold text-slate-900">650 TL/m²</span>
-              </div>
-              <input id="sl-cost-serin" type="range" min="0" max="1500" step="25" value="650" class="eco-slider" />
+            <div id="sim-porous-warning" class="hidden rounded-md bg-red-50 border border-red-300 px-2.5 py-2 text-[11px] text-red-900 font-semibold leading-snug">
+              ⚠️ Kuru Gündüz Isınma Uyarısı (Materials 2021): Gözenekli asfalt kuru yaz gündüzünde boşluklu yapısı nedeniyle yüzeyi +1 ila +5 °C DAHA SICAK tutar!
+            </div>
+            <p id="sim-pavement-note" class="text-[10px] text-slate-600 leading-snug"></p>
+          </div>
+
+          <!-- 4. Serin Çatı: CRRC Malzeme + Uygunluk Kapsamı + Alan (m²) -->
+          <div class="bg-sky-50/50 border border-sky-200 rounded-lg p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="sim-roof-material" class="block text-[11px] font-bold text-sky-950">
+                4. Serin Çatı (m² &amp; CRRC / Sentinel-2 / PVGIS)
+              </label>
+              <span id="sim-roof-cap-badge" class="text-[10px] font-bold text-sky-900 bg-white border border-sky-200 rounded px-1.5 py-0.5">
+                Maks: — m²
+              </span>
             </div>
 
-            <div class="pt-1 border-t border-slate-200">
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-700 font-semibold flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-teal-600 inline-block"></span>
-                  Müdahale Kapsamı (Hedef Alan Oranı)
-                </span>
-                <span id="lbl-coverage" class="font-extrabold text-teal-800">%100</span>
+            <div class="grid grid-cols-1 gap-1.5">
+              <select id="sim-roof-material" class="w-full text-xs font-medium bg-white border border-sky-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+              <select id="sim-roof-scope" class="w-full text-[11px] font-medium bg-white border border-sky-300 rounded-md px-2 py-1 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="shap_dark_025">Kapasite: SHAP Öncelikli Koyu Çatı (r_NDBI ≥ %40, α &lt; 0,25)</option>
+                <option value="all_dark_025">Kapasite: Tüm Büyük Koyu Çatılar (≥ 300 m², α &lt; 0,25)</option>
+                <option value="all_dark_030">Kapasite: Genişletilmiş Koyu Eşik (≥ 300 m², α &lt; 0,30)</option>
+                <option value="all_osm_roof">Kapasite: Tüm OSM Bina Çatıları (Teorik Üst Sınır)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <label for="inp-roof-m2" class="text-sky-950 font-semibold">Serin Çatı Alanı (m²)</label>
+                <div class="flex items-center gap-1">
+                  <input id="inp-roof-m2" type="number" min="0" max="250000" step="1000" value="0" class="w-28 text-right text-xs font-bold bg-white border border-sky-300 rounded px-2 py-0.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  <span class="text-[11px] text-sky-900 font-semibold">m²</span>
+                </div>
               </div>
-              <input id="sl-coverage" type="range" min="0" max="100" step="5" value="100" class="eco-slider" />
+              <input id="sl-roof-m2" type="range" min="0" max="250000" step="1000" value="0" class="eco-slider" />
+              <div id="sim-roof-sub" class="flex justify-between text-[10px] text-sky-900">
+                <span>Uygun Çatı Kapasitesi: %0,0</span>
+                <span>Yaz Yansıtılan: 0,0 MWh</span>
+              </div>
+              <div id="sim-clamp-roof" class="hidden text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded px-2 py-1"></div>
+            </div>
+            <p id="sim-roof-note" class="text-[10px] text-sky-900 leading-snug"></p>
+          </div>
+
+          <!-- Birim Maliyet & Sulama Varsayımları (Açılır Panel) -->
+          <details class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs">
+            <summary class="font-bold text-slate-800 cursor-pointer select-none text-[11px]">
+              ⚙️ Birim Maliyet &amp; Sulama Parametrelerini Özelleştir
+            </summary>
+            <div class="mt-2.5 space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-700 font-medium">Ağaçlandırma / Peyzaj Birim Maliyeti</span>
+                  <span id="lbl-cost-agac" class="font-bold text-slate-900">1.200 TL/m²</span>
+                </div>
+                <input id="sl-cost-agac" type="range" min="300" max="3000" step="50" value="1200" class="eco-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-700 font-medium">Ağaçlandırma Yıllık Sulama (WUCOLS IV)</span>
+                  <span id="lbl-water-agac" class="font-bold text-slate-900">525 L/m²/yıl</span>
+                </div>
+                <input id="sl-water-agac" type="range" min="50" max="800" step="10" value="525" class="eco-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-700 font-medium">Serin Asfalt Birim Maliyeti</span>
+                  <span id="lbl-cost-serin" class="font-bold text-slate-900">650 TL/m²</span>
+                </div>
+                <input id="sl-cost-serin" type="range" min="0" max="1500" step="25" value="650" class="eco-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-700 font-medium">Serin Çatı Birim Maliyeti</span>
+                  <span id="lbl-cost-roof" class="font-bold text-slate-900">450 TL/m²</span>
+                </div>
+                <input id="sl-cost-roof" type="range" min="200" max="1800" step="25" value="450" class="eco-slider" />
+              </div>
+            </div>
+          </details>
+
+          <!-- Grafik 1: Seçili Mahalle Müdahale Katkı Kırılımı (Ayrı + Örtüşme + Birleşik) -->
+          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-slate-800">Müdahale Katkı Kırılımı &amp; Çift Sayım Düzeltmesi (ΔLST, °C)</span>
+            </div>
+            <div class="h-36 w-full">
+              <canvas id="simBreakdownChart"></canvas>
             </div>
           </div>
 
-          <!-- 4 Mahalle Öncesi vs Sonrası Karşılaştırma Grafiği -->
+          <!-- Grafik 2: 4 Pilot Mahalle Baz vs. Simüle LST -->
           <div class="bg-white border border-slate-200 rounded-lg p-2.5">
             <div class="text-[11px] font-bold text-slate-800 mb-1.5">
               4 Pilot Mahalle: Baz Gerçek LST vs. Simüle LST (°C)
@@ -448,111 +584,87 @@
             </div>
           </div>
 
-          <!-- Termal Soğuma Potansiyeli Özet Kartları -->
-          <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-lg bg-emerald-50/80 border border-emerald-200 p-2.5">
-              <div class="flex items-center gap-1.5 mb-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                <span class="text-[11px] font-bold text-emerald-950">Ağaçlandırma & Park</span>
-              </div>
-              <div class="space-y-1 text-[11px]">
-                <div class="flex justify-between items-center">
-                  <span class="text-emerald-800">Mahalle LST:</span>
-                  <span id="sc-card-lst-agac" class="font-extrabold text-emerald-900">—</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-emerald-800">Park Çekirdeği:</span>
-                  <span id="sc-card-local-agac" class="font-bold text-emerald-800">—</span>
-                </div>
-                <div class="flex justify-between items-center pt-0.5 border-t border-emerald-200/60 text-[10px]">
-                  <span class="text-emerald-700">Hissedilen Hava:</span>
-                  <span id="sc-card-air-agac" class="font-semibold text-emerald-950">—</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-lg bg-sky-50/80 border border-sky-200 p-2.5">
-              <div class="flex items-center gap-1.5 mb-1.5">
-                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-                <span class="text-[11px] font-bold text-sky-950">Serin Çatı & Asfalt</span>
-              </div>
-              <div class="space-y-1 text-[11px]">
-                <div class="flex justify-between items-center">
-                  <span class="text-sky-800">Mahalle LST:</span>
-                  <span id="sc-card-lst-serin" class="font-extrabold text-sky-900">—</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-sky-800">Kaplama Yüzeyi:</span>
-                  <span id="sc-card-local-serin" class="font-bold text-sky-800">—</span>
-                </div>
-                <div class="flex justify-between items-center pt-0.5 border-t border-sky-200/60 text-[10px]">
-                  <span class="text-sky-700">Hissedilen Hava:</span>
-                  <span id="sc-card-air-serin" class="font-semibold text-sky-950">—</span>
-                </div>
-              </div>
-            </div>
+          <!-- Örtüşme / Çift Sayım Önleme Özeti -->
+          <div id="sim-overlap-card" class="rounded-lg bg-indigo-50/70 border border-indigo-200 p-2.5 text-[10px] text-indigo-950 space-y-1">
+            <div class="font-bold text-indigo-950">Örtüşme &amp; Çift Sayım Önleme Hesabı</div>
+            <div id="sim-overlap-summary" class="leading-snug">—</div>
           </div>
 
-          <!-- Yan Yana Karşılaştırma Tablosu -->
+          <!-- 4 Sütunlu Ayrı + Birleşik Senaryo Karşılaştırma Tablosu -->
           <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse">
+            <table class="w-full text-[11px] border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700">
-                  <th class="text-left px-2 py-1.5 border border-slate-200 font-bold">Ölçüt</th>
-                  <th class="text-right px-2 py-1.5 border border-slate-200 font-bold text-emerald-800">Ağaçlandırma / Park</th>
-                  <th class="text-right px-2 py-1.5 border border-slate-200 font-bold text-sky-800">Serin Çatı / Asfalt</th>
+                  <th class="text-left px-1.5 py-1.5 border border-slate-200 font-bold">Ölçüt</th>
+                  <th class="text-right px-1.5 py-1.5 border border-slate-200 font-bold text-emerald-800">Ağaçlandırma</th>
+                  <th class="text-right px-1.5 py-1.5 border border-slate-200 font-bold text-slate-800">Serin Asfalt</th>
+                  <th class="text-right px-1.5 py-1.5 border border-slate-200 font-bold text-sky-800">Serin Çatı</th>
+                  <th class="text-right px-1.5 py-1.5 border border-slate-200 font-extrabold text-teal-900 bg-teal-50">Birleşik</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Uygulanan Alan (m²)</td>
-                  <td id="sc-alan-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
-                  <td id="sc-alan-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Uygulanan Alan</td>
+                  <td id="sc-alan-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-alan-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-alan-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-alan-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-bold bg-teal-50/40">—</td>
                 </tr>
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Mahalle Örtü Payı (ΔÖrtü %)</td>
-                  <td id="sc-cover-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-emerald-700">—</td>
-                  <td id="sc-cover-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-sky-700">—</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Kapasite / Örtü</td>
+                  <td id="sc-cover-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-medium text-emerald-800">—</td>
+                  <td id="sc-cover-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right font-medium text-slate-700">—</td>
+                  <td id="sc-cover-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-medium text-sky-800">—</td>
+                  <td id="sc-cover-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-bold text-teal-900 bg-teal-50/40">—</td>
                 </tr>
-                <tr class="bg-emerald-50/40">
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-800 font-bold">Mahalle Ort. LST Soğuma Potansiyeli</td>
-                  <td id="sc-lst-range-agac" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-emerald-800">—</td>
-                  <td id="sc-lst-range-serin" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-sky-800">—</td>
-                </tr>
-                <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Doğrudan Müdahale Yüzeyi Soğuması</td>
-                  <td id="sc-surface-agac" class="px-2 py-1.5 border border-slate-200 text-right font-medium text-slate-700">—</td>
-                  <td id="sc-surface-serin" class="px-2 py-1.5 border border-slate-200 text-right font-medium text-slate-700">—</td>
-                </tr>
-                <tr class="bg-slate-50">
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-700 font-semibold">Tahmini Hissedilen Hava Sıcaklığı (Li 2025)</td>
-                  <td id="sc-air-agac" class="px-2 py-1.5 border border-slate-200 text-right font-bold text-slate-800">—</td>
-                  <td id="sc-air-serin" class="px-2 py-1.5 border border-slate-200 text-right font-bold text-slate-800">—</td>
+                <tr class="bg-emerald-50/30">
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-800 font-bold">Mahalle ΔLST (Orta)</td>
+                  <td id="sc-lst-mid-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-emerald-800">—</td>
+                  <td id="sc-lst-mid-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900">—</td>
+                  <td id="sc-lst-mid-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-sky-800">—</td>
+                  <td id="sc-lst-mid-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-teal-950 bg-teal-50/70">—</td>
                 </tr>
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Erişilen Nüfus (kişi)</td>
-                  <td id="sc-pop-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
-                  <td id="sc-pop-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">ΔLST Belirsizlik Bandı</td>
+                  <td id="sc-lst-range-agac" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px] text-slate-700">—</td>
+                  <td id="sc-lst-range-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px] text-slate-700">—</td>
+                  <td id="sc-lst-range-cati" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px] text-slate-700">—</td>
+                  <td id="sc-lst-range-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px] font-semibold text-teal-900 bg-teal-50/40">—</td>
+                </tr>
+                <tr class="bg-amber-50/30">
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-700 font-semibold">Hava Duyarlılığı (Li 2025)</td>
+                  <td id="sc-air-agac" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px]">—</td>
+                  <td id="sc-air-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px]">—</td>
+                  <td id="sc-air-cati" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px]">—</td>
+                  <td id="sc-air-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right text-[10px] font-bold bg-amber-50/60">—</td>
                 </tr>
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yeşil Alan Değişimi</td>
-                  <td id="sc-yesil-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-emerald-700">—</td>
-                  <td id="sc-yesil-serin" class="px-2 py-1.5 border border-slate-200 text-right font-medium text-slate-500">0 m²</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Yaklaşık Maliyet (TL)</td>
+                  <td id="sc-mal-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-mal-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-mal-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-mal-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900 bg-teal-50/40">—</td>
                 </tr>
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yaklaşık Maliyet (TL)</td>
-                  <td id="sc-mal-agac" class="px-2 py-1.5 border border-slate-200 text-right font-bold">—</td>
-                  <td id="sc-mal-serin" class="px-2 py-1.5 border border-slate-200 text-right font-bold">—</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Yıllık Su İhtiyacı</td>
+                  <td id="sc-su-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold text-amber-800">—</td>
+                  <td id="sc-su-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right text-emerald-700 font-medium">0 L</td>
+                  <td id="sc-su-cati" class="px-1.5 py-1.5 border border-slate-200 text-right text-emerald-700 font-medium">0 L</td>
+                  <td id="sc-su-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-bold text-amber-900 bg-teal-50/40">—</td>
                 </tr>
                 <tr>
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-600">Yıllık Su İhtiyacı (L/yıl)</td>
-                  <td id="sc-su-agac" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-amber-700">—</td>
-                  <td id="sc-su-serin" class="px-2 py-1.5 border border-slate-200 text-right font-semibold text-emerald-700">0 L/yıl</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Tahmini Erişilen Nüfus</td>
+                  <td id="sc-pop-agac" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-pop-asfalt" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-pop-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold">—</td>
+                  <td id="sc-pop-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-extrabold text-teal-950 bg-teal-50/40">—</td>
                 </tr>
-                <tr class="bg-teal-50/60">
-                  <td class="px-2 py-1.5 border border-slate-200 text-slate-800 font-semibold">1 Milyon TL Başına Erişilen Nüfus</td>
-                  <td id="sc-verim-agac" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900">—</td>
-                  <td id="sc-verim-serin" class="px-2 py-1.5 border border-slate-200 text-right font-extrabold text-slate-900">—</td>
+                <tr>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-slate-600">Yaz Yansıtılan Enerji</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-right text-slate-400">—</td>
+                  <td class="px-1.5 py-1.5 border border-slate-200 text-right text-slate-400">—</td>
+                  <td id="sc-mwh-cati" class="px-1.5 py-1.5 border border-slate-200 text-right font-semibold text-amber-900">—</td>
+                  <td id="sc-mwh-birlesik" class="px-1.5 py-1.5 border border-slate-200 text-right font-bold text-amber-950 bg-teal-50/40">—</td>
                 </tr>
               </tbody>
             </table>
@@ -571,15 +683,16 @@
             </div>
           </details>
 
-          <!-- Bilimsel Literatür & Sınırlar Notu -->
+          <!-- Bilimsel Varsayımlar, Kaynaklar & Belirsizlikler -->
           <div class="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1">
             <div class="font-bold text-slate-800 flex items-center gap-1">
-              <span>📚</span> Bilimsel Literatür Modeli &amp; Ön Fizibilite Sınırları
+              <span>📚</span> Model Varsayımları, Bilimsel Kaynaklar &amp; Belirsizlikler
             </div>
             <p class="leading-relaxed">
-              • <strong>Ağaçlandırma:</strong> Literatürde sabit <em>"1 m² = X °C"</em> birimi yoktur. %1 yeşil alan artışı LST'yi 0,029–0,102 °C düşürür (He 2025, Wu 2024); park çekirdeği sıcaklık farkı 1,0–2,5 °C'dir (Selim 2023, Peng 2014).<br/>
-              • <strong>Asfalt &amp; Serin Kaplama:</strong> CoolSeal (Schneider vd. 2023, <em>Nature Communications</em>) yüzeyde -4,5 ila -8,4 °C serinlik sağlar; ancak öğle saatinde yansıyan kısa dalga radyasyon (T<sub>mrt</sub>) nedeniyle gölge/ağaçlandırma ile karma uygulanması önerilir. Gözenekli asfalt kuru yaz gündüzünde +1 ila +5 °C ısınır (<em>Materials</em> 2021).<br/>
-              • <strong>Hava Sıcaklığı:</strong> Hava sıcaklığı tepkisi yüzey değişiminin yalnızca %15–30'udur (Li 2025). Kesin mikro-iklim tasarımı için ENVI-met / CFD simülasyonu gereklidir.
+              • <strong>Ağaçlandırma &amp; Tür Etkisi:</strong> Sabit <em>"1 ağaç = X °C"</em> uydurulmaz; türün ABB taç alanı (<code>πr²</code>) ile oluşturulan örtü artışı He (2025) &amp; Wu (2024) bandına (0,029–0,102 °C/+%1 örtü) bağlanır. Geniş yapraklı vs. ibreli farkı Schwaab vd. (2021, <em>Nature Comm.</em>) ve Rahman vd. (2020) bulgularına (ibreli ~0,75× yaz gündüz verimliliği), gölgeleme oranı Konarska vd. (2014) (%70–90) verilerine, sulama WUCOLS IV × MGM Ankara ET₀ (900–1.200 mm/yıl) normuna dayanır. ABB PDF'inde taç çapı bulunmayan 5 türde 6 m referans çap belirsizlik etiketiyle belirtilir.<br/>
+              • <strong>Serin Asfalt &amp; Serin Çatı Ayrımı:</strong> Asfalt yalnızca OSM yol/otopark kapasitesinde (Schneider 2023, Materials 2021/2026, Coatings 2019, Buildings 2021); serin çatı yalnızca Sentinel-2 koyu çatı / OSM bina kapasitesinde (CRRC 3 yıllık yaşlanmış α + PVGIS-SARAH3 Haz–Ağu GHI) hesaplanır.<br/>
+              • <strong>Çift Sayım Önleme:</strong> Zemin üzerinde ağaç tacı gölgeleme örtüşmesi (<code>p_ağaç × gölge_oranı</code>) serin asfaltın doğrudan ışınım katkısından düşülür; çoklu müdahalede Krayenhoff vd. (2021) alt-toplamsallığı alan birleşimi/toplamı (<code>κ = f_birleşim / f_toplam</code>) ile uygulanır.<br/>
+              • <strong>Mekânsal Sınır &amp; LST ≠ Hava:</strong> Parsel koordinatı girilmediğinden harita ΔLST mahalle çekirdek ölçeğinde homojen gösterilir (yapay piksel hassasiyeti üretilmez). Tüm ana çıktılar uydu <strong>LST</strong> değeridir; hava sıcaklığı duyarlılığı yalnızca ikincil aralık (%15–30, Li 2025) olarak ayrılmıştır.
             </p>
           </div>
         </section>
@@ -877,12 +990,12 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js?v=20261202b"></script>
-  <script src="js/warnings.js?v=20261202b"></script>
-  <script src="js/scenario.js?v=20261202b"></script>
-  <script src="js/cool_roof.js?v=20261202b"></script>
-  <script src="js/panel.js?v=20261202b"></script>
-  <script src="js/map.js?v=20261202b"></script>
-  <script src="js/app.js?v=20261202b"></script>
+  <script src="js/utils.js?v=20261203b"></script>
+  <script src="js/warnings.js?v=20261203b"></script>
+  <script src="js/scenario.js?v=20261203b"></script>
+  <script src="js/cool_roof.js?v=20261203b"></script>
+  <script src="js/panel.js?v=20261203b"></script>
+  <script src="js/map.js?v=20261203b"></script>
+  <script src="js/app.js?v=20261203b"></script>
 </body>
 </html>

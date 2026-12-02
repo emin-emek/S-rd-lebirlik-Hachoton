@@ -18,6 +18,7 @@ import os
 import pandas as pd
 import numpy as np
 from scipy.spatial import cKDTree
+from species_cooling_simulator import enrich_species_biophysics
 
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -286,25 +287,7 @@ def build_tree_catalog() -> dict:
     with open(tree_path, "r", encoding="utf-8") as f:
         tree_data = json.load(f)
 
-    # ETo Ankara: [900, 1200] mm/yr -> midpoint 1050 mm/yr (L/m2/yr)
-    eto_mid = sum(tree_data["metadata"]["ankara_irrigation_norm"]["ankara_eto_annual_mm"]) / 2.0
-    enriched = []
-    for sp in tree_data["species"]:
-        c_min = sp.get("crown_diameter_m_min") or 6.0
-        c_max = sp.get("crown_diameter_m_max") or c_min
-        c_mid = (c_min + c_max) / 2.0
-        crown_area = np.pi * (c_mid / 2.0) ** 2
-        ks_rng = sp.get("wucols_ks_range") or [0.4, 0.6]
-        ks_mid = sum(ks_rng) / 2.0
-        # WUCOLS kuruluştan sonraki olgunluk dönemi peyzaj katsayısı referansı (ETo * Ks)
-        wucols_l_m2_yr = round(eto_mid * ks_mid)
-        enriched.append({
-            **sp,
-            "crown_diameter_mid_m": round(float(c_mid), 1),
-            "crown_area_m2": round(float(crown_area), 1),
-            "wucols_ks_mid": round(float(ks_mid), 2),
-            "wucols_estimated_l_m2_yr": int(wucols_l_m2_yr),
-        })
+    enriched = [enrich_species_biophysics(sp) for sp in tree_data["species"]]
 
     return {
         "metadata": tree_data["metadata"],

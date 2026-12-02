@@ -77,11 +77,23 @@
     EcoWarnings.init(validationMetrics, sensitivityRows);
     EcoScenario.init({
       simulationPresets,
+      coolRoofData,
       allMahalles: summaryData.mahalle_summaries || [],
-      onSimulationUpdate: (fn) => EcoMap.applySimulation(fn)
+      onSimulationUpdate: (fn, summaryMeta) => EcoMap.applySimulation(fn, summaryMeta),
+      onRoofSync: (payload) => {
+        if (window.EcoCoolRoof && typeof EcoCoolRoof.syncFromScenario === "function") {
+          EcoCoolRoof.syncFromScenario(payload);
+        }
+      }
     });
     if (window.EcoCoolRoof && coolRoofData) {
-      EcoCoolRoof.init(coolRoofData);
+      EcoCoolRoof.init(coolRoofData, {
+        onChange: (payload) => {
+          if (window.EcoScenario && typeof EcoScenario.syncFromCoolRoofModule === "function") {
+            EcoScenario.syncFromCoolRoofModule(payload);
+          }
+        }
+      });
     }
     EcoPanel.init((mahalleCode) => {
       selectMahalle(mahalleCode, false);

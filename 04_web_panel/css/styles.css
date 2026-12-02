@@ -22,8 +22,8 @@ html, body {
   background: var(--bg-app);
 }
 
-/* Fallback map canvas background when CartoDB tiles are unavailable offline */
-#map {
+/* Fallback map canvas background when tiles are unavailable offline */
+#map, #map-before {
   width: 100%;
   height: 100%;
   background: #e9eef4;

@@ -48,6 +48,7 @@ window.EcoUtils = (() => {
       lst_pred_100m_c: Number(raw.lst_pred_100m_c ?? raw.lst_pred_100m ?? 0),
       sim_base_c: Number(raw.lst_obs_c ?? raw.lst_celsius ?? 0),
       sim_lst_c: Number(raw.lst_obs_c ?? raw.lst_celsius ?? 0),
+      sim_delta_lst_c: 0,
       ndvi: Number(raw.ndvi ?? raw.ndvi_100m ?? 0),
       ndbi: Number(raw.ndbi ?? raw.ndbi_100m ?? 0),
       r_ndvi: Number(raw.r_ndvi ?? 0),
@@ -119,6 +120,17 @@ window.EcoUtils = (() => {
     [40, [252, 141, 89]],
     [46, [227, 74, 51]],
     [54, [179, 0, 0]]
+  ];
+
+  // Diverging ΔLST scale: Cooling (-4°C deep blue) -> Neutral (0°C light slate) -> Warming (+2°C red)
+  const DELTA_LST_STOPS = [
+    [-4.0, [12, 74, 110]],
+    [-2.5, [2, 132, 199]],
+    [-1.2, [56, 189, 248]],
+    [-0.3, [186, 230, 253]],
+    [0.0, [241, 245, 249]],
+    [0.5, [253, 186, 116]],
+    [2.0, [220, 38, 38]]
   ];
 
   // Priority score: Light cream -> Orange -> Dark Maroon (0.00 - 1.00)
@@ -195,7 +207,26 @@ window.EcoUtils = (() => {
         const sim = Number.isFinite(p.sim_lst_c) ? p.sim_lst_c : base;
         const diff = sim - base;
         const sign = diff > 0.005 ? "+" : "";
-        return `${p.mahalle_adi} | Baz: ${fmtDec(base, 1)} °C → Simüle: ${fmtDec(sim, 1)} °C (${sign}${fmtDec(diff, 2)} °C)`;
+        const scopeTag = p.is_buffer ? "Tampon (0,00 °C)" : "Mahalle ölçeği ΔLST";
+        return `${p.mahalle_adi} | Baz: ${fmtDec(base, 1)} °C → Simüle: ${fmtDec(sim, 1)} °C (${sign}${fmtDec(diff, 2)} °C • ${scopeTag})`;
+      }
+    },
+    sim_delta_lst_c: {
+      key: "sim_delta_lst_c",
+      title: "Müdahale Kaynaklı Yüzey Sıcaklığı Farkı (ΔLST)",
+      shortLabel: "ΔLST Farkı",
+      unit: "°C",
+      stops: DELTA_LST_STOPS,
+      minLabel: "-4,0 °C (Soğuma)",
+      midLabel: "0,0 °C",
+      maxLabel: "+2,0 °C (Isınma)",
+      formatTooltip: (p) => {
+        const diff = Number.isFinite(p.sim_delta_lst_c) ? p.sim_delta_lst_c : 0;
+        const sign = diff > 0.005 ? "+" : "";
+        const scopeTag = p.is_buffer
+          ? "Tampon kuşağı (müdahale dışı)"
+          : "Mahalle çekirdek ölçeği (homojen ΔLST)";
+        return `${p.mahalle_adi} | ΔLST: ${sign}${fmtDec(diff, 2)} °C | ${scopeTag}`;
       }
     },
     priority_score: {

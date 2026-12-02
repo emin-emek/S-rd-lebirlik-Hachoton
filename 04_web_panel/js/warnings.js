@@ -63,9 +63,9 @@ window.EcoWarnings = (() => {
     if (is30mActive) {
       bannerEl.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
       bannerBadgeEl.classList.add("bg-amber-600");
-      bannerBadgeEl.textContent = "30 m İstatistiksel Enterpolasyon";
+      bannerBadgeEl.textContent = "30 m İstatistiksel Enterpolasyon (Baz)";
       bannerTextEl.textContent =
-        "30 m katman doğrudan termal uydu ölçümü değil, 100 m gerçek Landsat 8/9 gözlemleri ve XGBoost tahminlerinden kalıntı korumalı istatistiksel enterpolasyonla üretilmiştir.";
+        "30 m katman baz dönem istatistiksel enterpolasyonudur (simüle edilmiş parsel/piksel müdahalesi değildir) ve değerler yüzey sıcaklığıdır (LST ≠ Hava).";
       return;
     }
 
@@ -78,12 +78,21 @@ window.EcoWarnings = (() => {
       return;
     }
 
+    if (activeLayer === "sim_delta_lst_c") {
+      bannerEl.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+      bannerBadgeEl.classList.add("bg-amber-600");
+      bannerBadgeEl.textContent = "ΔLST Fark Katmanı (LST ≠ Hava)";
+      bannerTextEl.textContent =
+        "Gösterilen fark (ΔLST) müdahale kaynaklı tahmini yüzey sıcaklığı değişimidir. Mekânsal parsel koordinatı girilmediği için mahalle çekirdek ölçeğinde homojen gösterilir; yapay piksel hassasiyeti üretilmez.";
+      return;
+    }
+
     if (activeLayer === "sim_lst_c") {
       bannerEl.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
       bannerBadgeEl.classList.add("bg-amber-600");
-      bannerBadgeEl.textContent = "Gerçek Veri Simülasyonu (LST ≠ Hava)";
+      bannerBadgeEl.textContent = "Simüle LST (LST ≠ Hava)";
       bannerTextEl.textContent =
-        "Simüle LST; seçilen gerçek Landsat uydu dönemini, OSM yol/bina/açık alan m² verilerini ve hakemli asfalt/ağaçlandırma soğuma katsayılarını birleştirir (ön fizibilite tahminidir).";
+        "Simüle LST; gerçek baz uydu LST değerine seçilen ağaç, serin asfalt ve serin çatı müdahalelerinin örtüşme düzeltmeli mahalle ölçeği etkisini uygular (hava sıcaklığı değildir; yapay piksel hassasiyeti üretilmez).";
       return;
     }
 
