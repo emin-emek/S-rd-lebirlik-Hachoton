@@ -99,10 +99,10 @@
           </div>
 
           <!-- Floating 8-Layer Control Box (Top-Right of Map) -->
-          <div class="absolute top-3 right-3 z-[900] w-64 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+          <div id="layer-control-box" class="absolute top-2 right-2 sm:top-3 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
             <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (9)</span>
-              <button id="btn-toggle-layers" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
+              <button id="btn-toggle-layers" type="button" aria-expanded="true" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
                 Gizle/Göster
               </button>
             </div>
@@ -176,7 +176,7 @@
           </div>
 
           <!-- Bottom-Right Dynamic Legend -->
-          <div id="map-legend" class="absolute bottom-6 right-3 z-[900] w-64 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-2.5">
+          <div id="map-legend" class="absolute bottom-3 right-2 sm:bottom-6 sm:right-3 z-[900] w-52 sm:w-64 max-w-[calc(100%-16px)] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-2 sm:p-2.5">
             <div id="legend-title" class="text-[11px] font-bold text-slate-800 mb-1.5">Gözlenen Yüzey Sıcaklığı (LST)</div>
             <div id="legend-gradient" class="h-3 w-full rounded-full border border-slate-300"></div>
             <div class="flex justify-between text-[10px] font-medium text-slate-600 mt-1">
@@ -434,7 +434,7 @@
                 </span>
                 <span id="lbl-coverage" class="font-extrabold text-teal-800">%100</span>
               </div>
-              <input id="sl-coverage" type="range" min="10" max="100" step="5" value="100" class="eco-slider" />
+              <input id="sl-coverage" type="range" min="0" max="100" step="5" value="100" class="eco-slider" />
             </div>
           </div>
 
