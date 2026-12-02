@@ -78,6 +78,15 @@ window.EcoWarnings = (() => {
       return;
     }
 
+    if (activeLayer === "sim_lst_c") {
+      bannerEl.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+      bannerBadgeEl.classList.add("bg-amber-600");
+      bannerBadgeEl.textContent = "Gerçek Veri Simülasyonu (LST ≠ Hava)";
+      bannerTextEl.textContent =
+        "Simüle LST; seçilen gerçek Landsat uydu dönemini, OSM yol/bina/açık alan m² verilerini ve hakemli asfalt/ağaçlandırma soğuma katsayılarını birleştirir (ön fizibilite tahminidir).";
+      return;
+    }
+
     if (activeLayer === "lst_obs_c" || activeLayer === "lst_pred_100m_c") {
       bannerEl.classList.add("bg-sky-50", "border-sky-200", "text-sky-950");
       bannerBadgeEl.classList.add("bg-sky-600");
