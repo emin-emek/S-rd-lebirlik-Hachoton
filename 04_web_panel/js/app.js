@@ -161,6 +161,15 @@
       if (spPanel) spPanel.classList.toggle("hidden", isSim);
       if (simPanel) simPanel.classList.toggle("hidden", !isSim);
 
+      // Show simulation map layers (Simüle LST & ΔLST) only in Simulator mode
+      document.querySelectorAll('[data-sim-only-layer="true"]').forEach((el) => {
+        el.classList.toggle("hidden", !isSim);
+      });
+      const layerTitleEl = document.getElementById("layer-box-title");
+      if (layerTitleEl) {
+        layerTitleEl.textContent = isSim ? "Harita Katmanları (10)" : "Harita Katmanları (8)";
+      }
+
       // Highlight top mode buttons
       document.querySelectorAll("[data-workspace-mode]").forEach((btn) => {
         const active = btn.getAttribute("data-workspace-mode") === activeWorkspaceMode;
@@ -214,6 +223,16 @@
     const goSimBtn = document.getElementById("btn-go-simulator");
     if (goSimBtn) {
       goSimBtn.addEventListener("click", () => setWorkspaceMode("simulator"));
+    }
+    const roofToSimBtn = document.getElementById("btn-roof-to-simulator");
+    if (roofToSimBtn) {
+      roofToSimBtn.addEventListener("click", () => {
+        setWorkspaceMode("simulator");
+        setTimeout(() => {
+          const roofInp = document.getElementById("inp-roof-m2");
+          if (roofInp) roofInp.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      });
     }
 
     // Bind Top-Bar Pilot Neighborhood Shortcut Buttons
