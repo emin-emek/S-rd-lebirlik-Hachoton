@@ -428,6 +428,9 @@ window.EcoPanel = (() => {
     listEl.querySelectorAll("[data-pick-species]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const spId = btn.getAttribute("data-pick-species");
+        if (window.EcoWorkspace && typeof window.EcoWorkspace.setMode === "function") {
+          window.EcoWorkspace.setMode("simulator");
+        }
         if (window.EcoScenario && typeof window.EcoScenario.selectSpecies === "function") {
           window.EcoScenario.selectSpecies(spId);
           const simSelect = document.getElementById("sim-tree-species");

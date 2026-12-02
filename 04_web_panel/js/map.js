@@ -614,6 +614,18 @@ window.EcoMap = (() => {
     updateCompareBarHighlight();
   }
 
+  function refreshLayout() {
+    if (map) map.invalidateSize();
+    if (beforeMap && isSplitActive) {
+      beforeMap.invalidateSize();
+      if (map) {
+        isSyncingViewport = true;
+        beforeMap.setView(map.getCenter(), map.getZoom(), { animate: false });
+        isSyncingViewport = false;
+      }
+    }
+  }
+
   return {
     init,
     flyToMahalle,
@@ -621,6 +633,7 @@ window.EcoMap = (() => {
     setAnalysisLayer,
     setCompareMode,
     applySimulation,
+    refreshLayout,
     getActiveLayer: () => activeLayerKey,
     isSplitComparisonActive: () => isSplitActive
   };

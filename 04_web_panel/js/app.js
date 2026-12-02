@@ -133,6 +133,89 @@
       });
     }
 
+    let activeWorkspaceMode = "diagnosis";
+
+    function setWorkspaceMode(mode) {
+      activeWorkspaceMode = mode === "simulator" ? "simulator" : "diagnosis";
+      const isSim = activeWorkspaceMode === "simulator";
+
+      const mapCol = document.getElementById("workspace-map-col");
+      const panelCol = document.getElementById("workspace-panel-col");
+      const compareBar = document.getElementById("map-compare-bar");
+      const diagPanel = document.getElementById("diagnostic-panel");
+      const simPanel = document.getElementById("scenario-simulator-panel");
+      const crPanel = document.getElementById("cool-roof-panel");
+      const spPanel = document.getElementById("species-panel-card");
+
+      if (mapCol && panelCol) {
+        mapCol.classList.toggle("w-[64%]", !isSim);
+        mapCol.classList.toggle("w-[52%]", isSim);
+        panelCol.classList.toggle("w-[36%]", !isSim);
+        panelCol.classList.toggle("w-[48%]", isSim);
+        panelCol.scrollTop = 0;
+      }
+
+      if (compareBar) compareBar.classList.toggle("hidden", !isSim);
+      if (diagPanel) diagPanel.classList.toggle("hidden", isSim);
+      if (crPanel) crPanel.classList.toggle("hidden", isSim);
+      if (spPanel) spPanel.classList.toggle("hidden", isSim);
+      if (simPanel) simPanel.classList.toggle("hidden", !isSim);
+
+      // Highlight top mode buttons
+      document.querySelectorAll("[data-workspace-mode]").forEach((btn) => {
+        const active = btn.getAttribute("data-workspace-mode") === activeWorkspaceMode;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.classList.toggle("bg-teal-600", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("shadow-sm", active);
+        btn.classList.toggle("text-slate-300", !active);
+      });
+
+      if (isSim) {
+        // Simülatör moduna geçince harita simüle LST katmanını göstersin
+        const curLayer = EcoMap.getActiveLayer();
+        if (curLayer !== "sim_lst_c" && curLayer !== "sim_delta_lst_c") {
+          EcoMap.setAnalysisLayer("sim_lst_c");
+        }
+        // Chart.js gizliyken açıldığı için boyutlarını ve veriyi tazele
+        setTimeout(() => {
+          EcoScenario.recalculate();
+          EcoScenario.resizeCharts();
+          EcoMap.refreshLayout();
+        }, 60);
+        setTimeout(() => {
+          EcoScenario.resizeCharts();
+          EcoMap.refreshLayout();
+        }, 250);
+      } else {
+        // Teşhis moduna dönünce bölünmüş karşılaştırmayı kapat ve haritayı tazele
+        if (EcoMap.isSplitComparisonActive()) {
+          EcoMap.setCompareMode("before");
+        } else if (EcoMap.getActiveLayer() === "sim_lst_c" || EcoMap.getActiveLayer() === "sim_delta_lst_c") {
+          EcoMap.setAnalysisLayer("lst_obs_c");
+        }
+        setTimeout(() => {
+          EcoMap.refreshLayout();
+        }, 250);
+      }
+    }
+
+    window.EcoWorkspace = {
+      setMode: setWorkspaceMode,
+      getMode: () => activeWorkspaceMode
+    };
+
+    // Bind Workspace Mode Buttons & Quick Simulator CTA
+    document.querySelectorAll("[data-workspace-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setWorkspaceMode(btn.getAttribute("data-workspace-mode"));
+      });
+    });
+    const goSimBtn = document.getElementById("btn-go-simulator");
+    if (goSimBtn) {
+      goSimBtn.addEventListener("click", () => setWorkspaceMode("simulator"));
+    }
+
     // Bind Top-Bar Pilot Neighborhood Shortcut Buttons
     document.querySelectorAll("[data-mahalle-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -1276,6 +1276,11 @@ window.EcoScenario = (() => {
     recalculate({ checkClampFromSpecies: true });
   }
 
+  function resizeCharts() {
+    if (breakdownChart) breakdownChart.resize();
+    if (simChart) simChart.resize();
+  }
+
   function getLastComputed() {
     return lastComputed;
   }
@@ -1287,6 +1292,7 @@ window.EcoScenario = (() => {
     syncFromCoolRoofModule,
     computeScenario,
     recalculate,
+    resizeCharts,
     getLastComputed
   };
 })();

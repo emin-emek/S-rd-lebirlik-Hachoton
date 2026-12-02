@@ -46,6 +46,16 @@
         </div>
       </div>
 
+      <!-- Çalışma Modu Seçici (1. Teşhis & Harita | 2. Müdahale Simülatörü) -->
+      <div class="inline-flex items-center rounded-lg bg-slate-800 p-0.5 border border-slate-700" role="tablist" aria-label="Çalışma Modu">
+        <button type="button" data-workspace-mode="diagnosis" role="tab" aria-selected="true" class="px-2.5 py-1 text-xs font-bold rounded-md bg-teal-600 text-white shadow-sm transition">
+          1. Teşhis &amp; Harita
+        </button>
+        <button type="button" data-workspace-mode="simulator" role="tab" aria-selected="false" class="px-2.5 py-1 text-xs font-bold rounded-md text-slate-300 hover:text-white transition">
+          2. Müdahale Simülatörü
+        </button>
+      </div>
+
       <!-- Pilot Mahalle Kısayol Butonları & Yöntem Modalı -->
       <div class="flex items-center gap-1.5 flex-wrap">
         <span class="text-[11px] text-slate-400 mr-1 hidden xl:inline">Pilot Mahalle:</span>
@@ -76,8 +86,8 @@
     <!-- 2-Column Main Workspace (~65% Map / ~35% Panel) -->
     <main class="workspace-grid flex-1 flex overflow-hidden min-h-0">
 
-      <!-- Left/Center Column: Modül A (Map & 8 Layers) + Modül D Warning Banner -->
-      <section class="map-column w-[64%] flex flex-col relative border-r border-slate-200 min-h-0">
+      <!-- Left/Center Column: Modül A (Map & 10 Layers) + Modül D Warning Banner -->
+      <section id="workspace-map-col" class="map-column w-[64%] flex flex-col relative border-r border-slate-200 min-h-0 transition-all duration-200">
 
         <!-- Modül D: Katmana Duyarlı Üst Uyarı Şeridi -->
         <div id="layer-warning-banner" class="px-3 py-1.5 border-b text-xs flex items-center gap-2 shrink-0 bg-sky-50 border-sky-200 text-sky-950 transition-colors">
@@ -91,8 +101,8 @@
 
         <!-- Map Container -->
         <div class="relative flex-1 min-h-0 flex flex-col">
-          <!-- Öncesi / Sonrası / ΔLST Hızlı Karşılaştırma Çubuğu -->
-          <div id="map-compare-bar" class="px-2.5 py-1.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 text-[11px] shrink-0 z-20">
+          <!-- Öncesi / Sonrası / ΔLST Hızlı Karşılaştırma Çubuğu (Simülatör modunda görünür) -->
+          <div id="map-compare-bar" class="hidden px-2.5 py-1.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 text-[11px] shrink-0 z-20">
             <div class="flex items-center gap-1 flex-wrap">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1">Senaryo Harita Modu:</span>
               <button type="button" data-map-mode="before" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition">
@@ -235,10 +245,10 @@
       </section>
 
       <!-- Right Column: Modül B (Diagnostic Panel) + Modül C (Scenario Simulator) -->
-      <aside class="panel-column w-[36%] bg-slate-50 panel-scroll overflow-y-auto p-3.5 space-y-3.5 min-h-0">
+      <aside id="workspace-panel-col" class="panel-column w-[36%] bg-slate-50 panel-scroll overflow-y-auto p-3.5 space-y-3.5 min-h-0 transition-all duration-200">
 
         <!-- Modül B: Teşhis Paneli ("Neden Öncelikli / Neden Isınıyor?") -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+        <section id="diagnostic-panel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Neden Öncelikli / Neden Isınıyor?</div>
@@ -341,13 +351,18 @@
             <p id="diag-summary-tr" class="text-xs text-slate-700 leading-relaxed"></p>
           </div>
 
-          <button id="btn-print-pdf" class="w-full py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-2">
-            <span>Mahalle Özet Raporunu İndir (PDF)</span>
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="btn-go-simulator" type="button" class="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5">
+              <span>Müdahale Simülatörünü Aç →</span>
+            </button>
+            <button id="btn-print-pdf" type="button" class="w-full py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5">
+              <span>Mahalle Raporunu İndir (PDF)</span>
+            </button>
+          </div>
         </section>
 
         <!-- Modül C: Dinamik Müdahale & LST Senaryo Simülatörü (Ağaç Adedi/Türü + Serin Asfalt m² + Serin Çatı m²) -->
-        <section id="scenario-simulator-panel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
+        <section id="scenario-simulator-panel" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Dinamik Müdahale Simülatörü (LST ≠ Hava)</div>
@@ -367,7 +382,7 @@
           </div>
 
           <!-- Mahalle Öncesi -> Sonrası Canlı Yüzey Sıcaklığı (LST) Özeti -->
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-2">
             <div class="bg-orange-50 border border-orange-200 rounded-lg px-2.5 py-1.5">
               <div class="text-[10px] text-orange-800 font-medium">Öncesi: Gerçek Baz LST</div>
               <div id="sim-base-lst" class="text-sm font-extrabold text-orange-950">—</div>
@@ -564,23 +579,26 @@
             </div>
           </details>
 
-          <!-- Grafik 1: Seçili Mahalle Müdahale Katkı Kırılımı (Ayrı + Örtüşme + Birleşik) -->
-          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-bold text-slate-800">Müdahale Katkı Kırılımı &amp; Çift Sayım Düzeltmesi (ΔLST, °C)</span>
+          <!-- Yan Yana 2 Grafik (Geniş Simülatör Modunda Ferah Yerleşim) -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-2.5">
+            <!-- Grafik 1: Seçili Mahalle Müdahale Katkı Kırılımı (Ayrı + Örtüşme + Birleşik) -->
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-slate-800">Müdahale Katkı Kırılımı (ΔLST, °C)</span>
+              </div>
+              <div class="h-40 w-full">
+                <canvas id="simBreakdownChart"></canvas>
+              </div>
             </div>
-            <div class="h-36 w-full">
-              <canvas id="simBreakdownChart"></canvas>
-            </div>
-          </div>
 
-          <!-- Grafik 2: 4 Pilot Mahalle Baz vs. Simüle LST -->
-          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
-            <div class="text-[11px] font-bold text-slate-800 mb-1.5">
-              4 Pilot Mahalle: Baz Gerçek LST vs. Simüle LST (°C)
-            </div>
-            <div class="h-36 w-full">
-              <canvas id="simCompareChart"></canvas>
+            <!-- Grafik 2: 4 Pilot Mahalle Baz vs. Simüle LST -->
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+              <div class="text-[11px] font-bold text-slate-800 mb-1">
+                4 Pilot Mahalle: Baz vs. Simüle LST (°C)
+              </div>
+              <div class="h-40 w-full">
+                <canvas id="simCompareChart"></canvas>
+              </div>
             </div>
           </div>
 
@@ -990,12 +1008,12 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js?v=20261203b"></script>
-  <script src="js/warnings.js?v=20261203b"></script>
-  <script src="js/scenario.js?v=20261203b"></script>
-  <script src="js/cool_roof.js?v=20261203b"></script>
-  <script src="js/panel.js?v=20261203b"></script>
-  <script src="js/map.js?v=20261203b"></script>
-  <script src="js/app.js?v=20261203b"></script>
+  <script src="js/utils.js?v=20261203c"></script>
+  <script src="js/warnings.js?v=20261203c"></script>
+  <script src="js/scenario.js?v=20261203c"></script>
+  <script src="js/cool_roof.js?v=20261203c"></script>
+  <script src="js/panel.js?v=20261203c"></script>
+  <script src="js/map.js?v=20261203c"></script>
+  <script src="js/app.js?v=20261203c"></script>
 </body>
 </html>
