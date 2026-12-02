@@ -282,6 +282,8 @@ window.EcoMap = (() => {
 
   function setAnalysisLayer(layerKey) {
     activeLayerKey = layerKey;
+    const radio = document.querySelector(`input[name="analysis-layer"][value="${layerKey}"]`);
+    if (radio && !radio.checked) radio.checked = true;
     if (gridLayer) {
       gridLayer.setStyle(styleFeature);
       if (selectedLayerRef && selectedLayerRef.bringToFront) {
@@ -290,6 +292,25 @@ window.EcoMap = (() => {
     }
     updateLegend();
     EcoWarnings.updateBanner(activeLayerKey, is30mActive);
+  }
+
+  function applySimulation(computeCellSimFn) {
+    if (!gridLayer || typeof computeCellSimFn !== "function") return;
+    gridLayer.eachLayer((layer) => {
+      const norm = layer.feature?._norm;
+      if (!norm) return;
+      const res = computeCellSimFn(norm);
+      if (res) {
+        norm.sim_base_c = res.base_c;
+        norm.sim_lst_c = res.sim_c;
+      }
+    });
+    if (activeLayerKey === "sim_lst_c") {
+      gridLayer.setStyle(styleFeature);
+      if (selectedLayerRef && selectedLayerRef.bringToFront) {
+        selectedLayerRef.bringToFront();
+      }
+    }
   }
 
   function toggle30mOverlay(enabled) {
@@ -404,6 +425,8 @@ window.EcoMap = (() => {
     init,
     flyToMahalle,
     clearCellSelection,
-    setAnalysisLayer
+    setAnalysisLayer,
+    applySimulation,
+    getActiveLayer: () => activeLayerKey
   };
 })();

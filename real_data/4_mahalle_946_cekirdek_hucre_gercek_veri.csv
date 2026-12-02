@@ -1,0 +1,947 @@
+﻿cell_id,mahalle_id,mahalle_adi,ilce,gercek_lst_yaz2024_ort_c,gercek_lst_2024_07_23_c,gercek_ndvi_yaz2024,gercek_ndbi_yaz2024,pop_cal_worldpop_tuik,pop_hassas_0_14_65plus,osm_bina_alani_m2,osm_yol_otopark_m2,osm_acik_alan_m2,en_yakin_okul_saglik,en_yakin_tesis_m
+CELL_00131,1,Demetevler,Yenimahalle,42.97,47.26,0.19,0.068,198.78,56.59,2259.0,476.7,0.0,İsimsiz Okul/Anaokulu,54.1
+CELL_00132,1,Demetevler,Yenimahalle,43.1,47.39,0.195,0.053,157.81,44.93,3072.1,1424.6,0.0,İsimsiz Okul/Anaokulu,52.5
+CELL_00133,1,Demetevler,Yenimahalle,42.86,47.07,0.179,0.056,172.89,49.22,2496.5,1480.5,0.0,İsimsiz Okul/Anaokulu,150.5
+CELL_00134,1,Demetevler,Yenimahalle,42.64,46.75,0.234,0.035,187.79,53.46,2809.5,1748.0,0.0,Abdi İpekçi İlk Öğretim Okulu,166.0
+CELL_00135,1,Demetevler,Yenimahalle,42.93,47.05,0.23,0.009,202.17,57.56,3020.3,1661.1,376.3,Abdi İpekçi İlk Öğretim Okulu,134.4
+CELL_00136,1,Demetevler,Yenimahalle,43.34,47.43,0.27,0.008,206.21,58.71,2337.7,2494.0,55.7,Abdi İpekçi İlk Öğretim Okulu,169.3
+CELL_00137,1,Demetevler,Yenimahalle,44.43,48.58,0.198,0.088,224.9,64.03,3769.4,2547.8,0.0,Abdi İpekçi İlk Öğretim Okulu,243.6
+CELL_00138,1,Demetevler,Yenimahalle,44.7,48.75,0.168,0.122,238.99,68.04,4672.0,2594.8,0.0,İsimsiz Okul/Anaokulu,272.2
+CELL_00139,1,Demetevler,Yenimahalle,44.07,47.98,0.184,0.09,242.88,69.15,3746.6,2571.7,0.0,İsimsiz Okul/Anaokulu,239.1
+CELL_00140,1,Demetevler,Yenimahalle,43.66,47.43,0.171,0.082,243.74,69.4,3223.1,2205.4,0.0,İsimsiz Okul/Anaokulu,245.5
+CELL_00141,1,Demetevler,Yenimahalle,43.25,46.86,0.174,0.088,245.49,69.9,2288.4,2207.3,0.0,İsimsiz Okul/Anaokulu,288.9
+CELL_00142,1,Demetevler,Yenimahalle,42.58,45.83,0.165,0.097,230.51,65.63,2922.6,1816.5,0.0,İsimsiz Okul/Anaokulu,355.7
+CELL_00143,1,Demetevler,Yenimahalle,42.57,45.88,0.151,0.077,238.91,68.02,2564.3,2104.3,0.0,İsimsiz Okul/Anaokulu,328.5
+CELL_00144,1,Demetevler,Yenimahalle,42.34,45.98,0.207,-0.007,227.58,64.79,519.7,2201.5,0.0,İsimsiz Okul/Anaokulu,330.7
+CELL_00145,1,Demetevler,Yenimahalle,41.85,45.65,0.222,-0.002,203.34,57.89,1246.0,1179.4,0.0,İsimsiz Okul/Anaokulu,361.8
+CELL_00156,1,Demetevler,Yenimahalle,42.41,46.55,0.151,0.142,209.98,59.78,5194.2,1031.7,0.0,İsimsiz Okul/Anaokulu,96.2
+CELL_00157,1,Demetevler,Yenimahalle,42.67,46.88,0.142,0.101,164.21,46.75,4583.4,2088.9,0.0,İsimsiz Okul/Anaokulu,95.3
+CELL_00158,1,Demetevler,Yenimahalle,42.32,46.47,0.251,0.026,162.4,46.24,2547.0,1140.6,0.0,İsimsiz Okul/Anaokulu,170.2
+CELL_00159,1,Demetevler,Yenimahalle,42.03,46.07,0.309,-0.019,163.98,46.69,3062.9,1747.4,0.0,Abdi İpekçi İlk Öğretim Okulu,103.4
+CELL_00160,1,Demetevler,Yenimahalle,42.39,46.19,0.233,0.006,160.54,45.71,1635.4,1395.8,1347.1,Abdi İpekçi İlk Öğretim Okulu,34.7
+CELL_00161,1,Demetevler,Yenimahalle,42.8,46.82,0.269,0.005,187.19,53.3,2349.3,1355.9,199.0,Abdi İpekçi İlk Öğretim Okulu,108.6
+CELL_00162,1,Demetevler,Yenimahalle,44.01,48.22,0.222,0.079,223.08,63.52,3805.8,2732.9,0.0,Abdi İpekçi İlk Öğretim Okulu,206.1
+CELL_00163,1,Demetevler,Yenimahalle,44.3,48.5,0.217,0.082,230.75,65.7,4019.4,1573.5,0.0,Abdi İpekçi İlk Öğretim Okulu,305.3
+CELL_00164,1,Demetevler,Yenimahalle,43.88,47.93,0.208,0.077,237.79,67.7,4043.8,2394.1,0.0,İsimsiz Okul/Anaokulu,338.1
+CELL_00165,1,Demetevler,Yenimahalle,43.63,47.35,0.186,0.081,243.25,69.25,2801.3,2084.8,0.0,İsimsiz Okul/Anaokulu,342.7
+CELL_00166,1,Demetevler,Yenimahalle,43.08,46.55,0.186,0.087,248.75,70.82,0.0,1551.5,0.0,İsimsiz Okul/Anaokulu,331.8
+CELL_00167,1,Demetevler,Yenimahalle,42.26,45.56,0.182,0.068,241.88,68.87,737.3,2239.5,0.0,İsimsiz Okul/Anaokulu,267.3
+CELL_00168,1,Demetevler,Yenimahalle,42.09,45.55,0.147,0.082,242.84,69.14,1241.1,1859.9,0.0,İsimsiz Okul/Anaokulu,229.9
+CELL_00169,1,Demetevler,Yenimahalle,41.75,45.44,0.146,0.017,237.93,67.75,875.8,1207.2,0.0,İsimsiz Okul/Anaokulu,233.1
+CELL_00170,1,Demetevler,Yenimahalle,41.35,45.1,0.176,0.015,226.02,64.35,1668.4,678.1,0.0,İsimsiz Okul/Anaokulu,275.5
+CELL_00181,1,Demetevler,Yenimahalle,42.41,46.42,0.182,0.084,199.38,56.77,2880.1,2465.2,0.0,İsimsiz Okul/Anaokulu,188.4
+CELL_00182,1,Demetevler,Yenimahalle,41.55,45.32,0.202,0.051,150.75,42.92,2610.6,2305.8,1315.9,İsimsiz Okul/Anaokulu,187.9
+CELL_00183,1,Demetevler,Yenimahalle,39.79,43.47,0.424,-0.121,117.77,33.53,1278.9,2116.0,3742.8,Abdi İpekçi İlk Öğretim Okulu,208.0
+CELL_00184,1,Demetevler,Yenimahalle,39.77,43.65,0.484,-0.178,102.72,29.25,734.3,1633.1,6833.5,Abdi İpekçi İlk Öğretim Okulu,117.2
+CELL_00185,1,Demetevler,Yenimahalle,41.09,44.72,0.401,-0.108,115.28,32.83,239.1,1228.6,5844.4,Abdi İpekçi İlk Öğretim Okulu,65.2
+CELL_00186,1,Demetevler,Yenimahalle,41.92,45.78,0.304,-0.019,185.19,52.73,2146.1,1980.4,0.0,Abdi İpekçi İlk Öğretim Okulu,121.9
+CELL_00187,1,Demetevler,Yenimahalle,43.32,47.43,0.223,0.068,231.66,65.95,3884.2,2153.0,0.0,Abdi İpekçi İlk Öğretim Okulu,213.4
+CELL_00188,1,Demetevler,Yenimahalle,43.8,48.04,0.225,0.056,228.45,65.04,2952.4,1904.2,0.0,Abdi İpekçi İlk Öğretim Okulu,310.3
+CELL_00189,1,Demetevler,Yenimahalle,44.07,48.31,0.194,0.084,232.56,66.21,3781.6,2141.5,0.0,Abdi İpekçi İlk Öğretim Okulu,408.8
+CELL_00190,1,Demetevler,Yenimahalle,43.95,47.9,0.178,0.088,238.47,67.89,1626.8,1816.9,0.0,İsimsiz Okul/Anaokulu,365.7
+CELL_00191,1,Demetevler,Yenimahalle,42.81,46.38,0.155,0.069,246.75,70.25,643.9,2227.6,0.0,İsimsiz Okul/Anaokulu,273.8
+CELL_00192,1,Demetevler,Yenimahalle,41.76,45.25,0.144,0.079,253.7,72.24,1017.7,1964.1,0.0,İsimsiz Okul/Anaokulu,190.6
+CELL_00193,1,Demetevler,Yenimahalle,41.84,45.42,0.143,0.046,231.23,65.83,1954.2,1737.7,0.0,İsimsiz Okul/Anaokulu,133.1
+CELL_00194,1,Demetevler,Yenimahalle,41.88,45.32,0.194,0.006,240.06,68.35,900.7,1934.8,0.0,İsimsiz Okul/Anaokulu,138.6
+CELL_00195,1,Demetevler,Yenimahalle,41.16,44.47,0.218,-0.017,238.43,67.88,1243.9,470.4,0.0,İsimsiz Okul/Anaokulu,201.9
+CELL_00206,1,Demetevler,Yenimahalle,41.69,45.52,0.188,0.057,156.35,44.51,2158.8,1837.3,0.0,İsimsiz Okul/Anaokulu,285.7
+CELL_00207,1,Demetevler,Yenimahalle,39.64,43.15,0.428,-0.156,97.23,27.68,291.8,1906.9,6932.6,İsimsiz Okul/Anaokulu,285.4
+CELL_00208,1,Demetevler,Yenimahalle,37.1,40.58,0.48,-0.193,81.97,23.34,244.9,1280.3,8474.8,Abdi İpekçi İlk Öğretim Okulu,257.4
+CELL_00209,1,Demetevler,Yenimahalle,36.93,40.49,0.588,-0.243,88.56,25.21,668.5,1491.9,7839.6,Abdi İpekçi İlk Öğretim Okulu,191.6
+CELL_00210,1,Demetevler,Yenimahalle,39.07,42.84,0.443,-0.162,106.0,30.18,589.7,1324.4,7951.2,Abdi İpekçi İlk Öğretim Okulu,165.0
+CELL_00211,1,Demetevler,Yenimahalle,40.16,43.92,0.375,-0.106,152.6,43.45,904.2,2152.9,3683.0,Abdi İpekçi İlk Öğretim Okulu,194.5
+CELL_00212,1,Demetevler,Yenimahalle,42.39,46.49,0.245,0.014,206.79,58.87,2778.4,2044.6,0.0,Abdi İpekçi İlk Öğretim Okulu,261.7
+CELL_00213,1,Demetevler,Yenimahalle,43.46,47.73,0.214,0.064,231.12,65.8,3672.6,2132.8,0.0,Abdi İpekçi İlk Öğretim Okulu,345.3
+CELL_00214,1,Demetevler,Yenimahalle,43.66,47.95,0.212,0.084,239.97,68.32,4429.0,2066.1,0.0,Abdi İpekçi İlk Öğretim Okulu,436.0
+CELL_00215,1,Demetevler,Yenimahalle,43.76,47.77,0.197,0.087,245.56,69.91,4199.8,2000.4,0.0,İsimsiz Okul/Anaokulu,344.3
+CELL_00216,1,Demetevler,Yenimahalle,42.92,46.69,0.143,0.042,249.36,70.99,1797.4,1420.6,0.0,İsimsiz Okul/Anaokulu,244.5
+CELL_00217,1,Demetevler,Yenimahalle,41.82,45.5,0.13,0.064,254.23,72.38,1443.7,1707.5,0.0,İsimsiz Okul/Anaokulu,145.3
+CELL_00218,1,Demetevler,Yenimahalle,41.91,45.47,0.17,0.052,209.26,59.58,883.0,1018.8,1813.8,İsimsiz Okul/Anaokulu,50.2
+CELL_00219,1,Demetevler,Yenimahalle,42.24,45.52,0.181,0.01,239.38,68.16,565.4,960.8,174.8,İsimsiz Okul/Anaokulu,63.2
+CELL_00220,1,Demetevler,Yenimahalle,41.43,44.76,0.163,0.02,237.54,67.63,657.5,861.0,0.0,İsimsiz Okul/Anaokulu,159.8
+CELL_00231,1,Demetevler,Yenimahalle,42.06,45.66,0.166,0.021,123.51,35.17,1397.1,3668.4,110.6,İsimsiz Sağlık Tesisi,242.1
+CELL_00232,1,Demetevler,Yenimahalle,40.39,43.89,0.368,-0.122,98.4,28.02,111.7,3129.8,4371.2,İsimsiz Sağlık Tesisi,300.2
+CELL_00233,1,Demetevler,Yenimahalle,38.28,41.88,0.434,-0.173,99.27,28.27,4.9,3178.2,6049.8,Şehit Kubilay İlk Öğretim Okulu,319.3
+CELL_00234,1,Demetevler,Yenimahalle,37.56,41.1,0.491,-0.19,130.66,37.2,400.8,2210.6,5318.4,Abdi İpekçi İlk Öğretim Okulu,282.1
+CELL_00235,1,Demetevler,Yenimahalle,39.0,42.71,0.342,-0.112,190.23,54.16,649.5,720.6,0.9,Abdi İpekçi İlk Öğretim Okulu,264.8
+CELL_00236,1,Demetevler,Yenimahalle,39.62,43.28,0.336,-0.123,178.15,50.73,2871.9,967.2,151.3,Abdi İpekçi İlk Öğretim Okulu,284.1
+CELL_00237,1,Demetevler,Yenimahalle,42.0,46.07,0.244,0.006,184.16,52.44,2033.7,2003.6,0.0,Abdi İpekçi İlk Öğretim Okulu,333.7
+CELL_00238,1,Demetevler,Yenimahalle,43.48,47.7,0.192,0.074,228.62,65.09,4268.4,1861.9,0.0,Abdi İpekçi İlk Öğretim Okulu,402.6
+CELL_00239,1,Demetevler,Yenimahalle,43.54,47.89,0.2,0.071,244.39,69.58,3960.3,1524.0,0.0,İsimsiz Okul/Anaokulu,449.5
+CELL_00240,1,Demetevler,Yenimahalle,43.71,47.9,0.215,0.066,248.92,70.87,3566.7,2089.9,0.0,İsimsiz Okul/Anaokulu,351.0
+CELL_00241,1,Demetevler,Yenimahalle,43.54,47.58,0.183,0.074,250.19,71.23,2713.8,1706.2,0.0,İsimsiz Okul/Anaokulu,253.9
+CELL_00242,1,Demetevler,Yenimahalle,42.27,46.09,0.177,0.053,256.84,73.13,144.0,1925.6,1430.8,İsimsiz Okul/Anaokulu,160.7
+CELL_00243,1,Demetevler,Yenimahalle,42.03,45.68,0.162,0.069,246.26,70.12,524.2,1876.1,619.1,İsimsiz Okul/Anaokulu,85.0
+CELL_00244,1,Demetevler,Yenimahalle,42.63,46.07,0.155,0.056,252.5,71.89,371.1,2285.8,0.0,İsimsiz Okul/Anaokulu,93.3
+CELL_00245,1,Demetevler,Yenimahalle,42.26,45.71,0.148,0.045,246.99,70.32,605.7,1396.2,0.0,İsimsiz Okul/Anaokulu,173.9
+CELL_00256,1,Demetevler,Yenimahalle,43.37,47.09,0.205,0.012,172.45,49.1,2334.2,2541.8,0.0,İsimsiz Sağlık Tesisi,158.9
+CELL_00257,1,Demetevler,Yenimahalle,42.9,46.78,0.204,0.052,196.3,55.89,3980.5,1388.2,0.0,İsimsiz Sağlık Tesisi,238.2
+CELL_00258,1,Demetevler,Yenimahalle,42.27,46.16,0.202,0.044,203.34,57.89,4989.2,1229.1,0.0,Şehit Kubilay İlk Öğretim Okulu,219.5
+CELL_00259,1,Demetevler,Yenimahalle,41.79,45.93,0.209,0.02,207.65,59.12,3305.9,2239.7,0.0,Şehit Kubilay İlk Öğretim Okulu,241.7
+CELL_00260,1,Demetevler,Yenimahalle,41.23,45.39,0.226,0.006,204.69,58.27,2614.0,2937.2,1.8,Şehit Kubilay İlk Öğretim Okulu,297.8
+CELL_00261,1,Demetevler,Yenimahalle,41.25,45.15,0.259,-0.037,177.52,50.54,1661.6,2937.1,450.8,Şehit Kubilay İlk Öğretim Okulu,372.9
+CELL_00262,1,Demetevler,Yenimahalle,41.91,45.7,0.219,0.006,178.95,50.95,2229.8,2533.1,0.0,Abdi İpekçi İlk Öğretim Okulu,417.3
+CELL_00263,1,Demetevler,Yenimahalle,43.06,46.91,0.193,0.09,216.56,61.66,4923.5,1862.3,0.0,80. Yıl Anaokulu,457.1
+CELL_00264,1,Demetevler,Yenimahalle,43.76,47.94,0.198,0.069,242.24,68.97,4009.8,2022.8,0.0,Zehra Önder İlkokulu,467.5
+CELL_00265,1,Demetevler,Yenimahalle,43.88,48.31,0.199,0.064,247.3,70.41,3731.7,1709.2,1077.0,İsimsiz Okul/Anaokulu,384.5
+CELL_00266,1,Demetevler,Yenimahalle,43.9,48.17,0.207,0.076,248.38,70.72,3676.0,2049.4,677.1,İsimsiz Okul/Anaokulu,298.5
+CELL_00267,1,Demetevler,Yenimahalle,43.01,47.01,0.195,0.05,250.52,71.33,552.2,1624.1,252.0,İsimsiz Okul/Anaokulu,224.6
+CELL_00268,1,Demetevler,Yenimahalle,42.36,46.28,0.187,0.026,248.93,70.88,0.0,1868.9,1306.3,İsimsiz Okul/Anaokulu,178.5
+CELL_00269,1,Demetevler,Yenimahalle,42.89,46.67,0.127,0.054,251.64,71.65,445.6,2286.6,0.0,İsimsiz Okul/Anaokulu,182.6
+CELL_00270,1,Demetevler,Yenimahalle,42.8,46.56,0.143,0.079,257.24,73.24,1034.1,1433.3,0.0,İsimsiz Okul/Anaokulu,226.3
+CELL_00281,1,Demetevler,Yenimahalle,43.47,47.24,0.189,0.052,192.28,54.75,4295.8,1045.9,0.0,İsimsiz Sağlık Tesisi,108.5
+CELL_00282,1,Demetevler,Yenimahalle,43.68,47.5,0.199,0.054,223.99,63.77,4211.9,1992.4,0.0,Şehit Kubilay İlk Öğretim Okulu,155.6
+CELL_00283,1,Demetevler,Yenimahalle,43.58,47.58,0.197,0.069,235.82,67.15,4413.7,1689.8,0.0,Şehit Kubilay İlk Öğretim Okulu,119.8
+CELL_00284,1,Demetevler,Yenimahalle,43.33,47.52,0.174,0.092,241.29,68.7,5166.4,1422.4,0.0,Şehit Kubilay İlk Öğretim Okulu,156.7
+CELL_00285,1,Demetevler,Yenimahalle,42.49,46.68,0.179,0.096,238.79,67.98,5022.3,1390.7,0.0,Şehit Kubilay İlk Öğretim Okulu,234.2
+CELL_00286,1,Demetevler,Yenimahalle,42.23,46.12,0.217,0.063,234.25,66.69,5034.0,1147.0,0.0,Şehit Kubilay İlk Öğretim Okulu,324.4
+CELL_00287,1,Demetevler,Yenimahalle,41.71,45.36,0.266,-0.027,217.0,61.78,2567.2,911.6,0.0,80. Yıl Anaokulu,365.7
+CELL_00288,1,Demetevler,Yenimahalle,42.52,46.01,0.223,0.037,215.03,61.22,2357.2,3038.0,0.0,80. Yıl Anaokulu,357.4
+CELL_00289,1,Demetevler,Yenimahalle,43.46,47.16,0.183,0.067,236.61,67.37,4090.0,2357.6,0.0,Zehra Önder İlkokulu,367.7
+CELL_00290,1,Demetevler,Yenimahalle,43.47,47.49,0.195,0.053,240.32,68.42,3155.5,2356.0,97.9,Zehra Önder İlkokulu,384.6
+CELL_00291,1,Demetevler,Yenimahalle,43.53,47.61,0.209,0.058,243.66,69.37,3009.0,2109.6,0.0,İsimsiz Okul/Anaokulu,365.6
+CELL_00292,1,Demetevler,Yenimahalle,43.34,47.4,0.195,0.067,250.7,71.38,2456.2,1442.3,0.0,İsimsiz Okul/Anaokulu,308.2
+CELL_00293,1,Demetevler,Yenimahalle,42.57,46.58,0.17,0.067,251.42,71.58,657.3,1417.6,0.0,İsimsiz Okul/Anaokulu,276.4
+CELL_00294,1,Demetevler,Yenimahalle,42.84,46.65,0.147,0.087,255.31,72.69,0.0,2814.3,0.0,İsimsiz Okul/Anaokulu,243.7
+CELL_00295,1,Demetevler,Yenimahalle,43.03,46.78,0.178,0.085,257.57,73.33,0.0,1965.7,0.0,İsimsiz Okul/Anaokulu,154.4
+CELL_00306,1,Demetevler,Yenimahalle,43.15,46.83,0.208,0.054,195.7,55.72,4212.6,1635.9,0.0,İsimsiz Sağlık Tesisi,135.0
+CELL_00307,1,Demetevler,Yenimahalle,43.89,47.7,0.163,0.078,217.23,61.85,4621.4,933.1,0.0,Şehit Kubilay İlk Öğretim Okulu,101.3
+CELL_00308,1,Demetevler,Yenimahalle,43.67,47.7,0.174,0.075,206.31,58.74,3780.2,1723.3,0.0,Şehit Kubilay İlk Öğretim Okulu,20.0
+CELL_00309,1,Demetevler,Yenimahalle,43.14,47.3,0.171,0.078,240.06,68.35,4303.2,2018.2,0.0,Şehit Kubilay İlk Öğretim Okulu,103.0
+CELL_00310,1,Demetevler,Yenimahalle,42.85,47.01,0.174,0.099,243.12,69.22,5646.3,765.8,0.0,Şehit Kubilay İlk Öğretim Okulu,202.3
+CELL_00311,1,Demetevler,Yenimahalle,42.39,46.31,0.198,0.059,244.46,69.6,4206.8,1473.8,0.0,Şehit Kubilay İlk Öğretim Okulu,302.1
+CELL_00312,1,Demetevler,Yenimahalle,41.75,45.41,0.216,0.021,237.45,67.6,2856.7,1619.2,0.0,80. Yıl Anaokulu,269.2
+CELL_00313,1,Demetevler,Yenimahalle,42.46,45.86,0.168,0.074,229.98,65.48,2214.4,3463.5,0.0,80. Yıl Anaokulu,257.9
+CELL_00314,1,Demetevler,Yenimahalle,43.28,46.7,0.18,0.065,236.31,67.28,4125.8,700.6,0.0,Zehra Önder İlkokulu,268.0
+CELL_00315,1,Demetevler,Yenimahalle,43.04,46.66,0.207,0.059,240.37,68.44,2745.1,1619.1,0.0,Zehra Önder İlkokulu,290.7
+CELL_00316,1,Demetevler,Yenimahalle,42.81,46.67,0.2,0.055,239.91,68.3,4067.3,1962.3,0.0,Zehra Önder İlkokulu,342.4
+CELL_00317,1,Demetevler,Yenimahalle,43.09,47.16,0.195,0.053,243.24,69.25,2751.8,2151.0,906.3,İsimsiz Okul/Anaokulu,399.3
+CELL_00318,1,Demetevler,Yenimahalle,42.58,46.65,0.161,0.066,248.82,70.85,651.1,2284.0,0.0,İsimsiz Okul/Anaokulu,327.9
+CELL_00319,1,Demetevler,Yenimahalle,42.7,46.56,0.165,0.071,250.78,71.4,0.0,2177.2,0.0,İsimsiz Okul/Anaokulu,227.8
+CELL_00320,1,Demetevler,Yenimahalle,42.84,46.68,0.155,0.091,247.82,70.56,544.9,1848.6,0.0,İsimsiz Okul/Anaokulu,127.9
+CELL_00331,1,Demetevler,Yenimahalle,42.42,46.22,0.246,0.022,188.34,53.62,3670.1,1867.3,0.0,Halide Edip Mesleki ve Teknik Anadolu Lisesi,109.2
+CELL_00332,1,Demetevler,Yenimahalle,43.58,47.37,0.186,0.068,217.77,62.0,3505.1,1595.7,0.0,Şehit Kubilay İlk Öğretim Okulu,127.4
+CELL_00333,1,Demetevler,Yenimahalle,43.41,47.32,0.181,0.076,212.11,60.39,4253.0,1843.5,228.1,Şehit Kubilay İlk Öğretim Okulu,79.8
+CELL_00334,1,Demetevler,Yenimahalle,42.59,46.67,0.233,0.033,230.62,65.66,3754.2,1179.3,1946.3,Şehit Kubilay İlk Öğretim Okulu,128.8
+CELL_00335,1,Demetevler,Yenimahalle,42.42,46.4,0.21,0.051,232.86,66.3,2961.3,1821.1,2102.7,Şehit Kubilay İlk Öğretim Okulu,216.5
+CELL_00336,1,Demetevler,Yenimahalle,42.53,46.36,0.187,0.074,241.32,68.71,4794.3,1191.3,0.0,80. Yıl Anaokulu,239.2
+CELL_00337,1,Demetevler,Yenimahalle,41.8,45.56,0.241,0.041,236.68,67.38,2762.6,689.8,0.0,80. Yıl Anaokulu,176.5
+CELL_00338,1,Demetevler,Yenimahalle,42.08,45.68,0.182,0.065,235.38,67.02,2214.4,3017.5,0.0,80. Yıl Anaokulu,158.6
+CELL_00339,1,Demetevler,Yenimahalle,42.74,46.21,0.177,0.068,236.94,67.46,3636.9,1401.1,0.0,Zehra Önder İlkokulu,168.4
+CELL_00340,1,Demetevler,Yenimahalle,42.75,46.37,0.201,0.065,236.7,67.4,3120.2,1673.1,0.0,Zehra Önder İlkokulu,202.6
+CELL_00341,1,Demetevler,Yenimahalle,42.65,46.5,0.18,0.078,238.45,67.89,3393.8,1505.2,0.0,Zehra Önder İlkokulu,271.6
+CELL_00342,1,Demetevler,Yenimahalle,42.58,46.52,0.188,0.067,238.3,67.85,3734.5,1879.9,0.0,Zehra Önder İlkokulu,355.8
+CELL_00343,1,Demetevler,Yenimahalle,42.19,46.15,0.197,0.042,241.62,68.8,1201.6,1881.4,0.0,İsimsiz Okul/Anaokulu,346.4
+CELL_00344,1,Demetevler,Yenimahalle,42.81,46.84,0.136,0.076,245.0,69.75,0.0,2154.2,0.0,İsimsiz Okul/Anaokulu,253.7
+CELL_00345,1,Demetevler,Yenimahalle,43.06,47.05,0.14,0.081,251.49,71.61,101.1,1949.6,0.0,İsimsiz Okul/Anaokulu,169.7
+CELL_00356,1,Demetevler,Yenimahalle,42.09,45.87,0.282,0.016,162.93,46.38,4255.1,719.6,0.0,Halide Edip Mesleki ve Teknik Anadolu Lisesi,24.6
+CELL_00357,1,Demetevler,Yenimahalle,43.18,46.96,0.185,0.08,211.12,60.11,3523.4,1843.5,0.0,Halide Edip Mesleki ve Teknik Anadolu Lisesi,124.0
+CELL_00358,1,Demetevler,Yenimahalle,43.32,47.15,0.191,0.061,226.8,64.57,4222.3,1338.5,0.0,Şehit Kubilay İlk Öğretim Okulu,179.6
+CELL_00359,1,Demetevler,Yenimahalle,42.91,46.83,0.193,0.061,231.03,65.78,4985.9,1336.2,0.0,Şehit Kubilay İlk Öğretim Okulu,206.1
+CELL_00360,1,Demetevler,Yenimahalle,42.61,46.54,0.173,0.077,234.73,66.83,5218.0,1143.4,0.0,Şehit Kubilay İlk Öğretim Okulu,269.8
+CELL_00361,1,Demetevler,Yenimahalle,42.31,46.21,0.184,0.061,235.4,67.02,4288.7,1695.1,0.0,80. Yıl Anaokulu,189.1
+CELL_00362,1,Demetevler,Yenimahalle,41.62,45.41,0.265,-0.006,208.13,59.26,2237.0,761.4,2368.6,80. Yıl Anaokulu,98.5
+CELL_00363,1,Demetevler,Yenimahalle,42.13,45.93,0.188,0.043,198.84,56.62,2139.4,3338.5,0.0,80. Yıl Anaokulu,60.9
+CELL_00364,1,Demetevler,Yenimahalle,43.01,46.75,0.181,0.053,220.36,62.73,2579.8,1322.3,0.0,Zehra Önder İlkokulu,69.4
+CELL_00365,1,Demetevler,Yenimahalle,43.11,46.93,0.171,0.067,231.14,65.8,2781.6,1888.3,0.0,Zehra Önder İlkokulu,132.2
+CELL_00366,1,Demetevler,Yenimahalle,42.45,46.37,0.189,0.068,231.09,65.79,2681.5,1755.1,0.0,Zehra Önder İlkokulu,224.1
+CELL_00367,1,Demetevler,Yenimahalle,41.64,45.6,0.173,0.075,231.83,66.01,3038.4,1834.3,0.0,Zehra Önder İlkokulu,321.0
+CELL_00368,1,Demetevler,Yenimahalle,41.32,45.32,0.21,0.046,233.85,66.58,1424.8,2099.4,0.0,İsimsiz Okul/Anaokulu,390.3
+CELL_00369,1,Demetevler,Yenimahalle,42.21,46.32,0.145,0.079,242.41,69.02,1100.8,2450.8,0.0,İsimsiz Okul/Anaokulu,311.0
+CELL_00370,1,Demetevler,Yenimahalle,42.85,46.84,0.112,0.088,247.19,70.38,995.0,2217.5,0.0,İsimsiz Okul/Anaokulu,247.3
+CELL_00381,1,Demetevler,Yenimahalle,42.54,46.2,0.224,0.036,171.27,48.77,3672.5,2270.7,7.8,Halide Edip Mesleki ve Teknik Anadolu Lisesi,96.0
+CELL_00382,1,Demetevler,Yenimahalle,42.94,46.7,0.181,0.078,210.22,59.85,2779.4,1830.9,0.0,Halide Edip Mesleki ve Teknik Anadolu Lisesi,154.9
+CELL_00383,1,Demetevler,Yenimahalle,43.21,46.99,0.184,0.06,220.14,62.67,4622.4,1543.1,0.0,Fatih İlköğretim Okulu,149.5
+CELL_00384,1,Demetevler,Yenimahalle,43.45,47.4,0.176,0.08,225.17,64.11,5102.2,1521.3,0.0,Fatih İlköğretim Okulu,147.4
+CELL_00385,1,Demetevler,Yenimahalle,43.18,47.1,0.184,0.082,230.35,65.58,4722.2,1563.0,0.0,Fatih İlköğretim Okulu,202.9
+CELL_00386,1,Demetevler,Yenimahalle,42.24,46.01,0.203,0.041,228.4,65.03,4442.0,1631.5,966.9,80. Yıl Anaokulu,185.1
+CELL_00387,1,Demetevler,Yenimahalle,41.67,45.51,0.328,-0.056,193.04,54.97,1583.8,713.5,2648.3,80. Yıl Anaokulu,90.5
+CELL_00388,1,Demetevler,Yenimahalle,42.57,46.5,0.246,0.017,177.58,50.56,2198.8,2895.9,0.0,80. Yıl Anaokulu,46.9
+CELL_00389,1,Demetevler,Yenimahalle,43.55,47.63,0.203,0.068,205.59,58.54,3028.1,838.3,579.0,Zehra Önder İlkokulu,34.3
+CELL_00390,1,Demetevler,Yenimahalle,43.87,48.2,0.182,0.082,215.48,61.36,3360.4,1266.1,1010.6,Zehra Önder İlkokulu,117.6
+CELL_00391,1,Demetevler,Yenimahalle,42.88,47.18,0.191,0.029,203.07,57.82,1954.3,1533.9,0.0,Zehra Önder İlkokulu,215.8
+CELL_00392,1,Demetevler,Yenimahalle,40.93,45.06,0.217,-0.013,225.54,64.21,556.8,784.5,5591.3,Zehra Önder İlkokulu,315.3
+CELL_00393,1,Demetevler,Yenimahalle,40.91,45.04,0.211,0.004,228.23,64.98,0.3,1548.9,5894.3,Zehra Önder İlkokulu,415.1
+CELL_00394,1,Demetevler,Yenimahalle,41.9,46.06,0.169,0.056,235.39,67.02,916.6,2261.9,83.8,İsimsiz Okul/Anaokulu,386.0
+CELL_00395,1,Demetevler,Yenimahalle,42.68,46.63,0.148,0.033,224.53,63.93,901.7,2270.9,0.0,İsimsiz Okul/Anaokulu,336.8
+CELL_00406,1,Demetevler,Yenimahalle,42.65,46.5,0.225,0.045,203.27,57.88,3715.0,1753.7,812.2,Halide Edip Mesleki ve Teknik Anadolu Lisesi,194.2
+CELL_00407,1,Demetevler,Yenimahalle,42.78,46.63,0.171,0.094,212.89,60.61,5194.1,972.5,0.0,Fatih İlköğretim Okulu,158.5
+CELL_00408,1,Demetevler,Yenimahalle,42.46,46.21,0.241,0.029,208.25,59.29,1989.3,2565.6,1054.8,Fatih İlköğretim Okulu,66.5
+CELL_00409,1,Demetevler,Yenimahalle,42.9,46.73,0.202,0.067,212.8,60.58,5099.4,1402.6,0.0,Fatih İlköğretim Okulu,61.7
+CELL_00410,1,Demetevler,Yenimahalle,43.33,47.26,0.169,0.089,222.54,63.36,5697.8,1124.2,0.0,Fatih İlköğretim Okulu,152.5
+CELL_00411,1,Demetevler,Yenimahalle,42.5,46.2,0.215,0.026,219.92,62.61,4501.9,1538.3,52.9,80. Yıl Anaokulu,229.4
+CELL_00412,1,Demetevler,Yenimahalle,41.97,45.77,0.298,-0.02,205.94,58.64,1346.4,777.7,0.0,80. Yıl Anaokulu,163.0
+CELL_00413,1,Demetevler,Yenimahalle,42.89,46.81,0.263,0.025,213.24,60.71,3088.5,2504.0,0.0,80. Yıl Anaokulu,143.5
+CELL_00414,1,Demetevler,Yenimahalle,43.92,48.13,0.21,0.07,223.11,63.52,4645.3,705.2,0.0,Zehra Önder İlkokulu,132.1
+CELL_00415,1,Demetevler,Yenimahalle,44.37,48.76,0.178,0.098,216.52,61.65,3381.6,1407.8,38.9,Zehra Önder İlkokulu,173.5
+CELL_00416,1,Demetevler,Yenimahalle,43.7,48.17,0.215,0.04,191.63,54.56,1041.0,767.3,0.0,Zehra Önder İlkokulu,250.7
+CELL_00417,1,Demetevler,Yenimahalle,42.43,47.03,0.294,-0.033,201.88,57.48,891.8,952.9,420.9,Zehra Önder İlkokulu,340.1
+CELL_00418,1,Demetevler,Yenimahalle,41.81,46.12,0.184,0.052,224.55,63.93,243.7,1885.7,741.1,Mehmet Akif Ersoy İlkokulu,417.7
+CELL_00419,1,Demetevler,Yenimahalle,42.1,46.06,0.168,0.04,228.5,65.06,2065.6,1542.1,0.0,Mehmet Akif Ersoy İlkokulu,386.5
+CELL_00420,1,Demetevler,Yenimahalle,42.57,46.22,0.123,0.006,222.01,63.21,2319.1,2348.5,0.0,Mehmet Akif Ersoy İlkokulu,380.1
+CELL_00431,1,Demetevler,Yenimahalle,43.03,46.93,0.181,0.079,207.44,59.06,4410.7,1400.2,0.0,Fatih İlköğretim Okulu,260.6
+CELL_00432,1,Demetevler,Yenimahalle,42.83,46.75,0.201,0.077,209.54,59.66,4607.3,700.0,0.0,Fatih İlköğretim Okulu,164.7
+CELL_00433,1,Demetevler,Yenimahalle,42.57,46.31,0.223,0.056,207.49,59.08,3037.2,1890.6,0.0,Fatih İlköğretim Okulu,80.1
+CELL_00434,1,Demetevler,Yenimahalle,43.02,46.76,0.225,0.059,207.13,58.97,4323.6,1212.0,0.0,Fatih İlköğretim Okulu,76.1
+CELL_00435,1,Demetevler,Yenimahalle,43.45,47.3,0.17,0.087,214.91,61.18,5385.6,1088.8,0.0,Fatih İlköğretim Okulu,158.9
+CELL_00436,1,Demetevler,Yenimahalle,43.03,46.78,0.183,0.04,203.1,57.83,3731.8,1783.2,381.6,İsimsiz Okul/Anaokulu,186.4
+CELL_00437,1,Demetevler,Yenimahalle,42.52,46.24,0.254,0.011,189.67,54.0,1752.2,1467.3,0.0,İsimsiz Okul/Anaokulu,112.9
+CELL_00438,1,Demetevler,Yenimahalle,43.12,46.94,0.232,0.058,203.39,57.91,3088.7,1690.0,0.0,İsimsiz Okul/Anaokulu,104.1
+CELL_00439,1,Demetevler,Yenimahalle,44.13,48.26,0.209,0.045,217.76,62.0,2300.7,2513.6,0.0,İsimsiz Okul/Anaokulu,170.3
+CELL_00440,1,Demetevler,Yenimahalle,44.46,48.94,0.183,0.087,222.21,63.27,3848.7,1188.1,0.0,Zehra Önder İlkokulu,257.5
+CELL_00441,1,Demetevler,Yenimahalle,44.0,48.65,0.196,0.072,218.11,62.1,3082.7,1376.0,0.0,Zehra Önder İlkokulu,314.7
+CELL_00442,1,Demetevler,Yenimahalle,43.44,48.2,0.25,0.023,187.21,53.3,1992.8,927.6,0.0,Zehra Önder İlkokulu,389.7
+CELL_00443,1,Demetevler,Yenimahalle,42.86,47.32,0.181,0.079,222.63,63.39,3325.2,1080.7,0.0,Mehmet Akif Ersoy İlkokulu,329.7
+CELL_00444,1,Demetevler,Yenimahalle,42.6,46.72,0.171,0.066,215.95,61.49,2601.1,1857.9,0.0,Mehmet Akif Ersoy İlkokulu,289.3
+CELL_00445,1,Demetevler,Yenimahalle,42.79,46.54,0.152,0.038,216.32,61.59,1728.0,1943.0,0.0,Mehmet Akif Ersoy İlkokulu,280.6
+CELL_00456,1,Demetevler,Yenimahalle,42.81,46.6,0.2,0.064,206.99,58.93,3581.4,2174.4,0.0,Fatih İlköğretim Okulu,299.6
+CELL_00457,1,Demetevler,Yenimahalle,42.77,46.62,0.202,0.065,206.79,58.87,4383.5,1537.0,0.0,Fatih İlköğretim Okulu,221.4
+CELL_00458,1,Demetevler,Yenimahalle,43.2,46.99,0.187,0.083,207.67,59.13,2849.2,2659.6,450.5,Fatih İlköğretim Okulu,168.3
+CELL_00459,1,Demetevler,Yenimahalle,43.39,47.16,0.179,0.082,211.66,60.26,3702.6,1886.4,0.0,Fatih İlköğretim Okulu,166.4
+CELL_00460,1,Demetevler,Yenimahalle,43.11,46.79,0.229,0.035,200.9,57.2,3581.0,1590.1,0.0,Fatih İlköğretim Okulu,217.1
+CELL_00461,1,Demetevler,Yenimahalle,42.84,46.56,0.219,0.007,175.51,49.97,1708.5,1901.5,0.0,İsimsiz Okul/Anaokulu,159.9
+CELL_00462,1,Demetevler,Yenimahalle,42.71,46.33,0.171,0.025,168.66,48.02,1369.8,2852.7,299.0,İsimsiz Okul/Anaokulu,59.8
+CELL_00463,1,Demetevler,Yenimahalle,42.73,46.32,0.208,0.068,171.32,48.78,3259.5,852.8,0.0,İsimsiz Okul/Anaokulu,40.7
+CELL_00464,1,Demetevler,Yenimahalle,43.35,47.11,0.231,0.03,179.68,51.15,2593.9,2610.8,0.0,İsimsiz Okul/Anaokulu,140.8
+CELL_00465,1,Demetevler,Yenimahalle,43.83,47.95,0.193,0.068,208.99,59.5,3331.4,1351.9,0.0,İsimsiz Okul/Anaokulu,240.9
+CELL_00466,1,Demetevler,Yenimahalle,43.69,48.03,0.189,0.073,220.42,62.76,2411.9,1808.9,0.0,İsimsiz Okul/Anaokulu,341.1
+CELL_00467,1,Demetevler,Yenimahalle,43.39,47.81,0.186,0.085,212.76,60.57,3429.8,1715.4,0.0,Mehmet Akif Ersoy İlkokulu,328.7
+CELL_00468,1,Demetevler,Yenimahalle,42.9,47.29,0.195,0.073,208.89,59.47,3428.0,1428.7,0.0,Mehmet Akif Ersoy İlkokulu,250.8
+CELL_00469,1,Demetevler,Yenimahalle,43.12,47.32,0.169,0.069,186.59,53.12,3717.6,1107.0,0.0,Mehmet Akif Ersoy İlkokulu,194.6
+CELL_00470,1,Demetevler,Yenimahalle,43.32,47.21,0.122,0.041,194.6,55.41,840.4,2407.4,0.0,Mehmet Akif Ersoy İlkokulu,181.4
+CELL_00481,1,Demetevler,Yenimahalle,42.59,46.51,0.174,0.085,209.04,59.52,4590.0,1400.3,0.0,Fatih İlköğretim Okulu,362.8
+CELL_00482,1,Demetevler,Yenimahalle,42.49,46.34,0.185,0.069,207.97,59.21,5151.9,700.0,0.0,Fatih İlköğretim Okulu,301.4
+CELL_00483,1,Demetevler,Yenimahalle,43.24,47.04,0.197,0.091,204.71,58.29,3183.6,2171.5,1510.6,Fatih İlköğretim Okulu,264.8
+CELL_00484,1,Demetevler,Yenimahalle,43.6,47.27,0.173,0.095,209.76,59.72,4477.1,1445.9,0.0,Fatih İlköğretim Okulu,263.6
+CELL_00485,1,Demetevler,Yenimahalle,43.29,46.97,0.188,0.077,212.03,60.36,4978.2,1281.3,20.3,Yunus Emre Mesleki ve Teknik Anadolu Lisesi,267.1
+CELL_00486,1,Demetevler,Yenimahalle,42.64,46.48,0.187,0.062,211.72,60.28,4337.4,1300.9,0.0,İsimsiz Okul/Anaokulu,190.5
+CELL_00487,1,Demetevler,Yenimahalle,42.41,46.17,0.204,0.035,207.56,59.09,3238.4,1481.2,0.0,İsimsiz Okul/Anaokulu,119.6
+CELL_00488,1,Demetevler,Yenimahalle,42.19,45.7,0.209,0.036,175.08,49.85,2248.8,1678.8,0.0,İsimsiz Okul/Anaokulu,111.3
+CELL_00489,1,Demetevler,Yenimahalle,42.51,46.0,0.261,0.005,149.7,42.62,1638.0,2464.2,0.0,İsimsiz Okul/Anaokulu,174.8
+CELL_00490,1,Demetevler,Yenimahalle,42.93,46.73,0.2,0.066,179.61,51.14,2669.5,1484.9,0.0,İsimsiz Okul/Anaokulu,262.3
+CELL_00491,1,Demetevler,Yenimahalle,43.12,47.29,0.212,0.071,201.36,57.33,3611.3,894.6,0.0,İsimsiz Okul/Anaokulu,356.5
+CELL_00492,1,Demetevler,Yenimahalle,43.06,47.35,0.213,0.059,208.74,59.43,3425.9,1293.7,0.0,Mehmet Akif Ersoy İlkokulu,286.6
+CELL_00493,1,Demetevler,Yenimahalle,42.72,47.0,0.214,0.064,205.96,58.64,3999.5,1051.0,0.0,Mehmet Akif Ersoy İlkokulu,192.4
+CELL_00494,1,Demetevler,Yenimahalle,43.02,46.94,0.173,0.06,160.84,45.8,2487.5,2789.7,0.0,Mehmet Akif Ersoy İlkokulu,109.5
+CELL_00495,1,Demetevler,Yenimahalle,42.93,46.56,0.286,-0.066,130.84,37.26,737.7,2169.3,1444.3,Mehmet Akif Ersoy İlkokulu,83.8
+CELL_00756,2,Cebeci,Çankaya,42.15,45.61,0.198,0.004,140.3,39.51,1511.4,2701.3,4.1,Kurtuluş Anadolu Lisesi,198.9
+CELL_00757,2,Cebeci,Çankaya,42.13,45.79,0.234,0.058,189.06,53.26,3639.0,962.8,666.6,Kurtuluş Anadolu Lisesi,286.0
+CELL_00758,2,Cebeci,Çankaya,42.87,46.63,0.183,0.078,214.02,60.88,3467.3,2288.4,0.0,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,223.8
+CELL_00759,2,Cebeci,Çankaya,43.3,47.21,0.17,0.089,195.07,56.91,4366.0,2621.6,0.0,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,130.8
+CELL_00760,2,Cebeci,Çankaya,43.26,47.22,0.157,0.112,178.83,52.3,4196.5,1671.0,0.0,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,64.5
+CELL_00761,2,Cebeci,Çankaya,43.17,47.04,0.212,0.032,123.66,36.16,3233.5,2911.3,244.0,Cebeci Ortaokulu,82.7
+CELL_00762,2,Cebeci,Çankaya,42.54,46.41,0.273,0.066,111.3,32.55,3563.3,1171.1,656.8,Cebeci Ortaokulu,41.0
+CELL_00763,2,Cebeci,Çankaya,42.51,46.57,0.256,0.115,148.03,43.3,3927.3,1974.1,0.0,Cebeci Ortaokulu,128.8
+CELL_00764,2,Cebeci,Çankaya,43.11,47.3,0.251,0.062,151.3,44.26,2863.5,2314.5,0.0,Cumhuriyet İlkokulu,92.5
+CELL_00765,2,Cebeci,Çankaya,43.3,47.47,0.203,0.053,161.32,47.18,2258.4,2216.0,180.1,Cumhuriyet İlkokulu,103.8
+CELL_00766,2,Cebeci,Çankaya,43.92,48.16,0.202,0.11,182.85,53.48,771.6,1633.7,0.0,Cumhuriyet İlkokulu,181.8
+CELL_00767,2,Cebeci,Çankaya,45.07,49.62,0.213,0.127,170.37,49.83,0.0,2485.8,0.0,Cumhuriyet İlkokulu,274.6
+CELL_00768,2,Cebeci,Çankaya,45.4,50.09,0.21,0.122,151.01,44.16,0.0,1679.5,0.0,İsimsiz Okul/Anaokulu,286.8
+CELL_00769,2,Cebeci,Çankaya,43.06,47.75,0.259,0.078,137.1,40.1,217.8,1823.5,0.0,İsimsiz Okul/Anaokulu,200.9
+CELL_00770,2,Cebeci,Çankaya,41.6,46.15,0.322,0.022,110.8,32.41,0.0,1302.1,0.0,İsimsiz Okul/Anaokulu,136.2
+CELL_00781,2,Cebeci,Çankaya,42.29,45.82,0.244,-0.011,167.04,47.04,1909.7,3096.0,0.0,Kurtuluş Anadolu Lisesi,270.1
+CELL_00782,2,Cebeci,Çankaya,42.62,46.31,0.198,0.033,173.32,48.81,2177.5,941.6,0.0,Kurtuluş Anadolu Lisesi,339.4
+CELL_00783,2,Cebeci,Çankaya,43.52,47.47,0.207,0.073,215.52,60.69,3473.6,1256.5,0.0,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,269.5
+CELL_00784,2,Cebeci,Çankaya,44.67,48.72,0.181,0.067,199.15,56.31,2727.9,1185.3,1875.8,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,199.0
+CELL_00785,2,Cebeci,Çankaya,44.75,48.73,0.149,0.088,165.72,48.0,4109.1,1667.0,2109.8,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,163.3
+CELL_00786,2,Cebeci,Çankaya,43.14,46.99,0.194,0.058,154.11,45.07,4145.3,2756.6,0.0,Cebeci Ortaokulu,101.1
+CELL_00787,2,Cebeci,Çankaya,42.62,46.56,0.207,0.091,142.64,41.72,2777.9,2807.1,0.0,Cebeci Ortaokulu,71.1
+CELL_00788,2,Cebeci,Çankaya,42.79,46.77,0.232,0.118,150.84,44.12,3549.8,2200.6,1052.7,Cebeci Ortaokulu,141.3
+CELL_00789,2,Cebeci,Çankaya,42.53,46.46,0.231,0.09,140.24,41.01,2779.7,1481.6,369.5,Cumhuriyet İlkokulu,187.8
+CELL_00790,2,Cebeci,Çankaya,41.22,45.03,0.355,-0.073,123.8,36.21,581.2,1500.8,5139.8,Cumhuriyet İlkokulu,193.5
+CELL_00791,2,Cebeci,Çankaya,42.25,46.23,0.165,0.103,146.73,42.91,2189.4,2479.2,0.0,Cumhuriyet İlkokulu,244.4
+CELL_00792,2,Cebeci,Çankaya,44.21,48.47,0.228,0.078,156.32,45.73,0.0,2707.9,0.0,Cumhuriyet İlkokulu,319.5
+CELL_00793,2,Cebeci,Çankaya,44.67,49.17,0.241,0.091,153.11,44.78,0.0,1704.6,0.0,İsimsiz Okul/Anaokulu,341.7
+CELL_00794,2,Cebeci,Çankaya,43.94,48.61,0.265,0.061,147.13,43.04,128.5,2312.7,0.0,İsimsiz Okul/Anaokulu,273.6
+CELL_00795,2,Cebeci,Çankaya,42.96,47.51,0.269,0.034,129.24,37.8,54.6,948.1,0.0,İsimsiz Okul/Anaokulu,230.3
+CELL_00806,2,Cebeci,Çankaya,41.44,45.14,0.398,-0.049,104.44,29.41,2999.1,442.7,2245.3,Kurtuluş Anadolu Lisesi,355.3
+CELL_00807,2,Cebeci,Çankaya,42.12,45.86,0.284,-0.023,153.39,43.2,1345.8,2714.6,709.4,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,410.0
+CELL_00808,2,Cebeci,Çankaya,43.73,47.56,0.192,0.032,179.23,50.47,628.8,1289.6,140.3,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,339.1
+CELL_00809,2,Cebeci,Çankaya,44.77,48.53,0.2,-0.011,150.02,42.24,240.0,612.1,8053.0,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,286.4
+CELL_00810,2,Cebeci,Çankaya,45.01,48.73,0.138,0.009,177.47,50.14,752.7,99.9,9147.4,Cebeci Ortaokulu,242.4
+CELL_00811,2,Cebeci,Çankaya,43.66,47.45,0.163,0.072,159.1,45.79,2266.2,1376.9,2856.7,Cebeci Ortaokulu,183.0
+CELL_00812,2,Cebeci,Çankaya,42.79,46.65,0.147,0.095,152.85,44.7,1937.7,3665.3,0.0,Cebeci Ortaokulu,168.4
+CELL_00813,2,Cebeci,Çankaya,42.94,46.87,0.179,0.103,165.18,48.31,2705.4,2742.3,76.4,Cebeci Ortaokulu,208.0
+CELL_00814,2,Cebeci,Çankaya,42.75,46.67,0.147,0.119,165.87,48.51,3760.7,2680.8,0.0,Cebeci Ortaokulu,279.7
+CELL_00815,2,Cebeci,Çankaya,41.22,44.89,0.275,-0.028,129.38,37.84,679.1,4634.3,2971.0,Cumhuriyet İlkokulu,290.0
+CELL_00816,2,Cebeci,Çankaya,41.11,44.84,0.252,-0.015,114.27,33.42,3155.9,1681.8,0.0,Cumhuriyet İlkokulu,326.1
+CELL_00817,2,Cebeci,Çankaya,42.35,46.31,0.295,-0.022,143.6,42.0,0.0,2406.8,0.0,Cumhuriyet İlkokulu,385.6
+CELL_00818,2,Cebeci,Çankaya,42.4,46.57,0.331,-0.022,138.16,40.41,191.1,2359.6,0.0,İsimsiz Okul/Anaokulu,413.7
+CELL_00819,2,Cebeci,Çankaya,42.87,47.19,0.235,0.014,128.34,37.54,36.8,3045.3,1249.7,İsimsiz Okul/Anaokulu,359.5
+CELL_00820,2,Cebeci,Çankaya,43.02,47.32,0.164,0.013,114.83,33.59,1667.6,3602.6,28.6,İsimsiz Okul/Anaokulu,327.8
+CELL_00831,2,Cebeci,Çankaya,40.72,44.63,0.366,0.024,113.98,32.1,3417.0,765.5,1898.1,Kurtuluş Anadolu Lisesi,446.6
+CELL_00832,2,Cebeci,Çankaya,41.86,45.63,0.304,-0.018,144.76,40.77,1758.8,2665.7,374.8,Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi,480.0
+CELL_00833,2,Cebeci,Çankaya,43.64,47.37,0.219,0.035,167.4,47.14,3036.8,1839.5,106.5,İsimsiz Okul/Anaokulu,395.4
+CELL_00834,2,Cebeci,Çankaya,45.35,49.06,0.225,-0.028,143.63,40.45,408.1,594.3,5389.4,İsimsiz Okul/Anaokulu,305.3
+CELL_00835,2,Cebeci,Çankaya,45.39,48.95,0.168,-0.009,170.29,47.95,440.8,0.0,9559.2,İsimsiz Okul/Anaokulu,223.8
+CELL_00836,2,Cebeci,Çankaya,43.69,47.47,0.212,0.042,200.35,56.46,2046.8,1462.2,3035.4,İsimsiz Okul/Anaokulu,164.4
+CELL_00837,2,Cebeci,Çankaya,42.44,46.29,0.188,0.101,179.85,51.56,3908.0,2210.1,0.0,İsimsiz Okul/Anaokulu,155.1
+CELL_00838,2,Cebeci,Çankaya,42.73,46.74,0.165,0.115,199.15,58.24,3736.4,1325.6,0.0,İsimsiz Okul/Anaokulu,202.9
+CELL_00839,2,Cebeci,Çankaya,42.92,46.95,0.155,0.098,201.25,58.87,3139.2,1610.1,0.0,Ankara Eğitim Ve Araştırma Hastanesi,264.2
+CELL_00840,2,Cebeci,Çankaya,41.87,45.6,0.263,-0.017,143.99,42.11,1519.5,1750.8,0.0,Ankara Eğitim Ve Araştırma Hastanesi,240.9
+CELL_00841,2,Cebeci,Çankaya,41.29,44.9,0.43,-0.108,141.32,41.33,2256.0,485.5,0.0,Ankara Eğitim Ve Araştırma Hastanesi,257.5
+CELL_00842,2,Cebeci,Çankaya,42.06,45.94,0.26,0.026,135.35,39.59,3068.7,243.8,0.0,Ankara Eğitim Ve Araştırma Hastanesi,307.7
+CELL_00843,2,Cebeci,Çankaya,41.65,45.78,0.344,-0.058,143.66,42.01,0.0,1251.7,0.0,Ankara Eğitim Ve Araştırma Hastanesi,378.4
+CELL_00844,2,Cebeci,Çankaya,42.43,46.48,0.153,0.023,130.9,38.28,1422.3,1465.3,71.6,İsimsiz Okul/Anaokulu,451.2
+CELL_00845,2,Cebeci,Çankaya,43.1,47.13,0.108,0.021,127.44,37.27,4884.0,1736.5,0.0,İsimsiz Okul/Anaokulu,426.4
+CELL_00856,2,Cebeci,Çankaya,41.12,44.88,0.219,0.117,151.44,42.64,4122.7,1037.6,0.0,Kurtuluş Anadolu Lisesi,540.9
+CELL_00857,2,Cebeci,Çankaya,41.84,45.52,0.2,0.075,183.23,51.59,4354.1,1406.4,0.0,İsimsiz Okul/Anaokulu,468.4
+CELL_00858,2,Cebeci,Çankaya,42.67,46.33,0.187,0.066,202.29,56.97,3631.3,3142.7,0.0,İsimsiz Okul/Anaokulu,369.0
+CELL_00859,2,Cebeci,Çankaya,42.82,46.51,0.233,0.057,188.53,53.09,3579.2,1053.3,0.0,İsimsiz Okul/Anaokulu,270.2
+CELL_00860,2,Cebeci,Çankaya,42.75,46.39,0.236,-0.004,190.35,53.6,497.4,789.8,3234.6,İsimsiz Okul/Anaokulu,172.9
+CELL_00861,2,Cebeci,Çankaya,42.67,46.44,0.217,0.056,196.51,55.34,3297.8,1295.8,177.6,İsimsiz Okul/Anaokulu,82.7
+CELL_00862,2,Cebeci,Çankaya,42.26,46.16,0.18,0.08,178.9,51.23,3179.1,2143.5,0.0,İsimsiz Okul/Anaokulu,62.2
+CELL_00863,2,Cebeci,Çankaya,42.46,46.5,0.187,0.113,197.7,57.83,4231.7,1080.4,0.0,İsimsiz Okul/Anaokulu,144.9
+CELL_00864,2,Cebeci,Çankaya,42.77,46.77,0.173,0.098,188.95,55.26,3511.1,1831.2,0.0,Ankara Eğitim Ve Araştırma Hastanesi,178.0
+CELL_00865,2,Cebeci,Çankaya,42.46,46.32,0.222,0.016,158.96,46.49,1406.3,1716.2,0.0,Ankara Eğitim Ve Araştırma Hastanesi,141.2
+CELL_00866,2,Cebeci,Çankaya,41.9,45.77,0.274,-0.051,171.44,50.14,871.7,1350.3,0.0,Ankara Eğitim Ve Araştırma Hastanesi,168.1
+CELL_00867,2,Cebeci,Çankaya,42.23,46.39,0.208,0.035,174.01,50.9,3459.5,1111.4,0.0,Ankara Eğitim Ve Araştırma Hastanesi,238.0
+CELL_00868,2,Cebeci,Çankaya,42.63,46.81,0.209,0.0,149.83,43.82,343.4,1922.1,0.0,Ankara Eğitim Ve Araştırma Hastanesi,324.2
+CELL_00869,2,Cebeci,Çankaya,42.87,46.97,0.112,0.046,134.75,39.41,1111.4,2502.3,0.0,Ankara Eğitim Ve Araştırma Hastanesi,416.7
+CELL_00870,2,Cebeci,Çankaya,42.95,47.12,0.136,0.054,119.63,34.99,3483.1,1960.2,0.0,Ankara Eğitim Ve Araştırma Hastanesi,512.1
+CELL_00881,2,Cebeci,Çankaya,42.37,46.23,0.221,0.087,207.48,58.42,4668.3,1039.5,0.0,Ertuğrul Gazi İlköğretim Okulu,551.2
+CELL_00882,2,Cebeci,Çankaya,42.62,46.46,0.197,0.083,219.71,61.87,4985.7,1085.7,0.0,İsimsiz Okul/Anaokulu,468.2
+CELL_00883,2,Cebeci,Çankaya,42.66,46.49,0.166,0.093,222.77,62.73,4250.0,1655.3,0.0,İsimsiz Okul/Anaokulu,368.7
+CELL_00884,2,Cebeci,Çankaya,41.96,45.74,0.162,0.095,217.93,61.37,4092.9,2428.6,0.0,İsimsiz Okul/Anaokulu,269.7
+CELL_00885,2,Cebeci,Çankaya,41.24,44.89,0.243,0.036,216.35,60.92,3513.0,1969.0,0.0,İsimsiz Okul/Anaokulu,172.1
+CELL_00886,2,Cebeci,Çankaya,41.5,45.12,0.281,-0.021,193.2,54.41,1197.4,1098.4,290.7,İsimsiz Okul/Anaokulu,81.0
+CELL_00887,2,Cebeci,Çankaya,42.18,46.03,0.174,0.061,159.89,45.7,3501.9,1896.7,46.1,İsimsiz Okul/Anaokulu,60.0
+CELL_00888,2,Cebeci,Çankaya,42.77,46.74,0.183,0.089,162.19,47.35,3368.5,2160.0,22.6,İsimsiz Okul/Anaokulu,143.9
+CELL_00889,2,Cebeci,Çankaya,42.84,46.82,0.221,0.076,135.31,39.57,2801.7,1440.2,7.7,Ankara Eğitim Ve Araştırma Hastanesi,116.3
+CELL_00890,2,Cebeci,Çankaya,42.14,45.94,0.242,0.047,128.05,37.45,1180.1,538.0,1487.0,Ankara Eğitim Ve Araştırma Hastanesi,42.0
+CELL_00891,2,Cebeci,Çankaya,41.44,45.4,0.175,0.052,157.32,46.01,2754.2,715.6,0.0,Ankara Eğitim Ve Araştırma Hastanesi,100.4
+CELL_00892,2,Cebeci,Çankaya,42.41,46.55,0.164,-0.019,172.66,50.5,882.8,1065.7,0.0,Ankara Eğitim Ve Araştırma Hastanesi,196.1
+CELL_00893,2,Cebeci,Çankaya,42.92,46.9,0.108,0.017,155.69,45.53,1891.8,1651.2,0.0,Ankara Eğitim Ve Araştırma Hastanesi,294.8
+CELL_00894,2,Cebeci,Çankaya,42.97,46.94,0.138,0.032,157.4,46.03,3159.5,2047.6,0.0,Ankara Eğitim Ve Araştırma Hastanesi,394.3
+CELL_00895,2,Cebeci,Çankaya,42.59,46.72,0.194,0.039,145.4,42.53,1157.7,734.1,0.0,Ankara Eğitim Ve Araştırma Hastanesi,494.0
+CELL_00906,2,Cebeci,Çankaya,41.86,45.64,0.212,0.09,221.98,62.5,4573.1,1216.4,0.0,Ertuğrul Gazi İlköğretim Okulu,451.4
+CELL_00907,2,Cebeci,Çankaya,42.43,46.27,0.232,0.066,222.5,62.66,4322.0,1007.5,0.0,Ertuğrul Gazi İlköğretim Okulu,465.2
+CELL_00908,2,Cebeci,Çankaya,42.59,46.55,0.215,0.074,225.16,63.41,4418.8,1466.0,0.0,İsimsiz Okul/Anaokulu,394.4
+CELL_00909,2,Cebeci,Çankaya,42.37,46.33,0.163,0.082,221.16,62.28,2665.3,3084.9,671.3,İsimsiz Okul/Anaokulu,303.9
+CELL_00910,2,Cebeci,Çankaya,41.87,45.63,0.203,0.066,213.52,60.12,3534.6,1766.8,0.0,İsimsiz Okul/Anaokulu,221.9
+CELL_00911,2,Cebeci,Çankaya,41.0,44.62,0.289,-0.026,166.21,46.81,2039.3,722.5,408.4,İsimsiz Okul/Anaokulu,161.9
+CELL_00912,2,Cebeci,Çankaya,41.71,45.37,0.273,-0.01,141.19,39.76,603.8,3024.4,3943.6,İsimsiz Okul/Anaokulu,152.5
+CELL_00913,2,Cebeci,Çankaya,42.7,46.43,0.205,0.04,182.98,51.91,689.3,3011.2,1757.0,İsimsiz Okul/Anaokulu,200.9
+CELL_00914,2,Cebeci,Çankaya,42.2,45.93,0.257,-0.016,121.44,34.78,396.9,3229.6,911.3,Ankara Eğitim Ve Araştırma Hastanesi,123.6
+CELL_00915,2,Cebeci,Çankaya,40.78,44.59,0.298,-0.006,95.44,27.74,1581.7,735.4,4268.2,Ankara Eğitim Ve Araştırma Hastanesi,59.3
+CELL_00916,2,Cebeci,Çankaya,40.1,44.06,0.199,0.092,91.02,26.63,3964.2,179.3,0.0,Ankara Eğitim Ve Araştırma Hastanesi,108.7
+CELL_00917,2,Cebeci,Çankaya,42.03,46.05,0.247,0.002,110.15,32.21,2595.5,805.7,1919.8,Ankara Eğitim Ve Araştırma Hastanesi,200.5
+CELL_00918,2,Cebeci,Çankaya,42.87,46.83,0.128,0.01,108.42,31.71,374.2,2539.7,0.0,Ankara Eğitim Ve Araştırma Hastanesi,297.8
+CELL_00919,2,Cebeci,Çankaya,43.17,47.25,0.171,0.036,153.28,44.83,1970.8,815.6,0.0,Ankara Eğitim Ve Araştırma Hastanesi,396.5
+CELL_00920,2,Cebeci,Çankaya,43.05,47.29,0.193,0.041,147.61,43.18,1079.3,1627.3,0.0,Ata Ortaokulu,462.9
+CELL_00931,2,Cebeci,Çankaya,41.96,45.76,0.203,0.088,221.6,62.4,4414.8,2091.6,0.0,Ertuğrul Gazi İlköğretim Okulu,351.7
+CELL_00932,2,Cebeci,Çankaya,42.24,46.03,0.228,0.028,199.21,56.09,3229.2,2291.9,71.8,Ertuğrul Gazi İlköğretim Okulu,369.2
+CELL_00933,2,Cebeci,Çankaya,42.15,46.05,0.202,0.05,222.87,62.76,3635.8,1930.9,0.0,Ertuğrul Gazi İlköğretim Okulu,411.0
+CELL_00934,2,Cebeci,Çankaya,41.79,45.7,0.191,0.084,220.09,61.98,4575.1,1313.2,0.0,İsimsiz Okul/Anaokulu,363.2
+CELL_00935,2,Cebeci,Çankaya,42.2,46.05,0.147,0.088,207.59,58.46,4995.4,2779.8,0.0,İsimsiz Okul/Anaokulu,298.0
+CELL_00936,2,Cebeci,Çankaya,41.84,45.56,0.192,0.078,164.6,46.35,4573.8,1312.3,0.0,İsimsiz Okul/Anaokulu,256.5
+CELL_00937,2,Cebeci,Çankaya,41.88,45.65,0.184,0.049,173.79,48.94,1140.1,3123.0,279.9,İsimsiz Okul/Anaokulu,250.6
+CELL_00938,2,Cebeci,Çankaya,43.36,47.33,0.186,0.087,246.34,69.37,1525.8,834.2,0.6,Demirlibahçe İlkokulu,232.1
+CELL_00939,2,Cebeci,Çankaya,42.98,46.95,0.087,0.05,231.37,65.15,5370.6,159.3,0.0,Ankara Eğitim Ve Araştırma Hastanesi,192.2
+CELL_00940,2,Cebeci,Çankaya,40.81,44.81,0.154,0.027,160.05,45.35,1587.9,2309.2,543.7,Ankara Eğitim Ve Araştırma Hastanesi,158.7
+CELL_00941,2,Cebeci,Çankaya,40.56,44.51,0.226,0.01,99.35,28.77,729.2,2908.7,589.0,Ankara Eğitim Ve Araştırma Hastanesi,183.0
+CELL_00942,2,Cebeci,Çankaya,42.2,46.01,0.297,-0.049,87.71,25.66,245.7,2912.7,2993.4,Ankara Eğitim Ve Araştırma Hastanesi,248.7
+CELL_00943,2,Cebeci,Çankaya,43.07,47.07,0.188,-0.007,72.74,21.28,893.2,1724.6,79.7,Ankara Eğitim Ve Araştırma Hastanesi,332.2
+CELL_00944,2,Cebeci,Çankaya,43.62,48.01,0.239,0.012,111.13,32.5,1460.2,1645.9,1804.2,Ata Ortaokulu,358.4
+CELL_00945,2,Cebeci,Çankaya,44.38,48.93,0.211,0.002,135.15,39.53,1909.3,1567.7,0.0,Ata Ortaokulu,364.6
+CELL_00956,2,Cebeci,Çankaya,42.09,45.94,0.219,0.085,221.77,62.45,3674.4,1946.2,0.0,Ertuğrul Gazi İlköğretim Okulu,252.0
+CELL_00957,2,Cebeci,Çankaya,42.47,46.28,0.274,0.049,162.14,45.66,4254.8,1033.1,660.2,Ertuğrul Gazi İlköğretim Okulu,275.9
+CELL_00958,2,Cebeci,Çankaya,42.07,45.92,0.193,0.086,215.17,60.59,4095.7,1420.9,0.0,Ertuğrul Gazi İlköğretim Okulu,329.8
+CELL_00959,2,Cebeci,Çankaya,41.58,45.52,0.196,0.086,215.95,60.82,4180.9,888.9,0.0,Ertuğrul Gazi İlköğretim Okulu,401.9
+CELL_00960,2,Cebeci,Çankaya,42.41,46.27,0.224,0.014,197.44,55.6,2399.8,1425.9,0.0,Demirlibahçe İlkokulu,352.5
+CELL_00961,2,Cebeci,Çankaya,42.85,46.54,0.192,0.043,158.78,44.71,2661.2,3499.7,0.0,Demirlibahçe İlkokulu,262.1
+CELL_00962,2,Cebeci,Çankaya,42.2,45.91,0.207,0.062,199.88,56.28,3114.5,2773.5,0.0,Demirlibahçe İlkokulu,182.2
+CELL_00963,2,Cebeci,Çankaya,42.65,46.52,0.236,0.014,238.97,67.3,1480.2,236.5,0.0,Demirlibahçe İlkokulu,133.4
+CELL_00964,2,Cebeci,Çankaya,42.77,46.78,0.169,0.035,250.02,70.4,2643.6,1266.1,0.0,Demirlibahçe İlkokulu,149.9
+CELL_00965,2,Cebeci,Çankaya,41.89,46.05,0.109,0.072,250.0,70.4,4253.7,579.2,0.0,Demirlibahçe İlkokulu,217.3
+CELL_00966,2,Cebeci,Çankaya,41.88,46.04,0.199,0.041,217.05,61.16,2908.8,272.6,0.0,Ankara Eğitim Ve Araştırma Hastanesi,274.0
+CELL_00967,2,Cebeci,Çankaya,42.19,46.0,0.289,-0.055,148.65,41.91,740.1,3201.6,790.3,Ankara Eğitim Ve Araştırma Hastanesi,321.6
+CELL_00968,2,Cebeci,Çankaya,42.53,46.34,0.218,-0.042,131.31,37.01,288.3,3152.0,1397.5,Ata Ortaokulu,287.4
+CELL_00969,2,Cebeci,Çankaya,43.28,47.55,0.255,-0.024,95.49,27.47,405.6,2507.1,4103.9,Ata Ortaokulu,259.0
+CELL_00970,2,Cebeci,Çankaya,44.23,48.75,0.171,0.045,120.04,35.11,2595.5,1473.2,108.6,Ata Ortaokulu,267.6
+CELL_00981,2,Cebeci,Çankaya,42.25,46.07,0.213,0.077,221.15,62.27,3777.2,1345.9,0.0,Ertuğrul Gazi İlköğretim Okulu,152.4
+CELL_00982,2,Cebeci,Çankaya,42.48,46.33,0.206,0.085,219.07,61.69,3720.9,1605.5,0.0,Ertuğrul Gazi İlköğretim Okulu,189.3
+CELL_00983,2,Cebeci,Çankaya,42.0,45.93,0.218,0.081,214.03,60.27,3872.1,1583.6,0.0,Ertuğrul Gazi İlköğretim Okulu,261.7
+CELL_00984,2,Cebeci,Çankaya,41.92,45.87,0.226,0.051,212.91,59.96,3456.4,1675.7,199.5,Ertuğrul Gazi İlköğretim Okulu,348.2
+CELL_00985,2,Cebeci,Çankaya,42.38,46.08,0.196,0.067,183.73,51.73,1611.2,76.0,376.7,Demirlibahçe İlkokulu,328.8
+CELL_00986,2,Cebeci,Çankaya,42.93,46.47,0.215,0.038,151.18,42.57,2416.3,2753.8,0.0,Demirlibahçe İlkokulu,229.2
+CELL_00987,2,Cebeci,Çankaya,42.67,46.37,0.186,0.077,249.51,70.26,3330.5,1532.1,0.0,Demirlibahçe İlkokulu,130.7
+CELL_00988,2,Cebeci,Çankaya,42.29,46.18,0.201,0.073,275.17,77.49,1975.0,1789.4,0.0,Demirlibahçe İlkokulu,40.9
+CELL_00989,2,Cebeci,Çankaya,42.36,46.32,0.188,0.051,261.73,73.71,2206.5,624.1,0.0,Demirlibahçe İlkokulu,79.7
+CELL_00990,2,Cebeci,Çankaya,42.69,46.69,0.216,0.056,270.25,76.11,2624.9,958.9,0.0,Demirlibahçe İlkokulu,176.3
+CELL_00991,2,Cebeci,Çankaya,42.99,46.99,0.181,0.102,260.6,73.39,3877.3,1358.9,0.0,Demirlibahçe İlkokulu,275.5
+CELL_00992,2,Cebeci,Çankaya,42.63,46.65,0.203,0.064,223.02,62.8,3173.1,1642.4,0.0,Ata Ortaokulu,277.1
+CELL_00993,2,Cebeci,Çankaya,42.26,46.22,0.186,0.027,213.02,59.98,1565.5,2716.7,69.8,Ata Ortaokulu,202.9
+CELL_00994,2,Cebeci,Çankaya,42.54,46.61,0.193,0.008,181.21,51.04,1235.8,1010.9,0.0,Ata Ortaokulu,160.1
+CELL_00995,2,Cebeci,Çankaya,42.51,46.63,0.161,0.048,145.96,41.84,1825.1,2691.3,705.8,Ata Ortaokulu,173.7
+CELL_01006,2,Cebeci,Çankaya,41.82,45.44,0.229,0.088,215.62,60.72,3570.2,1012.0,0.0,Ertuğrul Gazi İlköğretim Okulu,53.6
+CELL_01007,2,Cebeci,Çankaya,42.44,46.21,0.218,0.09,215.42,60.66,3916.5,1187.1,0.0,Ertuğrul Gazi İlköğretim Okulu,124.4
+CELL_01008,2,Cebeci,Çankaya,41.71,45.49,0.246,0.068,212.63,59.88,3799.7,897.6,229.1,Ertuğrul Gazi İlköğretim Okulu,219.4
+CELL_01009,2,Cebeci,Çankaya,41.41,45.17,0.255,0.048,209.54,59.0,3478.1,2027.5,6.1,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,301.3
+CELL_01010,2,Cebeci,Çankaya,41.19,44.78,0.305,0.025,189.65,53.41,3413.4,722.9,545.5,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,240.5
+CELL_01011,2,Cebeci,Çankaya,41.67,45.28,0.296,0.038,158.75,44.71,2848.6,1930.4,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,212.1
+CELL_01012,2,Cebeci,Çankaya,41.93,45.69,0.259,0.03,217.8,61.33,2286.6,1646.0,0.0,Demirlibahçe İlkokulu,144.4
+CELL_01013,2,Cebeci,Çankaya,41.89,45.8,0.234,0.067,268.56,75.63,3189.2,1048.8,0.0,Demirlibahçe İlkokulu,73.9
+CELL_01014,2,Cebeci,Çankaya,42.12,46.07,0.224,0.087,276.33,77.82,3413.9,1412.8,0.0,Demirlibahçe İlkokulu,100.7
+CELL_01015,2,Cebeci,Çankaya,42.77,46.8,0.193,0.071,274.61,77.33,3706.3,852.7,0.0,Demirlibahçe İlkokulu,186.8
+CELL_01016,2,Cebeci,Çankaya,42.83,46.91,0.194,0.064,257.43,72.5,2408.2,379.6,0.0,Demirlibahçe İlkokulu,282.3
+CELL_01017,2,Cebeci,Çankaya,42.5,46.64,0.169,0.066,253.44,71.37,3032.3,1036.8,0.0,Ata Ortaokulu,235.1
+CELL_01018,2,Cebeci,Çankaya,42.25,46.42,0.179,0.082,231.61,65.22,4251.1,935.8,0.0,Ata Ortaokulu,140.2
+CELL_01019,2,Cebeci,Çankaya,41.97,46.16,0.234,0.004,167.81,47.25,1512.5,2492.9,0.0,Ata Ortaokulu,64.1
+CELL_01020,2,Cebeci,Çankaya,41.94,45.92,0.155,0.015,159.03,44.81,1243.2,1291.2,0.0,Ata Ortaokulu,93.0
+CELL_01031,2,Cebeci,Çankaya,41.16,44.63,0.328,-0.022,160.77,45.27,750.0,2217.7,5414.3,Ertuğrul Gazi İlköğretim Okulu,49.4
+CELL_01032,2,Cebeci,Çankaya,41.9,45.59,0.2,0.092,191.96,54.06,4086.4,1196.7,0.0,Ertuğrul Gazi İlköğretim Okulu,122.6
+CELL_01033,2,Cebeci,Çankaya,41.42,45.19,0.26,0.047,185.02,52.1,1891.2,2991.7,1100.7,Ertuğrul Gazi İlköğretim Okulu,218.4
+CELL_01034,2,Cebeci,Çankaya,40.84,44.59,0.282,0.059,188.27,53.01,3901.4,1459.0,182.1,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,241.9
+CELL_01035,2,Cebeci,Çankaya,40.13,43.8,0.388,-0.04,165.69,46.66,2605.1,1995.3,769.3,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,159.9
+CELL_01036,2,Cebeci,Çankaya,40.3,43.93,0.348,-0.003,139.79,39.37,1797.1,1763.5,2936.3,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,112.7
+CELL_01037,2,Cebeci,Çankaya,41.47,45.09,0.216,0.08,145.28,40.91,4866.1,705.5,0.0,Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi,105.4
+CELL_01038,2,Cebeci,Çankaya,41.71,45.46,0.237,0.021,232.01,65.34,2444.4,2728.4,0.0,Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi,10.0
+CELL_01039,2,Cebeci,Çankaya,41.77,45.68,0.241,0.066,273.06,76.89,3541.7,953.5,0.0,Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi,95.7
+CELL_01040,2,Cebeci,Çankaya,42.29,46.25,0.203,0.071,275.05,77.46,2612.2,2021.4,0.0,Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi,195.7
+CELL_01041,2,Cebeci,Çankaya,42.39,46.4,0.189,0.09,269.91,76.0,3740.3,1212.0,0.0,Ankara Üniversitesi Tıp Fakültesi Kalp Merkezi,295.8
+CELL_01042,2,Cebeci,Çankaya,42.04,46.03,0.199,0.055,257.96,72.64,2611.0,1121.0,0.0,Ata Ortaokulu,231.7
+CELL_01043,2,Cebeci,Çankaya,41.77,45.84,0.213,0.035,218.76,61.61,2306.0,533.1,0.0,Ata Ortaokulu,134.4
+CELL_01044,2,Cebeci,Çankaya,41.64,45.81,0.248,0.015,163.67,46.09,2167.0,1354.3,0.0,Ata Ortaokulu,50.1
+CELL_01045,2,Cebeci,Çankaya,42.3,46.39,0.196,0.011,146.95,41.38,1645.8,2532.4,0.0,Ata Ortaokulu,83.9
+CELL_01056,2,Cebeci,Çankaya,42.01,45.56,0.286,-0.01,192.94,54.34,2326.6,2255.9,2195.4,Ertuğrul Gazi İlköğretim Okulu,148.0
+CELL_01057,2,Cebeci,Çankaya,41.95,45.56,0.255,0.019,148.69,41.87,904.6,3446.9,1751.8,Ertuğrul Gazi İlköğretim Okulu,185.8
+CELL_01058,2,Cebeci,Çankaya,41.66,45.33,0.322,-0.024,152.74,43.01,2189.1,2954.4,0.0,Ertuğrul Gazi İlköğretim Okulu,259.2
+CELL_01059,2,Cebeci,Çankaya,41.21,44.96,0.336,0.018,140.98,39.7,1871.0,1314.5,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,214.9
+CELL_01060,2,Cebeci,Çankaya,40.09,43.85,0.33,0.008,120.58,33.96,2694.4,2007.1,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,115.0
+CELL_01061,2,Cebeci,Çankaya,39.04,42.76,0.48,-0.124,99.46,28.0,1284.2,969.3,3593.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,18.6
+CELL_01062,2,Cebeci,Çankaya,40.78,44.45,0.36,-0.005,112.22,31.61,2170.0,889.1,4317.4,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,86.9
+CELL_01063,2,Cebeci,Çankaya,41.82,45.55,0.218,0.064,215.38,60.65,2821.6,2153.2,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,64.0
+CELL_01064,2,Cebeci,Çankaya,41.96,45.72,0.234,0.067,272.73,76.81,3500.7,1638.8,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,100.1
+CELL_01065,2,Cebeci,Çankaya,42.37,46.17,0.206,0.075,271.43,76.44,3386.3,1378.2,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,189.8
+CELL_01066,2,Cebeci,Çankaya,42.41,46.26,0.181,0.101,266.2,74.97,4118.7,966.6,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,286.5
+CELL_01067,2,Cebeci,Çankaya,41.91,45.75,0.181,0.096,259.17,72.98,3601.7,1218.3,0.0,Ata Ortaokulu,268.3
+CELL_01068,2,Cebeci,Çankaya,41.25,45.26,0.163,0.071,234.94,66.16,2476.6,1214.6,0.0,Ata Ortaokulu,190.7
+CELL_01069,2,Cebeci,Çankaya,41.84,45.92,0.159,0.09,197.74,55.69,2642.9,1881.8,0.0,Ata Ortaokulu,144.3
+CELL_01070,2,Cebeci,Çankaya,43.5,47.5,0.149,0.073,168.38,47.42,3050.3,2474.9,0.0,Ata Ortaokulu,159.2
+CELL_01081,2,Cebeci,Çankaya,42.76,46.52,0.216,0.073,246.16,69.32,3514.6,993.6,1043.7,Ertuğrul Gazi İlköğretim Okulu,247.6
+CELL_01082,2,Cebeci,Çankaya,42.07,45.85,0.215,0.081,255.79,72.03,4239.4,1321.0,333.9,29 Ekim Ortaokulu,268.0
+CELL_01083,2,Cebeci,Çankaya,42.46,46.27,0.189,0.067,196.54,55.34,2473.4,2846.8,0.0,29 Ekim Ortaokulu,252.1
+CELL_01084,2,Cebeci,Çankaya,42.16,45.85,0.257,0.002,146.81,41.34,2869.6,1904.4,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,231.8
+CELL_01085,2,Cebeci,Çankaya,40.94,44.61,0.289,0.05,116.96,32.94,3325.6,1580.0,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,144.1
+CELL_01086,2,Cebeci,Çankaya,38.9,42.82,0.256,0.074,109.42,30.81,3558.7,868.9,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,88.9
+CELL_01087,2,Cebeci,Çankaya,40.77,44.69,0.245,0.06,145.71,41.03,3520.3,627.3,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,122.9
+CELL_01088,2,Cebeci,Çankaya,41.89,45.66,0.23,0.076,229.12,64.52,2746.2,2120.5,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,44.3
+CELL_01089,2,Cebeci,Çankaya,42.14,45.94,0.214,0.076,276.41,77.84,4026.7,1516.3,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,88.8
+CELL_01090,2,Cebeci,Çankaya,42.68,46.48,0.204,0.08,270.26,76.11,3574.0,652.0,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,184.1
+CELL_01091,2,Cebeci,Çankaya,42.56,46.38,0.186,0.12,262.45,73.9,3895.7,1160.9,0.0,Şafaktepe Aile Sağlığı Merkezi,281.1
+CELL_01092,2,Cebeci,Çankaya,41.91,45.79,0.162,0.119,245.75,69.21,4076.9,903.9,0.0,Şafaktepe Aile Sağlığı Merkezi,273.2
+CELL_01093,2,Cebeci,Çankaya,41.44,45.34,0.143,0.112,236.19,66.51,4118.4,1122.7,0.0,Ata Ortaokulu,273.1
+CELL_01094,2,Cebeci,Çankaya,42.64,46.5,0.128,0.089,191.45,53.92,2404.0,1107.6,0.0,Ata Ortaokulu,243.0
+CELL_01095,2,Cebeci,Çankaya,44.84,48.65,0.137,0.054,126.94,35.74,943.3,2614.4,0.0,Ata Ortaokulu,252.1
+CELL_01106,2,Cebeci,Çankaya,42.41,46.25,0.25,0.059,291.75,82.15,3441.2,1167.7,32.5,Abidinpaşa İlköğretim Okulu,182.1
+CELL_01107,2,Cebeci,Çankaya,42.47,46.21,0.247,0.067,284.62,80.15,3954.3,964.9,0.0,29 Ekim Ortaokulu,177.5
+CELL_01108,2,Cebeci,Çankaya,42.85,46.66,0.218,0.073,251.97,70.96,3715.5,1509.1,0.0,29 Ekim Ortaokulu,152.4
+CELL_01109,2,Cebeci,Çankaya,42.32,46.01,0.254,0.013,175.62,49.45,1976.4,2735.4,0.0,29 Ekim Ortaokulu,187.2
+CELL_01110,2,Cebeci,Çankaya,41.26,44.93,0.342,0.002,140.98,39.7,2696.8,818.3,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,219.6
+CELL_01111,2,Cebeci,Çankaya,39.69,43.34,0.246,0.086,133.1,37.48,4596.9,703.3,0.0,Ankara Üniversitesi Tıp Fakültesi Cebeci Hastanesi,188.1
+CELL_01112,2,Cebeci,Çankaya,41.18,45.01,0.265,0.015,163.78,46.12,2852.4,238.6,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,184.1
+CELL_01113,2,Cebeci,Çankaya,42.72,46.45,0.276,0.023,232.5,65.48,2653.9,1964.1,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,140.5
+CELL_01114,2,Cebeci,Çankaya,42.95,46.68,0.198,0.11,277.15,78.05,4092.3,1028.6,0.0,Görme Araştırmaları ve Az Görme Rehabilitasyon Birimi,160.2
+CELL_01115,2,Cebeci,Çankaya,42.82,46.49,0.2,0.084,270.27,76.11,3186.2,1380.5,0.0,Şafaktepe İlkokulu,218.0
+CELL_01116,2,Cebeci,Çankaya,42.96,46.61,0.203,0.08,264.56,74.5,3186.8,1298.4,0.0,Şafaktepe İlkokulu,185.9
+CELL_01117,2,Cebeci,Çankaya,42.52,46.44,0.179,0.107,248.54,69.99,3177.5,1951.8,0.0,Şafaktepe Aile Sağlığı Merkezi,174.3
+CELL_01118,2,Cebeci,Çankaya,41.67,45.78,0.161,0.114,227.08,63.95,4044.0,753.9,0.0,Şafaktepe Aile Sağlığı Merkezi,214.7
+CELL_01119,2,Cebeci,Çankaya,42.48,46.5,0.163,0.076,181.07,50.99,3829.3,1087.7,0.0,Şafaktepe Aile Sağlığı Merkezi,286.1
+CELL_01120,2,Cebeci,Çankaya,43.93,47.82,0.143,0.021,108.5,30.56,41.6,2264.1,79.7,Ata Ortaokulu,348.9
+CELL_01381,3,Yenibatı,Yenimahalle,41.79,46.33,0.224,-0.039,16.13,4.59,0.0,1828.1,2328.7,Prof. Dr. Mehmet Sağlam Ortaokulu,334.2
+CELL_01382,3,Yenibatı,Yenimahalle,40.83,45.16,0.331,-0.061,2.8,0.79,198.7,1064.8,2524.0,Prof. Dr. Mehmet Sağlam Ortaokulu,244.4
+CELL_01383,3,Yenibatı,Yenimahalle,40.8,44.7,0.338,-0.073,12.25,3.49,226.5,1039.4,0.7,Prof. Dr. Mehmet Sağlam Ortaokulu,166.9
+CELL_01384,3,Yenibatı,Yenimahalle,42.37,45.95,0.329,-0.078,47.92,13.64,1394.3,2079.6,0.0,Prof. Dr. Mehmet Sağlam Ortaokulu,126.8
+CELL_01385,3,Yenibatı,Yenimahalle,43.07,46.76,0.234,-0.018,61.51,17.52,1132.6,2922.5,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,87.2
+CELL_01386,3,Yenibatı,Yenimahalle,42.66,46.72,0.258,-0.006,34.09,9.71,2462.4,1548.5,739.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,38.8
+CELL_01387,3,Yenibatı,Yenimahalle,41.4,44.79,0.513,-0.188,9.58,2.73,355.8,1379.9,8264.3,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,124.4
+CELL_01388,3,Yenibatı,Yenimahalle,41.67,44.94,0.419,-0.155,18.72,5.32,1618.0,2886.7,5495.3,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,222.5
+CELL_01389,3,Yenibatı,Yenimahalle,42.2,46.03,0.277,-0.035,55.34,15.76,296.9,2560.8,1163.9,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,321.9
+CELL_01390,3,Yenibatı,Yenimahalle,41.46,45.41,0.311,-0.018,127.92,36.42,0.0,1291.8,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,421.7
+CELL_01391,3,Yenibatı,Yenimahalle,41.62,45.76,0.367,-0.036,121.28,34.53,2102.1,616.7,0.0,Kardelen Ortaokulu,484.6
+CELL_01392,3,Yenibatı,Yenimahalle,42.41,46.41,0.334,-0.049,108.71,30.95,0.0,1796.3,147.2,Kardelen Ortaokulu,403.2
+CELL_01393,3,Yenibatı,Yenimahalle,43.84,47.67,0.287,-0.027,109.71,31.23,0.0,2424.1,177.1,Kardelen Ortaokulu,332.2
+CELL_01394,3,Yenibatı,Yenimahalle,43.92,48.04,0.261,0.018,137.29,39.09,0.0,1423.5,0.0,Kardelen Ortaokulu,279.6
+CELL_01395,3,Yenibatı,Yenimahalle,43.56,47.79,0.211,0.033,148.74,42.35,0.0,1511.3,0.0,Kardelen Ortaokulu,257.1
+CELL_01406,3,Yenibatı,Yenimahalle,42.76,47.55,0.216,-0.002,35.03,9.97,0.0,1199.3,2722.1,Prof. Dr. Mehmet Sağlam Ortaokulu,383.2
+CELL_01407,3,Yenibatı,Yenimahalle,40.48,44.92,0.378,-0.068,5.86,1.67,0.0,570.1,0.0,Prof. Dr. Mehmet Sağlam Ortaokulu,308.1
+CELL_01408,3,Yenibatı,Yenimahalle,39.06,42.95,0.457,-0.108,14.01,3.99,0.0,712.0,0.0,Prof. Dr. Mehmet Sağlam Ortaokulu,251.2
+CELL_01409,3,Yenibatı,Yenimahalle,39.1,42.5,0.442,-0.121,60.76,17.3,0.0,969.7,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,224.6
+CELL_01410,3,Yenibatı,Yenimahalle,40.47,43.68,0.437,-0.12,92.41,26.31,0.8,1023.7,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,155.7
+CELL_01411,3,Yenibatı,Yenimahalle,41.99,45.66,0.366,-0.1,62.76,17.87,0.0,4164.1,1644.4,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,134.7
+CELL_01412,3,Yenibatı,Yenimahalle,41.74,45.6,0.422,-0.151,59.72,17.01,0.0,2921.8,5720.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,179.2
+CELL_01413,3,Yenibatı,Yenimahalle,41.33,45.1,0.308,-0.09,80.12,22.81,572.7,4481.6,4945.7,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,257.2
+CELL_01414,3,Yenibatı,Yenimahalle,41.02,45.09,0.28,-0.064,72.39,20.61,185.3,4440.4,2505.1,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,346.8
+CELL_01415,3,Yenibatı,Yenimahalle,39.99,43.98,0.376,-0.097,88.39,25.17,129.2,1918.7,4086.6,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,440.9
+CELL_01416,3,Yenibatı,Yenimahalle,40.46,44.3,0.419,-0.111,94.84,27.01,388.3,2447.2,3190.3,Kardelen Ortaokulu,439.9
+CELL_01417,3,Yenibatı,Yenimahalle,41.6,45.53,0.383,-0.078,93.07,26.5,1672.9,893.0,881.7,Kardelen Ortaokulu,348.2
+CELL_01418,3,Yenibatı,Yenimahalle,43.49,47.55,0.286,-0.039,103.6,29.5,0.0,3261.2,0.0,Kardelen Ortaokulu,262.7
+CELL_01419,3,Yenibatı,Yenimahalle,44.54,48.98,0.233,0.027,135.07,38.46,0.0,1328.7,0.0,Kardelen Ortaokulu,192.0
+CELL_01420,3,Yenibatı,Yenimahalle,44.52,49.1,0.237,0.007,144.35,41.1,0.0,1835.3,0.0,Kardelen Ortaokulu,157.4
+CELL_01431,3,Yenibatı,Yenimahalle,43.49,48.66,0.196,-0.006,33.05,9.4,0.0,1437.9,1510.2,Prof. Dr. Mehmet Sağlam Ortaokulu,449.4
+CELL_01432,3,Yenibatı,Yenimahalle,40.91,45.64,0.39,-0.099,7.52,2.14,0.0,426.2,0.0,Prof. Dr. Mehmet Sağlam Ortaokulu,387.4
+CELL_01433,3,Yenibatı,Yenimahalle,39.5,43.91,0.385,-0.096,13.46,3.83,0.0,1688.1,0.0,Prof. Dr. Mehmet Sağlam Ortaokulu,343.8
+CELL_01434,3,Yenibatı,Yenimahalle,39.46,43.16,0.362,-0.087,31.68,9.02,0.0,1834.2,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,294.9
+CELL_01435,3,Yenibatı,Yenimahalle,40.64,43.9,0.274,-0.041,70.43,20.05,0.0,2652.5,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,246.6
+CELL_01436,3,Yenibatı,Yenimahalle,42.56,46.42,0.16,0.016,76.43,21.76,735.9,4350.1,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,233.8
+CELL_01437,3,Yenibatı,Yenimahalle,43.31,47.79,0.164,0.007,80.84,23.02,385.5,6586.6,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,262.0
+CELL_01438,3,Yenibatı,Yenimahalle,41.84,46.03,0.189,-0.046,102.4,29.16,1848.8,4073.2,69.6,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,320.4
+CELL_01439,3,Yenibatı,Yenimahalle,41.38,45.41,0.237,-0.072,111.39,31.72,991.8,4190.0,1014.8,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,396.0
+CELL_01440,3,Yenibatı,Yenimahalle,41.66,45.9,0.249,-0.042,134.15,38.19,3149.7,248.0,1355.8,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,480.6
+CELL_01441,3,Yenibatı,Yenimahalle,41.54,45.67,0.242,-0.058,115.95,33.02,2322.0,740.2,311.8,Kardelen Ortaokulu,414.9
+CELL_01442,3,Yenibatı,Yenimahalle,42.2,46.31,0.321,-0.066,101.62,28.94,331.3,3695.6,2515.0,Kardelen Ortaokulu,316.0
+CELL_01443,3,Yenibatı,Yenimahalle,43.41,47.63,0.303,-0.013,107.73,30.67,0.0,972.0,1415.4,Kardelen Ortaokulu,218.2
+CELL_01444,3,Yenibatı,Yenimahalle,44.12,48.44,0.258,-0.022,109.12,31.07,0.0,2826.0,0.0,Kardelen Ortaokulu,124.4
+CELL_01445,3,Yenibatı,Yenimahalle,44.06,48.51,0.205,0.034,99.44,28.31,1789.7,1138.8,0.0,Kardelen Ortaokulu,58.2
+CELL_01456,3,Yenibatı,Yenimahalle,43.52,48.63,0.224,-0.013,25.53,7.27,0.0,1411.9,0.0,İlk Umut Tıp Merkezi,369.8
+CELL_01457,3,Yenibatı,Yenimahalle,41.16,46.29,0.319,-0.065,11.95,3.41,0.0,1834.4,0.0,İlk Umut Tıp Merkezi,317.0
+CELL_01458,3,Yenibatı,Yenimahalle,40.59,45.33,0.348,-0.07,29.72,8.46,0.0,1895.2,47.1,İlk Umut Tıp Merkezi,290.4
+CELL_01459,3,Yenibatı,Yenimahalle,41.67,45.75,0.231,-0.018,54.5,15.52,2037.7,1010.7,1527.8,İlk Umut Tıp Merkezi,297.1
+CELL_01460,3,Yenibatı,Yenimahalle,41.94,45.89,0.221,-0.031,84.32,24.01,2043.4,1452.2,1309.7,İlk Umut Tıp Merkezi,335.0
+CELL_01461,3,Yenibatı,Yenimahalle,42.99,47.33,0.14,0.069,87.61,24.95,3832.6,1632.0,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,333.4
+CELL_01462,3,Yenibatı,Yenimahalle,44.56,49.31,0.115,0.053,76.2,21.7,1772.1,4880.1,0.0,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,353.7
+CELL_01463,3,Yenibatı,Yenimahalle,43.39,47.65,0.119,0.005,115.92,33.0,4703.3,990.9,761.3,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,398.9
+CELL_01464,3,Yenibatı,Yenimahalle,42.99,46.91,0.151,-0.004,115.66,32.93,1572.1,3767.5,1097.4,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,461.8
+CELL_01465,3,Yenibatı,Yenimahalle,43.72,48.05,0.193,0.059,118.9,33.85,7749.3,1742.7,65.5,Kardelen Ortaokulu,512.9
+CELL_01466,3,Yenibatı,Yenimahalle,42.72,46.69,0.271,-0.034,123.54,35.17,1726.7,3602.3,2348.8,Kardelen Ortaokulu,413.1
+CELL_01467,3,Yenibatı,Yenimahalle,42.95,47.2,0.278,0.01,144.79,41.22,3527.3,817.8,460.5,Kardelen Ortaokulu,313.6
+CELL_01468,3,Yenibatı,Yenimahalle,43.31,47.63,0.292,-0.018,125.72,35.8,2363.6,2159.2,1195.9,Kardelen Ortaokulu,214.8
+CELL_01469,3,Yenibatı,Yenimahalle,43.22,47.27,0.338,-0.083,100.54,28.63,1758.0,3035.7,2786.4,Kardelen Ortaokulu,118.2
+CELL_01470,3,Yenibatı,Yenimahalle,42.95,46.82,0.245,-0.031,74.66,21.26,905.6,2663.5,1815.1,Kardelen Ortaokulu,43.7
+CELL_01481,3,Yenibatı,Yenimahalle,43.28,48.18,0.204,-0.005,30.86,8.79,0.0,542.4,0.0,İlk Umut Tıp Merkezi,298.4
+CELL_01482,3,Yenibatı,Yenimahalle,41.09,45.89,0.363,-0.087,16.18,4.61,0.0,1306.0,0.0,İlk Umut Tıp Merkezi,229.8
+CELL_01483,3,Yenibatı,Yenimahalle,41.31,45.7,0.324,-0.063,39.39,11.22,342.0,1822.9,1882.7,İlk Umut Tıp Merkezi,191.5
+CELL_01484,3,Yenibatı,Yenimahalle,42.99,47.31,0.21,-0.004,60.65,17.27,2764.8,0.4,702.8,İlk Umut Tıp Merkezi,201.4
+CELL_01485,3,Yenibatı,Yenimahalle,42.84,47.28,0.295,-0.067,105.11,29.93,1340.2,62.6,4007.4,İlk Umut Tıp Merkezi,254.1
+CELL_01486,3,Yenibatı,Yenimahalle,43.5,47.87,0.161,0.049,122.23,34.8,2801.2,2291.0,0.0,İlk Umut Tıp Merkezi,329.6
+CELL_01487,3,Yenibatı,Yenimahalle,44.45,48.96,0.087,0.08,109.0,31.03,3863.9,3571.7,0.0,İlk Umut Tıp Merkezi,415.6
+CELL_01488,3,Yenibatı,Yenimahalle,43.35,47.86,0.132,0.01,134.72,38.36,3078.4,1794.8,962.1,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,485.3
+CELL_01489,3,Yenibatı,Yenimahalle,42.73,46.89,0.187,-0.036,97.54,27.77,1521.0,4010.7,1164.7,Batıkent Şehit Demet Sezen Kız Anadolu İmam Hatip Lisesi,538.2
+CELL_01490,3,Yenibatı,Yenimahalle,42.79,46.92,0.297,-0.092,106.62,30.36,87.1,3714.6,3896.2,Kardelen Ortaokulu,530.5
+CELL_01491,3,Yenibatı,Yenimahalle,42.6,46.63,0.323,-0.019,138.95,39.56,3400.7,165.5,2551.1,Kardelen Ortaokulu,434.8
+CELL_01492,3,Yenibatı,Yenimahalle,43.48,47.93,0.269,0.009,122.36,34.83,1979.2,1063.3,28.1,Kardelen Ortaokulu,341.7
+CELL_01493,3,Yenibatı,Yenimahalle,44.38,48.72,0.231,0.035,107.07,30.49,788.3,2452.4,1120.9,Kardelen Ortaokulu,254.1
+CELL_01494,3,Yenibatı,Yenimahalle,43.35,47.53,0.265,0.037,111.42,31.72,4037.8,2478.8,658.3,Kardelen Ortaokulu,180.0
+CELL_01495,3,Yenibatı,Yenimahalle,42.93,46.72,0.338,-0.076,88.91,25.31,2323.5,3712.0,1821.8,Kardelen Ortaokulu,142.6
+CELL_01506,3,Yenibatı,Yenimahalle,42.91,47.89,0.18,0.029,61.23,17.43,1356.9,2016.5,0.0,İlk Umut Tıp Merkezi,247.6
+CELL_01507,3,Yenibatı,Yenimahalle,41.41,46.04,0.317,-0.055,35.61,10.14,0.0,2093.7,0.0,İlk Umut Tıp Merkezi,158.3
+CELL_01508,3,Yenibatı,Yenimahalle,42.21,46.4,0.293,-0.067,44.6,12.69,2943.3,1377.9,0.0,İlk Umut Tıp Merkezi,94.3
+CELL_01509,3,Yenibatı,Yenimahalle,44.43,48.87,0.229,0.026,57.34,16.32,150.6,0.0,0.0,İlk Umut Tıp Merkezi,113.2
+CELL_01510,3,Yenibatı,Yenimahalle,43.51,48.06,0.267,-0.065,95.71,27.24,987.4,0.0,3168.1,İlk Umut Tıp Merkezi,191.8
+CELL_01511,3,Yenibatı,Yenimahalle,43.23,47.65,0.145,-0.025,160.21,45.61,3624.0,1618.8,0.0,İlk Umut Tıp Merkezi,284.4
+CELL_01512,3,Yenibatı,Yenimahalle,43.46,47.98,0.081,0.023,141.92,40.4,2947.5,4736.9,0.0,İlk Umut Tıp Merkezi,380.8
+CELL_01513,3,Yenibatı,Yenimahalle,42.52,46.94,0.136,0.013,120.47,34.3,5704.2,2124.9,857.6,Batıkent 2 No'lu Aile Sağlığı Merkezi,450.7
+CELL_01514,3,Yenibatı,Yenimahalle,41.83,45.88,0.291,-0.087,68.39,19.48,0.0,5444.8,2554.1,Batıkent 2 No'lu Aile Sağlığı Merkezi,500.8
+CELL_01515,3,Yenibatı,Yenimahalle,42.07,46.19,0.452,-0.153,103.06,29.35,555.4,1266.4,7560.9,Refika Aksoy İlkokulu,495.0
+CELL_01516,3,Yenibatı,Yenimahalle,43.52,47.75,0.235,0.043,154.92,44.1,3928.9,1309.3,0.0,Refika Aksoy İlkokulu,445.6
+CELL_01517,3,Yenibatı,Yenimahalle,44.53,49.21,0.243,0.01,129.11,36.76,2331.1,2095.1,0.0,Kardelen Ortaokulu,393.9
+CELL_01518,3,Yenibatı,Yenimahalle,45.1,49.71,0.224,0.024,106.04,30.19,1043.8,2448.5,378.4,Kardelen Ortaokulu,320.8
+CELL_01519,3,Yenibatı,Yenimahalle,44.13,48.51,0.24,0.047,111.77,31.82,1524.3,1750.9,0.0,Kardelen Ortaokulu,266.0
+CELL_01520,3,Yenibatı,Yenimahalle,43.12,47.12,0.27,-0.003,109.33,31.13,2847.1,2864.1,443.0,Kardelen Ortaokulu,242.3
+CELL_01531,3,Yenibatı,Yenimahalle,43.79,49.33,0.147,0.087,77.7,22.12,2225.3,836.0,0.0,İlk Umut Tıp Merkezi,231.2
+CELL_01532,3,Yenibatı,Yenimahalle,43.12,48.17,0.218,0.023,49.5,14.1,252.5,3281.6,0.0,İlk Umut Tıp Merkezi,131.2
+CELL_01533,3,Yenibatı,Yenimahalle,44.11,48.6,0.197,-0.006,46.03,13.1,1971.5,5218.8,0.0,İlk Umut Tıp Merkezi,32.3
+CELL_01534,3,Yenibatı,Yenimahalle,45.41,49.94,0.194,0.026,58.71,16.71,2354.2,125.1,0.0,İlk Umut Tıp Merkezi,70.4
+CELL_01535,3,Yenibatı,Yenimahalle,43.81,48.1,0.307,-0.051,79.26,22.56,485.3,0.0,5666.0,İlk Umut Tıp Merkezi,170.2
+CELL_01536,3,Yenibatı,Yenimahalle,42.94,47.25,0.185,-0.031,121.02,34.45,2876.3,2019.8,130.6,İlk Umut Tıp Merkezi,270.2
+CELL_01537,3,Yenibatı,Yenimahalle,42.71,46.94,0.183,-0.048,92.05,26.21,566.5,5447.7,505.5,Batıkent 2 No'lu Aile Sağlığı Merkezi,322.1
+CELL_01538,3,Yenibatı,Yenimahalle,41.62,45.71,0.297,-0.1,68.24,19.43,130.9,4464.7,4970.1,Batıkent 2 No'lu Aile Sağlığı Merkezi,362.4
+CELL_01539,3,Yenibatı,Yenimahalle,40.95,45.06,0.411,-0.161,53.38,15.19,789.0,2772.5,6438.5,Batıkent 2 No'lu Aile Sağlığı Merkezi,423.1
+CELL_01540,3,Yenibatı,Yenimahalle,41.94,46.34,0.377,-0.092,116.11,33.06,1711.6,2235.9,3750.1,Refika Aksoy İlkokulu,417.0
+CELL_01541,3,Yenibatı,Yenimahalle,44.1,48.72,0.216,0.063,171.56,48.84,4764.6,887.7,0.0,Refika Aksoy İlkokulu,356.9
+CELL_01542,3,Yenibatı,Yenimahalle,45.14,49.87,0.226,0.013,161.09,45.86,2645.6,2543.1,0.0,Refika Aksoy İlkokulu,317.7
+CELL_01543,3,Yenibatı,Yenimahalle,45.53,50.09,0.236,0.025,133.95,38.14,3387.3,2246.1,0.0,Refika Aksoy İlkokulu,307.5
+CELL_01544,3,Yenibatı,Yenimahalle,44.45,48.92,0.255,0.04,114.01,32.46,1255.6,1081.5,0.0,Refika Aksoy İlkokulu,329.0
+CELL_01545,3,Yenibatı,Yenimahalle,42.8,47.0,0.314,-0.039,105.99,30.18,2636.1,3179.3,1372.8,Kardelen Ortaokulu,342.0
+CELL_01556,3,Yenibatı,Yenimahalle,44.66,51.27,0.087,0.059,23.15,6.59,0.0,1349.8,78.7,İlk Umut Tıp Merkezi,255.9
+CELL_01557,3,Yenibatı,Yenimahalle,44.33,50.06,0.127,0.045,21.77,6.2,0.0,1728.6,0.0,İlk Umut Tıp Merkezi,171.1
+CELL_01558,3,Yenibatı,Yenimahalle,44.26,48.76,0.168,0.025,28.47,8.1,0.0,4031.7,0.0,İlk Umut Tıp Merkezi,114.5
+CELL_01559,3,Yenibatı,Yenimahalle,43.72,47.76,0.236,-0.024,54.33,15.47,19.0,2571.9,0.0,İlk Umut Tıp Merkezi,130.5
+CELL_01560,3,Yenibatı,Yenimahalle,42.76,46.97,0.308,-0.074,74.67,21.26,624.3,3977.2,1256.4,İlk Umut Tıp Merkezi,202.5
+CELL_01561,3,Yenibatı,Yenimahalle,42.06,46.3,0.32,-0.06,83.59,23.8,391.6,7974.8,1492.1,Batıkent 2 No'lu Aile Sağlığı Merkezi,210.5
+CELL_01562,3,Yenibatı,Yenimahalle,40.58,44.68,0.355,-0.095,83.62,23.81,635.4,6955.5,2409.1,Batıkent 2 No'lu Aile Sağlığı Merkezi,227.7
+CELL_01563,3,Yenibatı,Yenimahalle,39.6,43.52,0.559,-0.247,51.91,14.78,0.0,1038.5,8961.5,Batıkent 2 No'lu Aile Sağlığı Merkezi,281.9
+CELL_01564,3,Yenibatı,Yenimahalle,40.38,44.26,0.542,-0.232,49.41,14.07,0.0,2615.0,7385.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,356.6
+CELL_01565,3,Yenibatı,Yenimahalle,41.53,45.77,0.306,-0.061,106.02,30.18,1120.9,2911.4,18.7,Refika Aksoy İlkokulu,350.1
+CELL_01566,3,Yenibatı,Yenimahalle,42.65,47.02,0.346,-0.072,127.06,36.18,1559.6,1368.8,0.0,Refika Aksoy İlkokulu,275.8
+CELL_01567,3,Yenibatı,Yenimahalle,44.42,49.14,0.263,-0.006,146.25,41.64,2126.4,2852.2,0.0,Refika Aksoy İlkokulu,222.7
+CELL_01568,3,Yenibatı,Yenimahalle,45.6,50.65,0.224,0.048,149.69,42.62,3280.6,2656.8,0.0,Refika Aksoy İlkokulu,208.0
+CELL_01569,3,Yenibatı,Yenimahalle,44.51,49.3,0.243,0.034,118.61,33.77,1387.0,1429.4,0.0,Refika Aksoy İlkokulu,238.7
+CELL_01570,3,Yenibatı,Yenimahalle,42.56,46.81,0.388,-0.11,94.11,26.79,1726.9,2768.3,2599.4,Refika Aksoy İlkokulu,301.2
+CELL_01581,3,Yenibatı,Yenimahalle,44.32,50.65,0.14,0.02,25.16,7.16,0.0,3746.9,0.0,İlk Umut Tıp Merkezi,312.2
+CELL_01582,3,Yenibatı,Yenimahalle,43.66,49.43,0.167,0.018,45.35,12.91,0.0,3105.4,0.0,İlk Umut Tıp Merkezi,247.5
+CELL_01583,3,Yenibatı,Yenimahalle,42.99,47.56,0.222,-0.015,55.62,15.84,122.1,3456.6,0.0,İlk Umut Tıp Merkezi,212.4
+CELL_01584,3,Yenibatı,Yenimahalle,42.29,46.37,0.277,-0.029,68.13,19.4,539.3,5417.0,396.9,İlk Umut Tıp Merkezi,221.4
+CELL_01585,3,Yenibatı,Yenimahalle,41.74,45.97,0.34,-0.059,87.4,24.89,0.0,9930.9,69.1,Batıkent 2 No'lu Aile Sağlığı Merkezi,157.6
+CELL_01586,3,Yenibatı,Yenimahalle,41.56,45.77,0.286,-0.005,129.62,36.91,2248.4,7751.6,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,111.0
+CELL_01587,3,Yenibatı,Yenimahalle,40.38,44.56,0.285,-0.001,124.74,35.52,2385.8,7614.2,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,141.0
+CELL_01588,3,Yenibatı,Yenimahalle,39.64,43.72,0.492,-0.193,71.0,20.21,224.3,2123.6,6069.6,Batıkent 2 No'lu Aile Sağlığı Merkezi,217.9
+CELL_01589,3,Yenibatı,Yenimahalle,40.85,45.12,0.526,-0.229,37.42,10.66,0.0,671.8,9328.2,Batıkent 2 No'lu Aile Sağlığı Merkezi,308.5
+CELL_01590,3,Yenibatı,Yenimahalle,41.19,45.75,0.327,-0.084,88.49,25.19,1143.6,3238.5,755.7,Refika Aksoy İlkokulu,301.9
+CELL_01591,3,Yenibatı,Yenimahalle,40.91,45.12,0.382,-0.092,120.62,34.35,536.5,1005.5,0.0,Refika Aksoy İlkokulu,211.3
+CELL_01592,3,Yenibatı,Yenimahalle,42.78,47.1,0.3,-0.021,145.94,41.56,2076.0,2410.0,0.0,Refika Aksoy İlkokulu,135.0
+CELL_01593,3,Yenibatı,Yenimahalle,45.1,49.82,0.262,0.046,148.79,42.36,4982.7,2580.8,0.0,Refika Aksoy İlkokulu,108.9
+CELL_01594,3,Yenibatı,Yenimahalle,44.69,49.42,0.275,0.021,126.48,36.01,2424.0,2392.0,0.0,Refika Aksoy İlkokulu,159.9
+CELL_01595,3,Yenibatı,Yenimahalle,42.96,47.31,0.419,-0.132,85.45,24.33,1319.2,2605.0,3656.6,Refika Aksoy İlkokulu,243.6
+CELL_01606,3,Yenibatı,Yenimahalle,43.22,48.14,0.228,0.01,99.49,28.32,2155.9,2529.7,0.0,Kent Koop İlkokulu,344.8
+CELL_01607,3,Yenibatı,Yenimahalle,42.37,47.52,0.253,0.025,121.2,34.51,2674.5,1868.5,0.0,Kent Koop İlkokulu,278.4
+CELL_01608,3,Yenibatı,Yenimahalle,42.09,46.97,0.275,0.064,124.07,35.33,3389.8,1272.0,0.0,Kent Koop İlkokulu,236.9
+CELL_01609,3,Yenibatı,Yenimahalle,42.44,47.07,0.286,0.019,82.58,23.51,905.8,3543.6,2215.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,213.1
+CELL_01610,3,Yenibatı,Yenimahalle,42.78,47.34,0.288,-0.018,81.16,23.11,84.0,4070.7,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,113.1
+CELL_01611,3,Yenibatı,Yenimahalle,42.5,46.89,0.27,-0.023,108.23,30.81,409.8,3958.6,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,16.3
+CELL_01612,3,Yenibatı,Yenimahalle,41.73,46.3,0.275,-0.0,136.36,38.82,1160.3,2280.5,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,88.4
+CELL_01613,3,Yenibatı,Yenimahalle,40.75,45.22,0.307,-0.034,88.72,25.26,1006.2,1866.8,1845.4,Batıkent 2 No'lu Aile Sağlığı Merkezi,188.2
+CELL_01614,3,Yenibatı,Yenimahalle,40.28,44.24,0.482,-0.195,41.8,11.9,0.0,1177.5,8822.5,Batıkent 2 No'lu Aile Sağlığı Merkezi,288.3
+CELL_01615,3,Yenibatı,Yenimahalle,40.7,44.84,0.353,-0.102,76.28,21.72,572.8,3224.1,713.5,Refika Aksoy İlkokulu,282.3
+CELL_01616,3,Yenibatı,Yenimahalle,40.85,45.22,0.418,-0.098,105.43,30.02,828.6,917.2,0.0,Refika Aksoy İlkokulu,182.2
+CELL_01617,3,Yenibatı,Yenimahalle,42.12,46.44,0.299,-0.056,117.47,33.44,2136.7,1257.5,0.0,Refika Aksoy İlkokulu,82.2
+CELL_01618,3,Yenibatı,Yenimahalle,44.42,48.84,0.232,0.009,121.12,34.48,2200.4,314.0,0.0,Refika Aksoy İlkokulu,19.9
+CELL_01619,3,Yenibatı,Yenimahalle,44.63,49.28,0.196,-0.004,130.61,37.19,28.5,2237.4,1928.6,Refika Aksoy İlkokulu,118.8
+CELL_01620,3,Yenibatı,Yenimahalle,43.41,47.9,0.299,-0.064,85.99,24.48,70.1,3354.4,3418.5,Refika Aksoy İlkokulu,218.8
+CELL_01631,3,Yenibatı,Yenimahalle,42.36,47.16,0.278,0.006,135.39,38.55,2257.6,1693.0,0.0,Kent Koop İlkokulu,288.0
+CELL_01632,3,Yenibatı,Yenimahalle,42.14,47.18,0.276,0.028,141.57,40.31,3107.9,1505.4,0.0,Kent Koop İlkokulu,203.7
+CELL_01633,3,Yenibatı,Yenimahalle,43.03,47.83,0.257,0.041,95.06,27.07,1506.4,2717.7,753.6,Kent Koop İlkokulu,142.0
+CELL_01634,3,Yenibatı,Yenimahalle,44.3,49.04,0.288,-0.029,74.46,21.2,66.7,2078.0,5735.8,Kent Koop İlkokulu,137.5
+CELL_01635,3,Yenibatı,Yenimahalle,44.97,49.52,0.25,-0.001,70.77,20.15,954.6,2968.6,0.0,Batıkent Lisesi,114.2
+CELL_01636,3,Yenibatı,Yenimahalle,44.69,49.48,0.27,-0.0,81.4,23.18,641.7,2326.3,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,90.1
+CELL_01637,3,Yenibatı,Yenimahalle,42.79,47.73,0.301,-0.027,94.64,26.95,365.9,2748.0,0.0,Batıkent 2 No'lu Aile Sağlığı Merkezi,125.2
+CELL_01638,3,Yenibatı,Yenimahalle,41.71,46.54,0.293,-0.006,96.2,27.39,1355.4,1999.5,56.2,Batıkent 2 No'lu Aile Sağlığı Merkezi,208.1
+CELL_01639,3,Yenibatı,Yenimahalle,41.27,45.61,0.368,-0.112,74.52,21.22,0.0,2933.8,6690.7,Batıkent 2 No'lu Aile Sağlığı Merkezi,301.6
+CELL_01640,3,Yenibatı,Yenimahalle,42.09,46.16,0.319,-0.044,122.98,35.02,1838.9,1974.8,0.0,Refika Aksoy İlkokulu,296.9
+CELL_01641,3,Yenibatı,Yenimahalle,42.89,47.22,0.314,0.011,156.54,44.57,1680.4,702.5,0.0,Refika Aksoy İlkokulu,204.0
+CELL_01642,3,Yenibatı,Yenimahalle,43.48,47.97,0.277,0.004,152.75,43.49,1697.3,1972.6,0.0,Refika Aksoy İlkokulu,123.3
+CELL_01643,3,Yenibatı,Yenimahalle,44.35,48.63,0.268,0.036,135.75,38.65,3387.7,2042.3,300.8,Refika Aksoy İlkokulu,94.0
+CELL_01644,3,Yenibatı,Yenimahalle,44.05,48.36,0.208,-0.001,114.8,32.68,0.0,2048.2,1956.2,Refika Aksoy İlkokulu,150.2
+CELL_01645,3,Yenibatı,Yenimahalle,42.92,47.37,0.322,-0.063,81.53,23.21,0.0,3528.7,3745.3,Refika Aksoy İlkokulu,237.4
+CELL_01656,3,Yenibatı,Yenimahalle,42.75,47.59,0.312,-0.021,118.29,33.68,1299.4,1614.3,0.0,Kent Koop İlkokulu,258.6
+CELL_01657,3,Yenibatı,Yenimahalle,42.69,47.57,0.306,-0.025,131.43,37.42,750.0,1596.1,0.0,Kent Koop İlkokulu,159.6
+CELL_01658,3,Yenibatı,Yenimahalle,43.93,48.76,0.211,0.007,99.99,28.47,1360.5,1417.1,0.0,Kent Koop İlkokulu,64.2
+CELL_01659,3,Yenibatı,Yenimahalle,46.04,50.93,0.191,0.034,79.07,22.51,1399.5,1680.6,0.0,Kent Koop İlkokulu,53.4
+CELL_01660,3,Yenibatı,Yenimahalle,47.02,51.76,0.167,0.037,97.65,27.8,753.0,198.5,242.5,Batıkent Lisesi,68.9
+CELL_01661,3,Yenibatı,Yenimahalle,45.78,50.41,0.202,0.039,113.1,32.2,0.0,544.2,1512.7,Batıkent Lisesi,32.9
+CELL_01662,3,Yenibatı,Yenimahalle,42.0,46.94,0.272,-0.005,116.15,33.08,0.0,1887.9,0.0,Batıkent Lisesi,132.3
+CELL_01663,3,Yenibatı,Yenimahalle,40.97,45.93,0.311,-0.042,86.98,24.77,0.0,2934.6,1840.3,Batıkent Lisesi,232.4
+CELL_01664,3,Yenibatı,Yenimahalle,42.57,47.36,0.244,0.003,78.09,22.23,2792.2,3303.1,1580.5,Batıkent Lisesi,332.5
+CELL_01665,3,Yenibatı,Yenimahalle,43.91,48.71,0.277,0.081,107.13,30.5,6235.9,1279.6,0.0,Refika Aksoy İlkokulu,341.3
+CELL_01666,3,Yenibatı,Yenimahalle,44.08,48.88,0.281,0.017,147.07,41.88,3266.5,1793.9,0.0,Refika Aksoy İlkokulu,264.6
+CELL_01667,3,Yenibatı,Yenimahalle,44.13,48.73,0.245,0.03,155.33,44.22,3594.4,2022.3,0.0,Refika Aksoy İlkokulu,208.7
+CELL_01668,3,Yenibatı,Yenimahalle,43.99,48.46,0.305,-0.008,129.11,36.76,2522.0,1405.0,4198.6,Refika Aksoy İlkokulu,192.9
+CELL_01669,3,Yenibatı,Yenimahalle,43.24,47.67,0.286,-0.002,97.57,27.78,0.0,2230.9,1051.8,Refika Aksoy İlkokulu,225.6
+CELL_01670,3,Yenibatı,Yenimahalle,42.62,47.05,0.356,-0.066,79.88,22.74,725.8,2996.9,4134.9,Yahya Çavuş İlkokulu,199.3
+CELL_01681,3,Yenibatı,Yenimahalle,42.92,47.56,0.28,0.003,126.18,35.93,1382.7,2344.1,0.0,Batı Koleji,231.3
+CELL_01682,3,Yenibatı,Yenimahalle,42.85,47.56,0.265,0.009,134.04,38.17,1805.3,2295.6,0.0,Kent Koop İlkokulu,171.2
+CELL_01683,3,Yenibatı,Yenimahalle,43.17,47.93,0.212,0.004,91.67,26.1,98.5,3168.3,0.0,Kent Koop İlkokulu,89.3
+CELL_01684,3,Yenibatı,Yenimahalle,46.23,51.44,0.208,-0.005,89.95,25.61,610.8,2470.8,309.3,Kent Koop İlkokulu,81.9
+CELL_01685,3,Yenibatı,Yenimahalle,48.25,53.8,0.184,-0.002,103.56,29.48,934.7,1.8,7011.6,Batıkent Lisesi,127.9
+CELL_01686,3,Yenibatı,Yenimahalle,45.13,50.42,0.24,0.022,134.09,38.18,1518.6,1839.4,74.1,Batıkent Lisesi,112.7
+CELL_01687,3,Yenibatı,Yenimahalle,41.96,46.98,0.256,0.0,134.04,38.17,79.7,357.1,54.6,Batıkent Lisesi,170.7
+CELL_01688,3,Yenibatı,Yenimahalle,41.4,46.26,0.349,-0.095,114.23,32.52,26.2,3598.4,3114.7,Batıkent Lisesi,256.2
+CELL_01689,3,Yenibatı,Yenimahalle,42.94,47.67,0.153,0.017,130.14,37.05,6138.6,1240.5,0.0,Batıkent Lisesi,349.5
+CELL_01690,3,Yenibatı,Yenimahalle,43.85,48.68,0.219,0.044,140.29,39.95,2148.2,1785.4,0.0,Refika Aksoy İlkokulu,405.9
+CELL_01691,3,Yenibatı,Yenimahalle,43.82,48.55,0.252,0.026,134.3,38.24,1484.6,2727.7,0.0,Refika Aksoy İlkokulu,343.9
+CELL_01692,3,Yenibatı,Yenimahalle,43.87,48.46,0.288,0.02,121.02,34.45,3019.2,2786.8,0.0,Refika Aksoy İlkokulu,303.0
+CELL_01693,3,Yenibatı,Yenimahalle,43.82,48.43,0.329,-0.017,101.31,28.85,1554.8,2321.0,3417.6,Yahya Çavuş İlkokulu,272.6
+CELL_01694,3,Yenibatı,Yenimahalle,42.9,47.4,0.275,0.01,68.02,19.36,0.0,2018.0,0.1,Yahya Çavuş İlkokulu,181.4
+CELL_01695,3,Yenibatı,Yenimahalle,42.62,47.03,0.336,-0.066,52.05,14.81,805.5,3281.5,3740.8,Yahya Çavuş İlkokulu,107.4
+CELL_01706,3,Yenibatı,Yenimahalle,42.91,47.64,0.255,0.026,148.67,42.33,1266.3,1567.8,0.0,Batı Koleji,240.3
+CELL_01707,3,Yenibatı,Yenimahalle,42.91,47.8,0.26,0.017,143.56,40.87,1146.7,1113.3,0.0,Kent Koop İlkokulu,230.4
+CELL_01708,3,Yenibatı,Yenimahalle,42.66,47.42,0.265,-0.012,109.63,31.22,1961.9,650.5,0.0,Kent Koop İlkokulu,178.2
+CELL_01709,3,Yenibatı,Yenimahalle,44.12,48.99,0.24,-0.002,111.96,31.88,1468.2,3676.8,0.0,Kent Koop İlkokulu,174.6
+CELL_01710,3,Yenibatı,Yenimahalle,45.31,50.43,0.222,-0.017,85.64,24.38,1682.8,3573.8,1088.2,Batıkent Lisesi,218.9
+CELL_01711,3,Yenibatı,Yenimahalle,43.96,49.12,0.271,0.027,104.77,29.83,2381.5,1878.2,0.0,Batıkent Lisesi,210.4
+CELL_01712,3,Yenibatı,Yenimahalle,43.06,48.12,0.228,0.001,116.29,33.11,5149.5,2423.4,587.2,Batıkent Lisesi,246.3
+CELL_01713,3,Yenibatı,Yenimahalle,43.06,48.1,0.166,-0.013,127.74,36.37,3791.1,3067.0,569.3,Batıkent Lisesi,311.7
+CELL_01714,3,Yenibatı,Yenimahalle,43.53,48.23,0.136,0.032,149.88,42.67,4277.4,1546.2,1121.1,Batıkent Lisesi,392.1
+CELL_01715,3,Yenibatı,Yenimahalle,43.43,47.92,0.22,0.038,145.55,41.44,1751.7,2233.1,0.0,Batıkent İlkyerleşim Anaokulu,443.7
+CELL_01716,3,Yenibatı,Yenimahalle,43.15,47.49,0.292,-0.018,122.31,34.82,0.0,2272.4,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,426.6
+CELL_01717,3,Yenibatı,Yenimahalle,43.55,48.01,0.324,-0.015,102.51,29.19,2735.0,2722.9,0.0,Yahya Çavuş İlkokulu,357.2
+CELL_01718,3,Yenibatı,Yenimahalle,44.21,48.7,0.286,0.038,75.0,21.35,431.0,2508.2,0.0,Yahya Çavuş İlkokulu,257.0
+CELL_01719,3,Yenibatı,Yenimahalle,42.91,47.26,0.319,-0.028,47.2,13.44,0.0,3914.7,526.7,Yahya Çavuş İlkokulu,156.9
+CELL_01720,3,Yenibatı,Yenimahalle,42.74,47.1,0.377,-0.107,32.93,9.37,783.2,1271.8,5569.7,Yahya Çavuş İlkokulu,57.2
+CELL_01731,3,Yenibatı,Yenimahalle,43.74,48.71,0.234,0.023,140.72,40.07,1925.2,2360.9,0.0,Özel Süleymaniye İlkokulu,277.7
+CELL_01732,3,Yenibatı,Yenimahalle,43.34,48.34,0.248,0.021,150.26,42.78,794.5,1568.4,0.0,Özel Süleymaniye İlkokulu,194.1
+CELL_01733,3,Yenibatı,Yenimahalle,42.81,47.5,0.243,0.012,137.84,39.25,1387.0,2150.1,0.0,Özel Süleymaniye İlkokulu,135.5
+CELL_01734,3,Yenibatı,Yenimahalle,43.68,48.51,0.231,0.059,152.78,43.5,1297.5,1283.1,0.0,Özel Süleymaniye İlkokulu,138.1
+CELL_01735,3,Yenibatı,Yenimahalle,43.22,48.0,0.252,0.047,125.62,35.77,2617.3,2310.7,0.0,Özel Süleymaniye İlkokulu,199.7
+CELL_01736,3,Yenibatı,Yenimahalle,42.83,47.42,0.255,0.007,100.68,28.66,1724.2,2836.5,0.0,Özel Süleymaniye İlkokulu,284.2
+CELL_01737,3,Yenibatı,Yenimahalle,43.78,48.68,0.139,0.027,87.42,24.89,796.6,5493.2,0.0,Batıkent Lisesi,334.9
+CELL_01738,3,Yenibatı,Yenimahalle,44.48,49.3,0.048,0.06,94.19,26.82,7045.0,574.9,0.0,Batıkent Lisesi,385.5
+CELL_01739,3,Yenibatı,Yenimahalle,43.7,48.34,0.092,0.023,93.32,26.57,309.2,6865.2,663.7,Batıkent İlkyerleşim Anaokulu,390.8
+CELL_01740,3,Yenibatı,Yenimahalle,43.04,47.39,0.317,-0.069,101.54,28.91,473.9,3598.8,3294.1,Batıkent İlkyerleşim Anaokulu,347.8
+CELL_01741,3,Yenibatı,Yenimahalle,42.32,46.6,0.38,-0.081,110.49,31.45,34.2,2562.8,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,327.4
+CELL_01742,3,Yenibatı,Yenimahalle,43.04,47.4,0.309,-0.005,94.29,26.85,929.4,2544.2,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,329.9
+CELL_01743,3,Yenibatı,Yenimahalle,44.16,48.53,0.246,0.025,69.65,19.83,1721.4,3755.5,0.0,Yahya Çavuş İlkokulu,278.8
+CELL_01744,3,Yenibatı,Yenimahalle,43.02,47.43,0.322,-0.038,53.13,15.12,63.4,3378.2,349.1,Yahya Çavuş İlkokulu,190.5
+CELL_01745,3,Yenibatı,Yenimahalle,42.52,46.83,0.41,-0.093,48.35,13.76,0.0,2014.4,4560.5,Yahya Çavuş İlkokulu,122.1
+CELL_01756,3,Yenibatı,Yenimahalle,43.27,48.03,0.268,-0.002,136.6,38.89,1655.2,2564.9,375.6,Özel Süleymaniye İlkokulu,248.3
+CELL_01757,3,Yenibatı,Yenimahalle,43.32,48.19,0.24,0.043,163.62,46.59,2324.9,847.4,0.0,Özel Süleymaniye İlkokulu,149.2
+CELL_01758,3,Yenibatı,Yenimahalle,43.16,47.92,0.215,0.037,156.06,44.44,2170.8,2554.7,0.0,Özel Süleymaniye İlkokulu,53.9
+CELL_01759,3,Yenibatı,Yenimahalle,43.93,48.62,0.195,0.067,150.22,42.77,3477.8,2068.9,0.0,Özel Süleymaniye İlkokulu,60.4
+CELL_01760,3,Yenibatı,Yenimahalle,43.51,47.99,0.221,0.076,155.88,44.38,2196.4,3423.3,0.0,Özel Süleymaniye İlkokulu,156.4
+CELL_01761,3,Yenibatı,Yenimahalle,42.98,47.3,0.234,0.017,104.09,29.64,1285.9,3461.4,0.0,Özel Süleymaniye İlkokulu,255.6
+CELL_01762,3,Yenibatı,Yenimahalle,43.27,47.98,0.267,0.006,117.06,33.33,2206.6,1506.2,0.0,Özel Süleymaniye İlkokulu,355.4
+CELL_01763,3,Yenibatı,Yenimahalle,43.78,48.17,0.21,0.01,107.95,30.74,521.6,3300.2,0.0,Batıkent İlkyerleşim Anaokulu,385.4
+CELL_01764,3,Yenibatı,Yenimahalle,43.49,47.9,0.139,0.006,82.98,23.63,0.0,6749.4,0.0,Batıkent İlkyerleşim Anaokulu,311.0
+CELL_01765,3,Yenibatı,Yenimahalle,43.07,47.39,0.283,-0.071,98.35,28.0,117.1,4638.4,2864.5,Batıkent İlkyerleşim Anaokulu,254.9
+CELL_01766,3,Yenibatı,Yenimahalle,42.52,46.79,0.303,-0.03,106.28,30.26,0.0,2696.0,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,228.8
+CELL_01767,3,Yenibatı,Yenimahalle,42.84,47.21,0.293,-0.017,106.3,30.27,0.0,3505.2,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,232.4
+CELL_01768,3,Yenibatı,Yenimahalle,43.54,47.98,0.27,0.02,93.7,26.67,835.1,2053.4,0.0,Dr. Selahattin Şahan Aile Sağlığı Merkezi,275.2
+CELL_01769,3,Yenibatı,Yenimahalle,42.75,47.26,0.343,-0.054,62.88,17.9,375.5,3518.9,1259.6,Yahya Çavuş İlkokulu,260.5
+CELL_01770,3,Yenibatı,Yenimahalle,42.66,46.65,0.396,-0.102,52.9,15.06,0.0,1963.3,5573.9,Yahya Çavuş İlkokulu,215.6
+CELL_02036,4,Koru,Çankaya,42.62,46.02,0.32,0.032,14.44,4.06,0.0,571.1,8311.9,İsimsiz Okul/Anaokulu,323.2
+CELL_02037,4,Koru,Çankaya,44.94,48.43,0.279,0.079,6.84,1.93,0.0,0.0,4864.3,İsimsiz Okul/Anaokulu,363.9
+CELL_02038,4,Koru,Çankaya,45.16,48.39,0.277,0.052,7.39,2.08,0.0,0.0,417.2,İsimsiz Okul/Anaokulu,424.9
+CELL_02039,4,Koru,Çankaya,43.79,46.82,0.322,0.01,5.76,1.63,0.0,60.7,0.0,İsimsiz Okul/Anaokulu,498.7
+CELL_02040,4,Koru,Çankaya,42.24,45.81,0.308,0.026,13.01,3.66,0.0,46.3,0.0,İsimsiz Sağlık Tesisi,451.6
+CELL_02041,4,Koru,Çankaya,41.19,44.59,0.231,0.02,31.47,8.86,0.0,443.3,0.0,İsimsiz Sağlık Tesisi,406.7
+CELL_02042,4,Koru,Çankaya,41.52,44.54,0.148,0.018,58.09,16.36,0.0,2702.8,354.5,İsimsiz Sağlık Tesisi,383.4
+CELL_02043,4,Koru,Çankaya,42.12,44.95,0.129,0.028,94.63,26.65,885.3,1846.0,0.0,İsimsiz Sağlık Tesisi,385.5
+CELL_02044,4,Koru,Çankaya,42.42,45.56,0.201,-0.055,72.29,20.35,0.0,748.8,2587.3,İsimsiz Sağlık Tesisi,412.6
+CELL_02045,4,Koru,Çankaya,42.1,45.05,0.243,-0.075,32.26,9.09,0.0,2240.6,64.4,İsimsiz Sağlık Tesisi,460.5
+CELL_02046,4,Koru,Çankaya,42.13,45.37,0.172,-0.021,18.37,5.17,44.8,1322.3,0.0,Gürçağ Okulları,473.6
+CELL_02047,4,Koru,Çankaya,41.34,44.78,0.298,-0.033,24.21,6.81,795.3,1590.8,0.0,Gürçağ Okulları,439.1
+CELL_02048,4,Koru,Çankaya,42.33,45.68,0.348,-0.012,19.48,5.48,592.8,999.5,0.0,Gürçağ Okulları,426.0
+CELL_02049,4,Koru,Çankaya,42.24,45.66,0.254,0.049,10.89,3.07,0.0,156.6,0.0,Göktürk İlkokulu,333.5
+CELL_02050,4,Koru,Çankaya,41.54,45.32,0.302,0.027,21.32,6.01,9.1,0.0,0.0,Göktürk İlkokulu,239.7
+CELL_02051,4,Koru,Çankaya,41.96,45.84,0.244,0.008,53.94,15.19,0.0,1637.1,0.0,Göktürk İlkokulu,154.3
+CELL_02062,4,Koru,Çankaya,42.49,45.63,0.357,-0.012,17.36,4.89,0.0,829.6,4842.6,İsimsiz Okul/Anaokulu,229.0
+CELL_02063,4,Koru,Çankaya,44.43,47.71,0.255,0.056,7.17,2.02,0.0,0.0,1260.6,İsimsiz Okul/Anaokulu,283.7
+CELL_02064,4,Koru,Çankaya,43.76,47.1,0.248,0.03,14.87,4.19,0.0,772.1,8.1,İsimsiz Okul/Anaokulu,358.6
+CELL_02065,4,Koru,Çankaya,41.17,44.29,0.402,-0.116,28.44,8.01,0.0,946.5,0.0,İsimsiz Sağlık Tesisi,443.3
+CELL_02066,4,Koru,Çankaya,40.18,43.36,0.362,-0.104,52.67,14.83,0.0,1372.8,0.0,İsimsiz Sağlık Tesisi,371.3
+CELL_02067,4,Koru,Çankaya,40.48,43.95,0.231,-0.025,78.95,22.24,0.0,1471.3,0.0,İsimsiz Sağlık Tesisi,315.2
+CELL_02068,4,Koru,Çankaya,41.61,44.86,0.155,0.017,97.64,27.49,458.6,2606.0,0.0,İsimsiz Sağlık Tesisi,284.4
+CELL_02069,4,Koru,Çankaya,42.56,45.76,0.106,0.034,131.37,36.99,338.9,2650.0,0.0,İsimsiz Sağlık Tesisi,287.2
+CELL_02070,4,Koru,Çankaya,42.8,46.3,0.121,0.04,123.09,34.66,896.5,1526.6,0.0,İsimsiz Sağlık Tesisi,322.8
+CELL_02071,4,Koru,Çankaya,42.14,45.54,0.197,-0.002,82.31,23.18,0.0,1684.4,0.0,İsimsiz Sağlık Tesisi,382.0
+CELL_02072,4,Koru,Çankaya,41.83,45.21,0.225,-0.001,32.99,9.3,0.0,1039.9,0.0,Gürçağ Okulları,386.3
+CELL_02073,4,Koru,Çankaya,41.56,44.87,0.303,-0.017,30.15,8.49,0.0,1711.8,0.0,Gürçağ Okulları,343.2
+CELL_02074,4,Koru,Çankaya,42.16,45.45,0.31,0.025,17.87,5.03,151.3,696.2,0.0,Gürçağ Okulları,326.2
+CELL_02075,4,Koru,Çankaya,40.9,44.15,0.328,-0.029,15.85,4.46,224.7,0.0,0.0,Göktürk İlkokulu,318.3
+CELL_02076,4,Koru,Çankaya,40.16,43.75,0.344,-0.092,43.95,12.38,1067.5,1488.2,0.0,Göktürk İlkokulu,218.2
+CELL_02077,4,Koru,Çankaya,41.45,45.31,0.255,-0.027,91.34,25.72,0.0,2176.2,0.0,Göktürk İlkokulu,118.0
+CELL_02088,4,Koru,Çankaya,42.62,45.61,0.313,0.013,13.3,3.75,0.0,574.4,2143.4,İsimsiz Okul/Anaokulu,142.7
+CELL_02089,4,Koru,Çankaya,43.39,46.48,0.189,0.047,4.87,1.37,0.0,577.7,216.2,İsimsiz Okul/Anaokulu,220.0
+CELL_02090,4,Koru,Çankaya,42.67,45.87,0.177,0.059,16.65,4.69,0.0,277.8,0.0,İsimsiz Okul/Anaokulu,310.6
+CELL_02091,4,Koru,Çankaya,40.73,43.97,0.307,-0.032,39.94,11.24,0.0,2358.9,0.0,İsimsiz Sağlık Tesisi,387.7
+CELL_02092,4,Koru,Çankaya,39.78,43.1,0.271,-0.02,62.1,17.49,0.0,2167.6,0.0,İsimsiz Sağlık Tesisi,302.8
+CELL_02093,4,Koru,Çankaya,39.6,42.95,0.2,-0.004,71.95,20.26,0.0,2299.8,0.0,İsimsiz Sağlık Tesisi,230.6
+CELL_02094,4,Koru,Çankaya,40.98,44.56,0.155,0.047,92.51,26.05,0.0,2779.8,0.0,İsimsiz Sağlık Tesisi,186.3
+CELL_02095,4,Koru,Çankaya,42.31,45.98,0.166,0.056,124.59,35.08,76.0,1996.0,0.0,İsimsiz Sağlık Tesisi,190.6
+CELL_02096,4,Koru,Çankaya,42.93,46.48,0.143,0.08,123.3,34.72,345.4,2769.2,0.0,İsimsiz Sağlık Tesisi,240.8
+CELL_02097,4,Koru,Çankaya,42.08,45.4,0.279,-0.001,95.69,26.95,0.0,1000.6,0.0,İsimsiz Sağlık Tesisi,315.8
+CELL_02098,4,Koru,Çankaya,40.45,43.65,0.409,-0.079,63.73,17.95,0.0,1045.7,0.0,Gürçağ Okulları,306.7
+CELL_02099,4,Koru,Çankaya,40.54,43.76,0.393,-0.053,56.71,15.97,457.6,758.7,0.0,Gürçağ Okulları,250.3
+CELL_02100,4,Koru,Çankaya,40.64,43.86,0.341,-0.05,59.98,16.9,994.4,588.2,0.0,Gürçağ Okulları,226.5
+CELL_02101,4,Koru,Çankaya,39.76,42.97,0.419,-0.14,34.81,9.8,655.9,901.5,478.0,Gürçağ Okulları,245.0
+CELL_02102,4,Koru,Çankaya,40.14,43.3,0.451,-0.16,41.74,11.75,1137.1,1266.9,2441.6,Göktürk İlkokulu,240.1
+CELL_02103,4,Koru,Çankaya,41.59,45.13,0.3,-0.039,85.26,24.01,0.0,2035.5,0.0,Göktürk İlkokulu,154.8
+CELL_02114,4,Koru,Çankaya,42.99,46.37,0.203,0.045,3.99,1.12,0.0,954.6,0.0,İsimsiz Okul/Anaokulu,90.5
+CELL_02115,4,Koru,Çankaya,43.29,46.46,0.202,0.065,1.68,0.47,0.0,622.7,0.0,İsimsiz Okul/Anaokulu,190.3
+CELL_02116,4,Koru,Çankaya,43.42,46.69,0.189,0.09,7.99,2.24,0.0,0.0,0.0,İsimsiz Okul/Anaokulu,290.4
+CELL_02117,4,Koru,Çankaya,42.07,45.48,0.203,0.016,26.95,7.59,0.0,1360.4,0.0,İsimsiz Sağlık Tesisi,352.2
+CELL_02118,4,Koru,Çankaya,40.78,43.86,0.186,-0.002,38.75,10.91,0.0,585.3,0.0,İsimsiz Sağlık Tesisi,255.8
+CELL_02119,4,Koru,Çankaya,40.17,43.44,0.203,-0.028,30.09,8.47,0.0,1178.1,0.0,İsimsiz Sağlık Tesisi,164.0
+CELL_02120,4,Koru,Çankaya,41.33,44.93,0.16,0.032,70.83,19.95,0.0,3100.9,0.0,İsimsiz Sağlık Tesisi,91.9
+CELL_02121,4,Koru,Çankaya,42.43,45.92,0.239,0.03,115.62,32.56,356.1,2077.0,0.0,İsimsiz Sağlık Tesisi,100.3
+CELL_02122,4,Koru,Çankaya,43.1,46.63,0.183,0.05,114.21,32.17,124.4,2503.4,0.0,İsimsiz Sağlık Tesisi,178.1
+CELL_02123,4,Koru,Çankaya,42.42,45.98,0.295,-0.001,96.64,27.21,0.0,135.2,0.0,İsimsiz Sağlık Tesisi,271.1
+CELL_02124,4,Koru,Çankaya,40.28,43.84,0.437,-0.114,76.54,21.56,339.1,839.1,0.0,Gürçağ Okulları,242.6
+CELL_02125,4,Koru,Çankaya,39.16,42.69,0.405,-0.106,78.71,22.17,779.1,1757.2,0.0,Gürçağ Okulları,165.6
+CELL_02126,4,Koru,Çankaya,39.76,43.2,0.331,-0.088,82.56,23.25,1541.0,1094.9,0.0,Gürçağ Okulları,126.8
+CELL_02127,4,Koru,Çankaya,40.3,43.6,0.41,-0.133,59.53,16.76,175.9,1486.5,4219.0,Gürçağ Okulları,157.5
+CELL_02128,4,Koru,Çankaya,40.74,43.95,0.44,-0.14,43.68,12.3,661.2,1091.3,6989.1,Gürçağ Okulları,231.5
+CELL_02129,4,Koru,Çankaya,41.52,45.02,0.32,-0.044,72.41,20.39,923.4,1921.1,0.0,Göktürk İlkokulu,232.2
+CELL_02140,4,Koru,Çankaya,41.41,45.13,0.161,-0.006,5.08,1.43,0.0,2422.0,0.0,İsimsiz Okul/Anaokulu,126.3
+CELL_02141,4,Koru,Çankaya,41.63,45.01,0.246,0.009,9.77,2.75,0.0,2418.8,0.0,İsimsiz Okul/Anaokulu,209.7
+CELL_02142,4,Koru,Çankaya,43.04,46.32,0.199,0.036,13.38,3.77,0.0,2493.8,0.0,İsimsiz Okul/Anaokulu,303.5
+CELL_02143,4,Koru,Çankaya,43.17,46.54,0.172,0.034,14.78,4.17,0.0,2950.8,0.0,İsimsiz Sağlık Tesisi,343.1
+CELL_02144,4,Koru,Çankaya,42.5,45.81,0.105,0.037,19.38,5.46,0.0,1370.2,0.0,İsimsiz Sağlık Tesisi,243.1
+CELL_02145,4,Koru,Çankaya,41.98,45.35,0.105,0.03,22.76,6.41,0.0,384.9,0.0,İsimsiz Sağlık Tesisi,143.4
+CELL_02146,4,Koru,Çankaya,42.14,45.67,0.169,0.01,34.45,9.7,166.1,2637.9,0.0,İsimsiz Sağlık Tesisi,45.8
+CELL_02147,4,Koru,Çankaya,42.32,45.59,0.321,-0.059,73.96,20.82,243.1,1198.1,334.0,İsimsiz Sağlık Tesisi,60.9
+CELL_02148,4,Koru,Çankaya,43.08,46.31,0.257,-0.004,108.02,30.42,0.0,2355.8,967.2,İsimsiz Sağlık Tesisi,159.3
+CELL_02149,4,Koru,Çankaya,42.86,46.33,0.245,0.021,120.87,34.04,895.1,617.4,0.0,İsimsiz Sağlık Tesisi,259.1
+CELL_02150,4,Koru,Çankaya,41.25,44.75,0.279,-0.047,113.39,31.93,524.2,2231.1,684.5,Gürçağ Okulları,208.7
+CELL_02151,4,Koru,Çankaya,39.46,42.81,0.295,-0.08,83.12,23.41,1366.7,1890.3,381.8,Gürçağ Okulları,110.1
+CELL_02152,4,Koru,Çankaya,39.2,42.72,0.232,-0.038,90.33,25.44,3552.6,902.9,0.0,Gürçağ Okulları,27.6
+CELL_02153,4,Koru,Çankaya,40.03,43.29,0.331,-0.067,99.54,28.03,947.8,1998.7,1090.5,Gürçağ Okulları,97.4
+CELL_02154,4,Koru,Çankaya,40.72,43.83,0.417,-0.115,87.89,24.75,448.3,1712.1,2058.7,Gürçağ Okulları,195.7
+CELL_02155,4,Koru,Çankaya,41.06,44.22,0.347,-0.081,93.53,26.34,0.0,2051.7,0.0,Gürçağ Okulları,295.2
+CELL_02166,4,Koru,Çankaya,40.3,43.94,0.15,-0.011,13.85,3.9,2026.1,769.6,0.0,İsimsiz Okul/Anaokulu,208.8
+CELL_02167,4,Koru,Çankaya,40.71,44.54,0.263,-0.009,28.94,8.15,63.0,956.9,0.0,İsimsiz Okul/Anaokulu,267.7
+CELL_02168,4,Koru,Çankaya,41.84,45.58,0.183,-0.025,43.11,12.14,642.4,1166.2,0.0,İsimsiz Okul/Anaokulu,346.1
+CELL_02169,4,Koru,Çankaya,42.31,45.84,0.239,-0.01,24.6,6.93,0.0,852.6,0.0,Kids Aloud Anaokulu,346.3
+CELL_02170,4,Koru,Çankaya,42.26,45.75,0.26,-0.012,7.02,1.98,0.0,1054.9,0.0,Kids Aloud Anaokulu,259.9
+CELL_02171,4,Koru,Çankaya,42.42,45.91,0.224,0.002,7.3,2.05,0.0,2023.4,0.0,İsimsiz Sağlık Tesisi,184.7
+CELL_02172,4,Koru,Çankaya,42.22,45.56,0.274,-0.06,18.1,5.1,0.0,3288.7,1373.0,İsimsiz Sağlık Tesisi,125.2
+CELL_02173,4,Koru,Çankaya,41.7,45.09,0.363,-0.136,40.96,11.54,720.1,3558.9,3546.2,İsimsiz Sağlık Tesisi,131.4
+CELL_02174,4,Koru,Çankaya,42.26,45.75,0.271,-0.05,69.78,19.65,1.4,4298.5,1065.2,İsimsiz Sağlık Tesisi,197.4
+CELL_02175,4,Koru,Çankaya,42.64,46.26,0.238,-0.012,104.62,29.46,1569.7,2047.7,0.0,İsimsiz Sağlık Tesisi,284.1
+CELL_02176,4,Koru,Çankaya,41.83,45.42,0.334,-0.051,119.48,33.64,1657.1,2192.0,1147.7,Gürçağ Okulları,219.4
+CELL_02177,4,Koru,Çankaya,40.15,43.5,0.321,-0.05,119.66,33.69,1682.2,1570.8,360.3,Gürçağ Okulları,129.3
+CELL_02178,4,Koru,Çankaya,39.5,42.77,0.306,-0.063,88.41,24.9,1098.6,296.7,3934.0,Gürçağ Okulları,73.3
+CELL_02179,4,Koru,Çankaya,39.78,43.05,0.385,-0.102,114.2,32.16,733.0,1103.2,1124.2,Gürçağ Okulları,118.7
+CELL_02180,4,Koru,Çankaya,40.31,43.47,0.432,-0.108,104.35,29.39,459.3,1279.7,54.6,Gürçağ Okulları,207.1
+CELL_02181,4,Koru,Çankaya,41.12,44.13,0.418,-0.087,108.17,30.46,0.0,1237.3,0.0,Gürçağ Okulları,302.9
+CELL_02192,4,Koru,Çankaya,40.14,43.48,0.198,0.039,20.05,5.64,0.0,540.9,0.0,İsimsiz Okul/Anaokulu,302.0
+CELL_02193,4,Koru,Çankaya,40.78,43.92,0.192,0.054,39.73,11.19,59.6,1433.8,0.0,İsimsiz Okul/Anaokulu,345.3
+CELL_02194,4,Koru,Çankaya,41.77,44.79,0.218,0.047,46.1,12.98,1940.4,8.9,0.0,İsimsiz Okul/Anaokulu,409.1
+CELL_02195,4,Koru,Çankaya,41.24,44.62,0.255,0.015,62.43,17.58,0.0,731.4,0.0,Kids Aloud Anaokulu,315.7
+CELL_02196,4,Koru,Çankaya,40.71,44.2,0.279,-0.016,30.17,8.49,0.0,740.2,0.0,Kids Aloud Anaokulu,217.5
+CELL_02197,4,Koru,Çankaya,41.48,45.09,0.291,-0.02,15.78,4.45,0.0,456.4,0.0,Kids Aloud Anaokulu,122.4
+CELL_02198,4,Koru,Çankaya,41.57,44.94,0.301,-0.028,21.46,6.04,0.0,1055.8,0.0,Kids Aloud Anaokulu,52.6
+CELL_02199,4,Koru,Çankaya,41.36,44.69,0.362,-0.087,39.2,11.04,752.2,1893.9,0.0,Kids Aloud Anaokulu,103.1
+CELL_02200,4,Koru,Çankaya,41.46,44.76,0.421,-0.14,43.57,12.27,644.2,1099.4,449.8,Kids Aloud Anaokulu,196.3
+CELL_02201,4,Koru,Çankaya,42.02,45.53,0.355,-0.091,57.72,16.25,290.4,3153.7,1087.4,Kids Aloud Anaokulu,294.2
+CELL_02202,4,Koru,Çankaya,42.42,46.16,0.261,-0.026,90.17,25.39,1132.4,4206.1,4.9,Gürçağ Okulları,269.6
+CELL_02203,4,Koru,Çankaya,41.01,44.58,0.254,-0.028,131.25,36.97,1784.6,2894.7,0.0,Gürçağ Okulları,203.1
+CELL_02204,4,Koru,Çankaya,40.17,43.47,0.26,-0.033,111.02,31.26,441.5,2476.0,0.0,Gürçağ Okulları,172.9
+CELL_02205,4,Koru,Çankaya,40.85,44.19,0.299,-0.074,114.01,32.1,243.8,1684.1,0.0,Gürçağ Okulları,196.5
+CELL_02206,4,Koru,Çankaya,42.07,45.6,0.344,-0.096,113.72,32.03,0.0,1889.1,2364.7,Gürçağ Okulları,259.6
+CELL_02207,4,Koru,Çankaya,43.33,46.78,0.266,-0.057,121.27,34.15,265.3,1568.8,0.0,Gürçağ Okulları,341.0
+CELL_02218,4,Koru,Çankaya,41.14,44.77,0.214,0.045,20.59,5.8,0.0,850.6,0.0,İsimsiz Okul/Anaokulu,398.4
+CELL_02219,4,Koru,Çankaya,40.26,43.61,0.179,0.049,59.95,16.88,0.0,2319.4,0.0,İsimsiz Okul/Anaokulu,432.1
+CELL_02220,4,Koru,Çankaya,40.35,43.41,0.255,-0.045,104.17,29.33,0.0,20.3,0.0,Kids Aloud Anaokulu,414.5
+CELL_02221,4,Koru,Çankaya,39.44,42.68,0.273,-0.05,97.31,27.4,6.0,784.6,0.0,Kids Aloud Anaokulu,315.2
+CELL_02222,4,Koru,Çankaya,38.57,42.05,0.329,-0.077,68.88,19.4,1011.2,814.7,0.0,Kids Aloud Anaokulu,216.7
+CELL_02223,4,Koru,Çankaya,40.13,43.43,0.295,-0.047,49.08,13.82,0.0,1321.4,0.0,Kids Aloud Anaokulu,121.1
+CELL_02224,4,Koru,Çankaya,40.82,44.04,0.302,-0.061,52.17,14.69,0.0,1709.0,0.0,Kids Aloud Anaokulu,49.5
+CELL_02225,4,Koru,Çankaya,41.23,44.42,0.424,-0.133,55.03,15.5,715.2,1848.0,0.0,Kids Aloud Anaokulu,101.5
+CELL_02226,4,Koru,Çankaya,41.25,44.41,0.425,-0.1,46.02,12.96,0.0,1050.9,3181.3,Kids Aloud Anaokulu,195.5
+CELL_02227,4,Koru,Çankaya,41.53,45.08,0.341,-0.035,53.07,14.94,0.0,678.5,11.9,Kids Aloud Anaokulu,293.7
+CELL_02228,4,Koru,Çankaya,41.87,45.49,0.233,-0.031,86.1,24.25,1736.6,2325.7,922.4,Gürçağ Okulları,342.2
+CELL_02229,4,Koru,Çankaya,40.76,44.52,0.253,-0.022,118.27,33.31,69.1,1861.5,410.2,Gürçağ Okulları,292.7
+CELL_02230,4,Koru,Çankaya,39.37,43.01,0.351,-0.081,117.61,33.12,0.0,1911.6,0.0,Gürçağ Okulları,272.6
+CELL_02231,4,Koru,Çankaya,40.75,44.21,0.303,-0.084,113.61,31.99,0.0,2875.8,0.0,Gürçağ Okulları,288.2
+CELL_02232,4,Koru,Çankaya,42.79,46.38,0.27,-0.071,96.21,27.09,1265.6,3488.9,463.8,Gürçağ Okulları,334.5
+CELL_02233,4,Koru,Çankaya,43.61,47.27,0.265,-0.063,91.04,25.64,230.9,3255.1,0.0,Gürçağ Okulları,400.9
+CELL_02244,4,Koru,Çankaya,42.66,46.29,0.165,0.08,46.88,13.2,0.0,993.1,0.0,İsimsiz Okul/Anaokulu,496.1
+CELL_02245,4,Koru,Çankaya,41.1,44.62,0.198,0.06,74.21,20.89,0.0,1636.7,0.0,Beysukent Koleji,428.0
+CELL_02246,4,Koru,Çankaya,40.63,43.99,0.246,-0.01,95.1,26.78,0.0,449.4,0.0,Beysukent Koleji,353.9
+CELL_02247,4,Koru,Çankaya,40.05,43.65,0.23,-0.018,78.87,22.21,60.0,1133.5,0.0,Beysukent Koleji,295.5
+CELL_02248,4,Koru,Çankaya,39.47,43.25,0.257,0.009,58.41,16.45,875.7,709.1,0.0,Kids Aloud Anaokulu,258.0
+CELL_02249,4,Koru,Çankaya,40.33,44.29,0.263,-0.009,49.96,14.07,0.0,705.2,0.0,Kids Aloud Anaokulu,185.1
+CELL_02250,4,Koru,Çankaya,40.33,43.94,0.298,-0.036,46.37,13.06,0.0,2201.9,0.0,Kids Aloud Anaokulu,148.5
+CELL_02251,4,Koru,Çankaya,40.51,43.79,0.419,-0.119,69.75,19.65,0.0,1429.8,1646.0,Kids Aloud Anaokulu,172.9
+CELL_02252,4,Koru,Çankaya,40.54,43.69,0.372,-0.047,56.25,15.83,166.4,521.4,1575.8,Kids Aloud Anaokulu,240.5
+CELL_02253,4,Koru,Çankaya,40.6,44.16,0.326,-0.05,76.13,21.44,1443.7,1208.0,93.4,Kids Aloud Anaokulu,325.3
+CELL_02254,4,Koru,Çankaya,40.65,44.37,0.252,-0.049,102.53,28.88,2206.5,1395.8,86.2,İsimsiz Okul/Anaokulu,387.8
+CELL_02255,4,Koru,Çankaya,40.25,43.86,0.309,-0.065,102.65,28.91,813.5,1705.9,2429.5,İsimsiz Okul/Anaokulu,358.8
+CELL_02256,4,Koru,Çankaya,39.26,42.74,0.383,-0.105,114.11,32.13,0.0,1939.4,0.0,İsimsiz Okul/Anaokulu,356.7
+CELL_02257,4,Koru,Çankaya,40.07,43.4,0.387,-0.106,106.93,30.12,0.0,1458.0,0.0,İsimsiz Okul/Anaokulu,381.7
+CELL_02258,4,Koru,Çankaya,41.46,44.75,0.324,-0.037,95.83,26.99,0.0,1050.6,0.0,Türkiye Noterler Birliği İlkokulu,412.7
+CELL_02259,4,Koru,Çankaya,42.14,45.6,0.34,-0.06,91.33,25.72,0.0,1999.0,0.0,Türkiye Noterler Birliği İlkokulu,403.5
+CELL_02270,4,Koru,Çankaya,43.78,47.46,0.17,0.079,54.05,15.22,0.0,709.7,0.0,Beysukent Koleji,468.1
+CELL_02271,4,Koru,Çankaya,42.81,46.6,0.14,0.085,85.18,23.99,0.0,1355.2,0.0,Beysukent Koleji,375.6
+CELL_02272,4,Koru,Çankaya,42.03,45.85,0.142,0.077,93.41,26.3,0.0,1608.1,0.0,Beysukent Koleji,288.3
+CELL_02273,4,Koru,Çankaya,41.76,45.83,0.175,0.051,59.6,16.78,0.0,1240.1,0.0,Beysukent Koleji,212.7
+CELL_02274,4,Koru,Çankaya,41.5,45.49,0.265,0.058,17.25,4.85,0.0,0.0,0.0,Beysukent Koleji,165.6
+CELL_02275,4,Koru,Çankaya,40.24,43.77,0.363,-0.031,9.76,2.75,0.0,0.0,2297.9,Beysukent Koleji,172.3
+CELL_02276,4,Koru,Çankaya,39.21,42.31,0.356,-0.074,22.78,6.41,0.0,709.5,5954.7,Beysukent Koleji,228.1
+CELL_02277,4,Koru,Çankaya,40.1,43.0,0.299,-0.068,62.75,17.67,836.5,1073.2,3945.2,Kids Aloud Anaokulu,263.5
+CELL_02278,4,Koru,Çankaya,40.17,43.29,0.263,-0.075,78.95,22.24,1943.9,1711.5,868.1,Kids Aloud Anaokulu,312.0
+CELL_02279,4,Koru,Çankaya,39.48,42.98,0.375,-0.134,70.92,19.97,1014.1,1491.3,2868.8,İsimsiz Okul/Anaokulu,362.4
+CELL_02280,4,Koru,Çankaya,39.54,43.12,0.369,-0.126,96.6,27.2,706.8,1466.9,3681.9,İsimsiz Okul/Anaokulu,299.4
+CELL_02281,4,Koru,Çankaya,40.56,44.14,0.326,-0.062,79.99,22.52,117.9,1988.7,225.2,İsimsiz Okul/Anaokulu,260.8
+CELL_02282,4,Koru,Çankaya,40.2,43.75,0.386,-0.118,105.21,29.63,317.6,903.8,0.0,İsimsiz Okul/Anaokulu,257.8
+CELL_02283,4,Koru,Çankaya,40.15,43.54,0.411,-0.126,107.3,30.21,20.3,1599.1,0.0,İsimsiz Okul/Anaokulu,291.6
+CELL_02284,4,Koru,Çankaya,40.61,43.86,0.43,-0.129,103.84,29.24,0.0,1272.9,0.0,Türkiye Noterler Birliği İlkokulu,315.8
+CELL_02285,4,Koru,Çankaya,41.14,44.52,0.386,-0.101,110.94,31.24,0.0,1388.4,0.0,Türkiye Noterler Birliği İlkokulu,303.8
+CELL_02296,4,Koru,Çankaya,42.78,46.4,0.305,-0.01,17.73,4.99,11.2,946.9,0.0,Beysukent Koleji,443.8
+CELL_02297,4,Koru,Çankaya,43.8,47.58,0.181,0.063,49.39,13.91,0.0,998.4,0.0,Beysukent Koleji,344.8
+CELL_02298,4,Koru,Çankaya,43.02,47.01,0.134,0.088,85.82,24.17,0.0,1329.6,0.0,Beysukent Koleji,246.9
+CELL_02299,4,Koru,Çankaya,41.96,45.94,0.22,0.034,52.79,14.87,0.0,1290.2,0.0,Beysukent Koleji,151.9
+CELL_02300,4,Koru,Çankaya,41.71,45.66,0.342,-0.046,8.42,2.37,0.0,0.0,3884.9,Beysukent Koleji,72.5
+CELL_02301,4,Koru,Çankaya,39.24,42.7,0.512,-0.2,6.71,1.89,0.0,0.0,8073.4,Beysukent Koleji,86.7
+CELL_02302,4,Koru,Çankaya,37.64,40.4,0.504,-0.194,16.73,4.71,0.0,0.0,10000.0,Beysukent Koleji,172.8
+CELL_02303,4,Koru,Çankaya,38.85,41.2,0.376,-0.129,46.44,13.08,0.7,502.1,8442.1,Beysukent Koleji,268.8
+CELL_02304,4,Koru,Çankaya,39.55,42.01,0.335,-0.12,75.38,21.23,0.0,1193.8,5122.4,Beysukent Koleji,367.1
+CELL_02305,4,Koru,Çankaya,39.33,42.35,0.366,-0.148,78.16,22.01,501.2,1279.5,1307.4,İsimsiz Okul/Anaokulu,300.9
+CELL_02306,4,Koru,Çankaya,39.56,43.4,0.345,-0.108,82.8,23.31,1033.5,824.1,0.0,İsimsiz Okul/Anaokulu,221.0
+CELL_02307,4,Koru,Çankaya,40.72,44.58,0.223,-0.015,60.1,16.93,1547.3,1243.8,0.0,İsimsiz Okul/Anaokulu,165.0
+CELL_02308,4,Koru,Çankaya,39.9,43.66,0.387,-0.11,105.71,29.77,0.0,1547.0,0.0,İsimsiz Okul/Anaokulu,160.2
+CELL_02309,4,Koru,Çankaya,39.92,43.36,0.382,-0.097,109.95,30.96,0.0,1448.5,0.0,İsimsiz Okul/Anaokulu,210.2
+CELL_02310,4,Koru,Çankaya,40.2,43.31,0.438,-0.133,106.45,29.98,0.0,1321.3,0.0,Türkiye Noterler Birliği İlkokulu,221.6
+CELL_02311,4,Koru,Çankaya,40.32,43.43,0.447,-0.133,116.19,32.72,1.6,1018.3,0.0,Türkiye Noterler Birliği İlkokulu,204.2
+CELL_02322,4,Koru,Çankaya,40.21,43.9,0.367,-0.123,24.19,6.81,1525.2,1941.8,0.0,Beysukent Koleji,441.2
+CELL_02323,4,Koru,Çankaya,42.2,45.75,0.279,-0.028,47.52,13.38,647.4,610.2,0.0,Beysukent Koleji,341.5
+CELL_02324,4,Koru,Çankaya,42.51,46.32,0.189,0.046,87.51,24.64,0.0,1494.3,0.0,Beysukent Koleji,242.2
+CELL_02325,4,Koru,Çankaya,41.57,45.48,0.194,0.027,77.57,21.84,0.0,1475.1,0.0,Beysukent Koleji,144.2
+CELL_02326,4,Koru,Çankaya,41.41,45.18,0.191,0.024,33.47,9.42,763.3,1115.2,0.0,Beysukent Koleji,54.7
+CELL_02327,4,Koru,Çankaya,39.89,43.23,0.219,0.003,41.96,11.82,954.6,876.5,13.3,Beysukent Koleji,72.5
+CELL_02328,4,Koru,Çankaya,38.54,41.58,0.23,0.02,68.46,19.28,944.2,45.7,454.6,Beysukent Koleji,166.1
+CELL_02329,4,Koru,Çankaya,38.77,41.4,0.323,-0.031,70.41,19.83,729.9,0.0,1945.1,Beysukent Koleji,264.6
+CELL_02330,4,Koru,Çankaya,39.29,42.11,0.325,-0.041,66.96,18.86,0.0,1.3,3215.9,İsimsiz Okul/Anaokulu,362.6
+CELL_02331,4,Koru,Çankaya,39.68,43.11,0.29,-0.012,70.34,19.81,1605.3,1891.0,300.2,İsimsiz Okul/Anaokulu,264.0
+CELL_02332,4,Koru,Çankaya,39.95,43.96,0.287,-0.011,72.68,20.47,839.6,1680.9,0.0,İsimsiz Okul/Anaokulu,167.2
+CELL_02333,4,Koru,Çankaya,40.29,44.24,0.29,-0.037,96.85,27.27,610.4,1065.8,0.0,İsimsiz Okul/Anaokulu,79.7
+CELL_02334,4,Koru,Çankaya,39.78,43.63,0.295,-0.052,100.69,28.35,307.5,1700.0,0.0,İsimsiz Okul/Anaokulu,69.2
+CELL_02335,4,Koru,Çankaya,39.78,43.4,0.357,-0.063,102.97,29.0,1200.4,1205.2,0.0,İsimsiz Okul/Anaokulu,152.7
+CELL_02336,4,Koru,Çankaya,39.85,43.25,0.375,-0.059,105.67,29.75,1999.4,3154.5,0.0,Türkiye Noterler Birliği İlkokulu,135.7
+CELL_02337,4,Koru,Çankaya,40.02,43.44,0.423,-0.11,114.6,32.27,411.9,1438.3,0.0,Türkiye Noterler Birliği İlkokulu,104.8
+CELL_02348,4,Koru,Çankaya,39.47,43.0,0.25,-0.067,44.4,12.5,1273.7,960.4,0.0,Beysukent Koleji,460.8
+CELL_02349,4,Koru,Çankaya,41.11,44.66,0.239,-0.056,50.11,14.11,1722.6,997.5,0.0,Beysukent Koleji,366.5
+CELL_02350,4,Koru,Çankaya,41.47,45.34,0.202,-0.006,64.97,18.3,0.0,1025.7,0.0,Beysukent Koleji,276.3
+CELL_02351,4,Koru,Çankaya,41.34,45.41,0.135,0.032,95.68,26.95,0.0,160.7,0.0,Beysukent Koleji,196.1
+CELL_02352,4,Koru,Çankaya,41.44,45.51,0.132,0.137,127.08,35.78,2599.0,1332.8,0.0,Beysukent Koleji,143.7
+CELL_02353,4,Koru,Çankaya,40.67,44.67,0.142,0.17,143.5,40.41,2985.0,1201.4,0.0,Beysukent Koleji,151.3
+CELL_02354,4,Koru,Çankaya,40.3,44.37,0.139,0.155,117.83,33.18,1714.8,1308.8,0.0,Beysukent Koleji,212.7
+CELL_02355,4,Koru,Çankaya,40.25,44.17,0.161,0.123,97.15,27.36,1206.1,1079.8,0.0,Beysukent Koleji,296.1
+CELL_02356,4,Koru,Çankaya,40.43,44.28,0.164,0.127,77.05,21.7,0.0,1013.5,0.0,İsimsiz Okul/Anaokulu,361.2
+CELL_02357,4,Koru,Çankaya,40.58,44.51,0.185,0.078,60.2,16.95,2.9,43.8,0.0,İsimsiz Okul/Anaokulu,262.1
+CELL_02358,4,Koru,Çankaya,40.21,44.29,0.317,-0.029,63.28,17.82,846.9,1751.5,0.0,İsimsiz Okul/Anaokulu,164.3
+CELL_02359,4,Koru,Çankaya,40.21,44.26,0.326,-0.051,88.08,24.8,325.2,1397.8,0.0,İsimsiz Okul/Anaokulu,73.3
+CELL_02360,4,Koru,Çankaya,40.22,44.2,0.272,-0.026,87.01,24.5,3.3,1910.7,0.0,İsimsiz Okul/Anaokulu,61.8
+CELL_02361,4,Koru,Çankaya,39.86,43.47,0.382,-0.081,85.47,24.06,1254.7,2172.1,1028.0,İsimsiz Okul/Anaokulu,149.5
+CELL_02362,4,Koru,Çankaya,40.29,43.81,0.311,-0.034,115.25,32.45,1276.5,2109.4,295.6,Türkiye Noterler Birliği İlkokulu,87.4
+CELL_02363,4,Koru,Çankaya,40.45,43.96,0.332,-0.029,128.67,36.23,313.7,1620.1,0.0,Türkiye Noterler Birliği İlkokulu,13.6
+CELL_02374,4,Koru,Çankaya,39.52,42.8,0.402,-0.115,38.58,10.86,470.7,1624.0,263.3,Beysukent Koleji,499.9
+CELL_02375,4,Koru,Çankaya,41.02,44.5,0.294,-0.046,30.94,8.72,306.1,2048.3,0.0,Beysukent Koleji,414.5
+CELL_02376,4,Koru,Çankaya,41.54,45.49,0.299,-0.058,36.54,10.29,0.0,2127.9,0.0,Beysukent Koleji,337.5
+CELL_02377,4,Koru,Çankaya,42.25,46.6,0.164,0.007,54.05,15.22,0.0,1025.9,0.0,Beysukent Koleji,275.7
+CELL_02378,4,Koru,Çankaya,42.72,47.23,0.127,0.088,84.55,23.81,1034.8,1350.2,0.0,Beysukent Koleji,241.3
+CELL_02379,4,Koru,Çankaya,42.02,46.33,0.169,0.128,106.85,30.09,2252.4,1234.7,0.0,Beysukent Koleji,245.9
+CELL_02380,4,Koru,Çankaya,41.47,45.92,0.171,0.113,95.95,27.02,2213.6,1130.0,0.0,Beysukent Koleji,287.8
+CELL_02381,4,Koru,Çankaya,40.83,45.12,0.151,0.071,69.99,19.7,21.4,1263.6,0.0,Beysukent Koleji,353.9
+CELL_02382,4,Koru,Çankaya,40.63,44.78,0.206,0.058,52.41,14.76,0.0,466.0,0.0,İsimsiz Okul/Anaokulu,386.5
+CELL_02383,4,Koru,Çankaya,40.56,44.49,0.236,0.022,22.33,6.29,0.0,405.8,0.0,İsimsiz Okul/Anaokulu,296.0
+CELL_02384,4,Koru,Çankaya,40.06,43.96,0.349,-0.032,23.0,6.48,0.0,763.1,0.0,İsimsiz Okul/Anaokulu,214.3
+CELL_02385,4,Koru,Çankaya,40.2,44.23,0.332,-0.042,75.87,21.37,0.0,1112.7,0.0,İsimsiz Okul/Anaokulu,155.9
+CELL_02386,4,Koru,Çankaya,40.17,44.2,0.256,-0.021,100.96,28.44,0.0,1629.7,0.0,Medisun Hastanesi,103.6
+CELL_02387,4,Koru,Çankaya,39.49,43.28,0.441,-0.117,92.8,26.13,0.0,533.9,4340.6,Medisun Hastanesi,121.9
+CELL_02388,4,Koru,Çankaya,40.16,43.81,0.346,-0.074,97.7,27.51,0.0,1898.1,714.1,Türkiye Noterler Birliği İlkokulu,129.5
+CELL_02389,4,Koru,Çankaya,40.97,44.66,0.343,-0.059,105.64,29.75,0.0,2012.6,0.0,Türkiye Noterler Birliği İlkokulu,96.5
+CELL_02400,4,Koru,Çankaya,39.2,42.57,0.43,-0.145,42.26,11.9,0.0,1864.4,205.5,Beysukent Koleji,554.4
+CELL_02401,4,Koru,Çankaya,40.5,43.98,0.331,-0.049,20.72,5.83,0.0,3469.2,786.3,Beysukent Koleji,478.9
+CELL_02402,4,Koru,Çankaya,42.03,45.97,0.283,-0.003,17.21,4.85,0.0,2993.9,0.0,Beysukent Koleji,414.0
+CELL_02403,4,Koru,Çankaya,42.95,47.27,0.213,0.006,23.91,6.73,0.0,1442.9,0.0,Beysukent Koleji,365.4
+CELL_02404,4,Koru,Çankaya,43.19,47.61,0.161,0.031,31.89,8.98,0.0,2899.2,0.0,Beysukent Koleji,340.1
+CELL_02405,4,Koru,Çankaya,42.8,46.99,0.212,0.017,40.62,11.44,295.8,1453.4,0.0,Beysukent Koleji,343.4
+CELL_02406,4,Koru,Çankaya,41.99,46.43,0.228,-0.007,46.58,13.12,41.7,1943.3,0.0,Beysukent Koleji,374.6
+CELL_02407,4,Koru,Çankaya,40.17,44.42,0.165,-0.002,36.67,10.33,0.0,1647.1,0.0,Beysukent Koleji,427.4
+CELL_02408,4,Koru,Çankaya,38.88,43.1,0.22,-0.015,16.29,4.59,148.5,1260.0,0.0,Medisun Hastanesi,430.2
+CELL_02409,4,Koru,Çankaya,38.61,42.65,0.327,-0.09,7.25,2.05,0.0,1029.6,0.0,Medisun Hastanesi,330.0
+CELL_02410,4,Koru,Çankaya,38.31,42.21,0.363,-0.073,12.73,3.59,0.0,306.5,0.0,Medisun Hastanesi,229.8
+CELL_02411,4,Koru,Çankaya,38.89,42.79,0.322,-0.056,46.91,13.21,0.0,281.2,0.0,Medisun Hastanesi,129.7
+CELL_02412,4,Koru,Çankaya,39.2,43.16,0.224,-0.013,83.37,23.48,0.0,1594.6,0.0,Medisun Hastanesi,29.5
+CELL_02413,4,Koru,Çankaya,39.3,43.02,0.377,-0.082,92.28,25.99,0.0,2178.7,0.0,Medisun Hastanesi,70.7
+CELL_02414,4,Koru,Çankaya,39.37,43.03,0.367,-0.082,90.71,25.55,0.0,2653.2,0.0,Medisun Hastanesi,170.9
+CELL_02415,4,Koru,Çankaya,40.23,44.0,0.301,-0.065,87.58,24.66,0.0,1486.3,0.0,Türkiye Noterler Birliği İlkokulu,195.8
+CELL_02426,4,Koru,Çankaya,39.05,42.67,0.481,-0.183,58.18,16.39,1433.0,1354.1,332.1,Beysukent Koleji,620.3
+CELL_02427,4,Koru,Çankaya,40.12,43.92,0.334,-0.061,40.2,11.32,0.0,2407.8,659.3,Beysukent Koleji,553.8
+CELL_02428,4,Koru,Çankaya,41.14,45.1,0.302,-0.039,18.86,5.31,0.0,3015.6,1005.9,Beysukent Koleji,498.8
+CELL_02429,4,Koru,Çankaya,41.95,46.06,0.297,-0.046,17.52,4.94,0.0,2384.3,155.2,Beysukent Koleji,459.2
+CELL_02430,4,Koru,Çankaya,42.31,46.48,0.195,0.03,19.99,5.62,48.4,1150.6,0.0,Beysukent Koleji,439.4
+CELL_02431,4,Koru,Çankaya,42.07,46.43,0.303,-0.057,26.14,7.36,1781.9,1797.1,0.0,Beysukent Koleji,442.0
+CELL_02432,4,Koru,Çankaya,42.07,46.56,0.276,-0.029,36.58,10.3,1646.9,1574.8,0.0,Beysukent Koleji,466.6
+CELL_02433,4,Koru,Çankaya,40.14,44.22,0.302,-0.045,32.35,9.11,1390.5,263.5,0.0,Beysukent Koleji,510.0
+CELL_02434,4,Koru,Çankaya,37.92,41.96,0.376,-0.084,14.01,3.94,1532.5,0.0,0.0,Medisun Hastanesi,441.7
+CELL_02435,4,Koru,Çankaya,37.12,41.44,0.335,-0.043,7.87,2.22,1782.8,0.0,0.0,Medisun Hastanesi,344.9
+CELL_02436,4,Koru,Çankaya,36.79,41.31,0.336,-0.07,4.66,1.31,1633.2,0.0,0.0,Medisun Hastanesi,250.7
+CELL_02437,4,Koru,Çankaya,37.82,42.15,0.294,-0.021,22.81,6.43,2132.2,320.0,0.0,Medisun Hastanesi,163.9
+CELL_02438,4,Koru,Çankaya,39.02,43.23,0.255,-0.022,45.13,12.71,426.9,1600.6,0.0,Medisun Hastanesi,104.5
+CELL_02439,4,Koru,Çankaya,39.32,43.37,0.326,-0.039,70.61,19.88,0.0,669.5,0.0,Medisun Hastanesi,122.7
+CELL_02440,4,Koru,Çankaya,38.94,42.82,0.338,-0.124,80.38,22.64,189.6,1287.3,0.0,Medisun Hastanesi,198.1
+CELL_02441,4,Koru,Çankaya,39.54,43.59,0.313,-0.122,79.57,22.4,354.5,358.4,0.0,Medisun Hastanesi,289.0

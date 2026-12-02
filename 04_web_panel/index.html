@@ -101,14 +101,14 @@
           <!-- Floating 8-Layer Control Box (Top-Right of Map) -->
           <div class="absolute top-3 right-3 z-[900] w-64 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 overflow-hidden">
             <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (8)</span>
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Harita Katmanları (9)</span>
               <button id="btn-toggle-layers" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
                 Gizle/Göster
               </button>
             </div>
 
             <div id="layer-box-body" class="p-2.5 space-y-2.5 max-h-[68vh] overflow-y-auto text-xs">
-              <!-- 6 Radio Analysis Layers -->
+              <!-- 7 Radio Analysis Layers -->
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">100 m Analiz Katmanı (Tekli)</div>
                 <div class="space-y-1">
@@ -119,6 +119,10 @@
                   <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
                     <input type="radio" name="analysis-layer" value="lst_pred_100m_c" class="accent-teal-600" />
                     <span class="font-medium text-slate-800">ML Eksik Gün Tahmini (°C)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-1 rounded bg-teal-50/60 hover:bg-teal-50 border border-teal-200/70 cursor-pointer">
+                    <input type="radio" name="analysis-layer" value="sim_lst_c" class="accent-teal-600" />
+                    <span class="font-semibold text-teal-900">Simüle LST (°C) — Canlı</span>
                   </label>
                   <label class="flex items-center gap-2 p-1 rounded hover:bg-slate-50 cursor-pointer">
                     <input type="radio" name="analysis-layer" value="priority_score" class="accent-teal-600" />
@@ -299,44 +303,101 @@
           </button>
         </section>
 
-        <!-- Modül B2: Doğrulanmış Ankara Soğutucu Ağaç Türleri (ABB & OGM & TS 8146) -->
-        <section id="species-panel-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Doğrulanmış Botanik &amp; Altyapı Önerisi</div>
-              <h3 class="text-sm font-extrabold text-slate-900 leading-tight mt-0.5">Önerilen Ankara Soğutucu Ağaç Türleri</h3>
-            </div>
-            <span id="species-count-badge" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              — Tür
-            </span>
-          </div>
-
-          <p id="species-mahalle-note" class="text-[11px] text-slate-600 leading-snug bg-emerald-50/50 border border-emerald-100 rounded-lg px-2.5 py-1.5">
-            Seçili mahalle dokusuna uygun ABB &amp; OGM doğrulanmış türler yükleniyor…
-          </p>
-
-          <div id="species-list" class="space-y-2"></div>
-
-          <button id="btn-toggle-species" class="hidden w-full py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
-            Tüm Türleri Göster
-          </button>
-
-          <div id="species-standards-strip" class="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-2 text-[10px] text-slate-600 space-y-1">
-            <div><strong class="text-slate-800">TS 8146 Altyapı:</strong> Boru hattına ≥ 2,5 m • Kaldırım ≥ 1,5 m • Açık kök alanı ≥ 3 m²</div>
-            <div><strong class="text-slate-800">ABB Sulama &amp; FAO-56 ET₀:</strong> İlk 4 yıl haftada 1, sonra ayda 1 • Ankara ET₀: 900–1.200 mm/yıl (WUCOLS IV)</div>
-          </div>
-        </section>
-
-        <!-- Modül C: Etkileşimli Müdahale Senaryosu Karşılaştırma Motoru -->
+        <!-- Modül C: Gerçek Veri Tabanlı İklim, Asfalt & Ağaçlandırma Simülatörü -->
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Müdahale Senaryosu Simülatörü</div>
-              <h3 class="text-sm font-extrabold text-slate-900">Termal Etki, Maliyet & Su Parametreleri</h3>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Gerçek Veri Simülatörü (Repo Entegre)</div>
+              <h3 class="text-sm font-extrabold text-slate-900">İklim Rejimi, Asfalt Türü &amp; Ağaçlandırma</h3>
             </div>
-            <button id="btn-reset-scenario" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
-              Varsayılana Sıfırla
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-show-sim-map" class="px-2.5 py-1 rounded-md bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-semibold transition shadow-sm">
+                Haritada Göster
+              </button>
+              <button id="btn-reset-scenario" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
+                Sıfırla
+              </button>
+            </div>
+          </div>
+
+          <!-- Mahalle Öncesi -> Sonrası Canlı Simülasyon Özeti -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-orange-50 border border-orange-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-orange-800 font-medium">Baz Gerçek LST</div>
+              <div id="sim-base-lst" class="text-sm font-extrabold text-orange-950">—</div>
+            </div>
+            <div class="bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-teal-800 font-medium">Simüle Ort. LST</div>
+              <div id="sim-after-lst" class="text-sm font-extrabold text-teal-950">—</div>
+            </div>
+            <div class="bg-slate-900 text-white rounded-lg px-2.5 py-1.5">
+              <div class="text-[10px] text-slate-300 font-medium">Birleşik Fark</div>
+              <div id="sim-net-delta" class="text-sm font-extrabold text-teal-300">—</div>
+            </div>
+          </div>
+
+          <!-- 1. Gerçek Uydu İklim Rejimi Seçici -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1.5">
+            <label for="sim-climate-regime" class="block text-[11px] font-bold text-slate-800">
+              1. Uydu İklim Rejimi (Gerçek Landsat 8/9 + ERA5)
+            </label>
+            <select id="sim-climate-regime" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+            <div id="sim-regime-meta" class="text-[10px] font-semibold text-slate-700 bg-white border border-slate-200 rounded px-2 py-1"></div>
+            <p id="sim-regime-desc" class="text-[10px] text-slate-600 leading-snug"></p>
+          </div>
+
+          <!-- 2. Asfalt / Serin Kaplama Türü & Kapsam Alanı -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
+            <div>
+              <label for="sim-pavement-type" class="block text-[11px] font-bold text-slate-800 mb-1">
+                2. Asfalt / Serin Kaplama Türü (Hakemli Saha Verisi)
+              </label>
+              <select id="sim-pavement-type" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+            </div>
+
+            <div>
+              <label for="sim-target-scope" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Uygulama Alanı Kapsamı (OSM Gerçek m²)
+              </label>
+              <select id="sim-target-scope" class="w-full text-xs font-medium bg-white border border-slate-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="road_and_roof">Asfalt Yollar + Otopark + Bina Çatısı (Tam Paket)</option>
+                <option value="road_only">Yalnız Asfalt Yollar &amp; Otoparklar (Belediye Asfaltı)</option>
+              </select>
+            </div>
+
+            <div id="sim-porous-warning" class="hidden rounded-md bg-red-50 border border-red-300 px-2.5 py-2 text-[11px] text-red-900 font-semibold leading-snug">
+              ⚠️ Kuru Gündüz Isınma Uyarısı (Materials 2021): Gözenekli asfalt kuru yaz gündüzünde boşluklu yapısı nedeniyle yüzeyi +1 ila +5 °C DAHA SICAK tutar!
+            </div>
+            <p id="sim-pavement-note" class="text-[10px] text-slate-600 leading-snug"></p>
+          </div>
+
+          <!-- 3. Ankara Doğrulanmış Ağaç Türü Seçimi -->
+          <div class="bg-emerald-50/50 border border-emerald-200 rounded-lg p-2.5 space-y-2">
+            <div>
+              <label for="sim-tree-species" class="block text-[11px] font-bold text-emerald-950 mb-1">
+                3. Ankara Ağaç Türü (ABB, OGM 2026 &amp; WUCOLS IV)
+              </label>
+              <select id="sim-tree-species" class="w-full text-xs font-medium bg-white border border-emerald-300 rounded-md px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <div class="bg-white border border-emerald-200 rounded px-2 py-1">
+                <span class="text-slate-500">Taç İzdüşümü:</span>
+                <div id="sim-sp-crown" class="font-bold text-slate-800">—</div>
+              </div>
+              <div class="bg-white border border-emerald-200 rounded px-2 py-1">
+                <span class="text-slate-500">Tahmini Fidan Adedi:</span>
+                <div id="sim-sp-count" class="font-bold text-emerald-800">—</div>
+              </div>
+              <div class="bg-white border border-emerald-200 rounded px-2 py-1">
+                <span class="text-slate-500">WUCOLS Su İhtiyacı:</span>
+                <div id="sim-sp-wucols" class="font-bold text-slate-800">—</div>
+              </div>
+              <div class="bg-white border border-emerald-200 rounded px-2 py-1">
+                <span class="text-slate-500">OGM Fidan Fiyatı:</span>
+                <div id="sim-sp-ogm" class="font-bold text-slate-800 truncate">—</div>
+              </div>
+            </div>
+            <p id="sim-sp-role" class="text-[10px] text-emerald-900 leading-snug"></p>
           </div>
 
           <!-- 4 Sliders -->
@@ -354,15 +415,15 @@
                 <span class="text-slate-700 font-medium">Ağaçlandırma Yıllık Sulama İhtiyacı</span>
                 <span id="lbl-water-agac" class="font-bold text-slate-900">180 L/m²/yıl</span>
               </div>
-              <input id="sl-water-agac" type="range" min="50" max="400" step="10" value="180" class="eco-slider" />
+              <input id="sl-water-agac" type="range" min="50" max="700" step="10" value="180" class="eco-slider" />
             </div>
 
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-700 font-medium">Serin Çatı / Serin Kaplama Maliyeti</span>
+                <span class="text-slate-700 font-medium">Asfalt / Serin Kaplama Maliyeti</span>
                 <span id="lbl-cost-serin" class="font-bold text-slate-900">650 TL/m²</span>
               </div>
-              <input id="sl-cost-serin" type="range" min="250" max="1500" step="25" value="650" class="eco-slider" />
+              <input id="sl-cost-serin" type="range" min="0" max="1500" step="25" value="650" class="eco-slider" />
             </div>
 
             <div class="pt-1 border-t border-slate-200">
@@ -374,6 +435,16 @@
                 <span id="lbl-coverage" class="font-extrabold text-teal-800">%100</span>
               </div>
               <input id="sl-coverage" type="range" min="10" max="100" step="5" value="100" class="eco-slider" />
+            </div>
+          </div>
+
+          <!-- 4 Mahalle Öncesi vs Sonrası Karşılaştırma Grafiği -->
+          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+            <div class="text-[11px] font-bold text-slate-800 mb-1.5">
+              4 Pilot Mahalle: Baz Gerçek LST vs. Simüle LST (°C)
+            </div>
+            <div class="h-36 w-full">
+              <canvas id="simCompareChart"></canvas>
             </div>
           </div>
 
@@ -487,6 +558,19 @@
             </table>
           </div>
 
+          <!-- Resmî Türkiye & Ankara Asfalt Envanteri (real_data) -->
+          <details class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px]">
+            <summary class="font-bold text-slate-800 cursor-pointer select-none">
+              📊 Türkiye &amp; Ankara Resmî Asfalt Envanteri (ASMÜD, KGM, İSFALT, ABB)
+            </summary>
+            <div class="mt-2 space-y-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Türkiye Geneli</div>
+              <div id="sim-context-turkey" class="grid grid-cols-1 gap-1.5"></div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 pt-1">Ankara İli &amp; Belediyeler</div>
+              <div id="sim-context-ankara" class="grid grid-cols-1 gap-1.5"></div>
+            </div>
+          </details>
+
           <!-- Bilimsel Literatür & Sınırlar Notu -->
           <div class="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1">
             <div class="font-bold text-slate-800 flex items-center gap-1">
@@ -494,9 +578,37 @@
             </div>
             <p class="leading-relaxed">
               • <strong>Ağaçlandırma:</strong> Literatürde sabit <em>"1 m² = X °C"</em> birimi yoktur. %1 yeşil alan artışı LST'yi 0,029–0,102 °C düşürür (He 2025, Wu 2024); park çekirdeği sıcaklık farkı 1,0–2,5 °C'dir (Selim 2023, Peng 2014).<br/>
-              • <strong>Serin Yüzey / Asfalt:</strong> Yüksek albedolu açık renkli/pigmentli kaplamalar yüzeyde 4–12 °C serinlik sağlar (Badin 2021, Kappou 2022, Stüwe 2024). Gözenekli asfalt kuru koşullarda ısı tutar.<br/>
+              • <strong>Asfalt &amp; Serin Kaplama:</strong> CoolSeal (Schneider vd. 2023, <em>Nature Communications</em>) yüzeyde -4,5 ila -8,4 °C serinlik sağlar; ancak öğle saatinde yansıyan kısa dalga radyasyon (T<sub>mrt</sub>) nedeniyle gölge/ağaçlandırma ile karma uygulanması önerilir. Gözenekli asfalt kuru yaz gündüzünde +1 ila +5 °C ısınır (<em>Materials</em> 2021).<br/>
               • <strong>Hava Sıcaklığı:</strong> Hava sıcaklığı tepkisi yüzey değişiminin yalnızca %15–30'udur (Li 2025). Kesin mikro-iklim tasarımı için ENVI-met / CFD simülasyonu gereklidir.
             </p>
+          </div>
+        </section>
+
+        <!-- Modül C2: Doğrulanmış Ankara Soğutucu Ağaç Türleri Kataloğu (ABB, OGM 2025–2026 & TS 8146) -->
+        <section id="species-panel-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Doğrulanmış Botanik &amp; Altyapı Kataloğu</div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-tight mt-0.5">Önerilen Ankara Soğutucu Ağaç Türleri</h3>
+            </div>
+            <span id="species-count-badge" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              — Tür
+            </span>
+          </div>
+
+          <p id="species-mahalle-note" class="text-[11px] text-slate-600 leading-snug bg-emerald-50/50 border border-emerald-100 rounded-lg px-2.5 py-1.5">
+            Seçili mahalle dokusuna uygun ABB &amp; OGM doğrulanmış türler yükleniyor…
+          </p>
+
+          <div id="species-list" class="space-y-2"></div>
+
+          <button id="btn-toggle-species" class="hidden w-full py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
+            Tüm Türleri Göster
+          </button>
+
+          <div id="species-standards-strip" class="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-2 text-[10px] text-slate-600 space-y-1">
+            <div><strong class="text-slate-800">TS 8146 Altyapı:</strong> Boru hattına ≥ 2,5 m • Kaldırım ≥ 1,5 m • Açık kök alanı ≥ 3 m²</div>
+            <div><strong class="text-slate-800">ABB Sulama &amp; FAO-56 ET₀:</strong> İlk 4 yıl haftada 1, sonra ayda 1 • Ankara ET₀: 900–1.200 mm/yıl (WUCOLS IV)</div>
           </div>
         </section>
 
@@ -506,7 +618,7 @@
     <!-- Modül D: Sabit Bilimsel Alt Bilgi (Footer) -->
     <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 px-3 lg:px-5 py-1.5 text-[11px] flex items-center justify-between gap-2 shrink-0">
       <span class="truncate">
-        Veri Dönemi: 2023–2026 Yaz (62 Gerçek Sahne, 100.902 Gözlem) | Kaynaklar: USGS Landsat 8/9 C2 L2, Copernicus Sentinel-2 L2A &amp; ERA5-Land, WorldPop 2025, TÜİK ADNKS 2025, © OpenStreetMap (ODbL), ABB &amp; OGM 2025–2026, TS 8146
+        Veri Dönemi: 2023–2026 Yaz (62 Gerçek Sahne, 100.902 Gözlem) | Kaynaklar: USGS Landsat 8/9 C2 L2, Sentinel-2 L2A &amp; ERA5-Land, WorldPop/TÜİK 2025, OSM, ASMÜD/KGM/İSFALT/ABB Asfalt, OGM 2025–2026, TS 8146
       </span>
       <span class="text-slate-400 shrink-0 hidden md:inline">GAZİ AiTECH 2026 — EcoPulse MVP</span>
     </footer>
@@ -607,6 +719,8 @@
             <li>• <strong>OpenStreetMap (Bina, Yol, Park, Okul &amp; Sağlık — ODbL):</strong> <a class="text-teal-700 underline" href="https://overpass-api.de/api/interpreter" target="_blank" rel="noopener">Overpass API</a> &amp; <a class="text-teal-700 underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM Lisansı</a></li>
             <li>• <strong>ABB Kentsel Ağaç Türü Rehberleri (66 Doğrulanmış Tür):</strong> Ankara Büyükşehir Belediyesi Çevre Koruma ve Kontrol Dairesi Başkanlığı (<em>Yerli Yapraklı &amp; Yerli İbreli Ağaç ve Ağaççıklar</em>)</li>
             <li>• <strong>Fidan Maliyeti, Su İhtiyacı &amp; Altyapı Normları:</strong> <a class="text-teal-700 underline" href="https://www.ogm.gov.tr/" target="_blank" rel="noopener">OGM 2025–2026 Fidan Satış Fiyat Listeleri</a>, UCANR WUCOLS IV, MGM Ankara FAO-56 ET₀ ve <strong>TS 8146</strong> Şehiriçi Yol ve Meydan Ağaçlandırması Standardı</li>
+            <li>• <strong>Türkiye &amp; Ankara Resmî Asfalt Envanteri:</strong> <a class="text-teal-700 underline" href="https://www.asmud.org.tr/Tair.asp" target="_blank" rel="noopener">ASMÜD 2024</a> (26,7M ton BSK), <a class="text-teal-700 underline" href="https://www.kgm.gov.tr/" target="_blank" rel="noopener">KGM 01.01.2026</a> (Ankara 1.806,8 km), İSFALT 2024 (s. 50), ABB 2024 (2,54M ton) &amp; Çankaya 2024</li>
+            <li>• <strong>Hakemli Asfalt Saha Soğuma Ölçümleri (DOI):</strong> <a class="text-teal-700 underline" href="https://doi.org/10.1038/s41467-023-36972-5" target="_blank" rel="noopener">Schneider vd. 2023 (<em>Nature Communications</em>)</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/ma14123431" target="_blank" rel="noopener"><em>Materials</em> 2021</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/coatings9120802" target="_blank" rel="noopener"><em>Coatings</em> 2019</a>, <a class="text-teal-700 underline" href="https://doi.org/10.3390/buildings11030094" target="_blank" rel="noopener"><em>Buildings</em> 2021</a> &amp; <a class="text-teal-700 underline" href="https://doi.org/10.3390/ma19235080" target="_blank" rel="noopener"><em>Materials</em> 2026</a></li>
           </ul>
         </div>
       </div>
@@ -623,11 +737,11 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js"></script>
-  <script src="js/warnings.js"></script>
-  <script src="js/scenario.js"></script>
-  <script src="js/panel.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/utils.js?v=20261202"></script>
+  <script src="js/warnings.js?v=20261202"></script>
+  <script src="js/scenario.js?v=20261202"></script>
+  <script src="js/panel.js?v=20261202"></script>
+  <script src="js/map.js?v=20261202"></script>
+  <script src="js/app.js?v=20261202"></script>
 </body>
 </html>

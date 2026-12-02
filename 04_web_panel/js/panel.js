@@ -408,7 +408,12 @@ window.EcoPanel = (() => {
             <div><span class="text-slate-500">Boy / Taç:</span> <strong>${escHtml(heightTxt)}</strong> / ${escHtml(crownTxt)}</div>
             <div><span class="text-slate-500">WUCOLS Kₛ:</span> <strong>${escHtml(sp.wucols_ks_category)}</strong>${escHtml(ksRange)}</div>
             <div class="col-span-2"><span class="text-slate-500">Kuraklık:</span> ${escHtml(sp.drought_tolerance)}</div>
-            <div class="col-span-2"><span class="text-slate-500">Fidan (2025–26):</span> <span class="font-medium text-slate-800">${escHtml(priceTxt)}</span></div>
+            <div class="col-span-2 flex items-center justify-between gap-2">
+              <div class="truncate"><span class="text-slate-500">Fidan (2025–26):</span> <span class="font-medium text-slate-800">${escHtml(priceTxt)}</span></div>
+              <button type="button" data-pick-species="${escHtml(sp.id)}" class="shrink-0 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold transition">
+                Simülatörde Seç
+              </button>
+            </div>
           </div>
 
           ${hasRisk ? `
@@ -419,6 +424,17 @@ window.EcoPanel = (() => {
         </div>
       `;
     }).join("");
+
+    listEl.querySelectorAll("[data-pick-species]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const spId = btn.getAttribute("data-pick-species");
+        if (window.EcoScenario && typeof window.EcoScenario.selectSpecies === "function") {
+          window.EcoScenario.selectSpecies(spId);
+          const simSelect = document.getElementById("sim-tree-species");
+          if (simSelect) simSelect.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
 
     if (toggleBtn) {
       if (species.length > previewCount) {
@@ -500,26 +516,32 @@ window.EcoPanel = (() => {
 
       ${sc ? `
       <div class="print-card">
-        <div style="font-weight:700;margin-bottom:6px;">
-          Müdahale Senaryosu & Termal Etki Karşılaştırması
+        <div style="font-weight:700;margin-bottom:4px;">
+          Gerçek Veri Simülasyonu &amp; Termal Etki Karşılaştırması
           <span style="font-weight:400;font-size:8.5pt;color:#475569;">
-            (Birimler: Ağaç ${EcoUtils.fmtInt(sc.params.costAgac)} TL/m², Sulama ${EcoUtils.fmtInt(sc.params.waterAgac)} L/m²/yıl, Serin Yüzey ${EcoUtils.fmtInt(sc.params.costSerin)} TL/m², Kapsam: %${sc.params.coveragePct || 100})
+            (Rejim: ${escHtml(sc.regimeLabel || "2023–2026 Yaz Ort.")} | Asfalt: ${escHtml(sc.pavementName || "Serin Kaplama")} | Kapsam: %${sc.params.coveragePct || 100})
           </span>
+        </div>
+        <div style="font-size:8.5pt;color:#0f172a;margin-bottom:6px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 8px;border-radius:4px;">
+          <strong>Baz Gerçek LST:</strong> ${EcoUtils.fmtDec(sc.baselineLst, 2)} °C →
+          <strong>Simüle Ort. LST:</strong> ${EcoUtils.fmtDec(sc.simulatedLst, 2)} °C
+          (<strong>Birleşik Fark:</strong> ${sc.combinedMidDelta > 0.005 ? "+" : ""}${EcoUtils.fmtDec(sc.combinedMidDelta, 2)} °C)
+          ${sc.speciesName ? ` | <strong>Seçili Tür:</strong> ${escHtml(sc.speciesName)} (~${EcoUtils.fmtInt(sc.estimatedTrees)} fidan)` : ""}
         </div>
         <table class="print-table">
           <thead>
             <tr>
               <th>Ölçüt</th>
               <th>Ağaçlandırma / Küçük Park</th>
-              <th>Serin Çatı / Serin Kaplama</th>
+              <th>Asfalt / Serin Kaplama</th>
             </tr>
           </thead>
           <tbody>
             <tr><td>Uygulanan Alan (m²)</td><td>${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>${EcoUtils.fmtInt(sc.alanSerin)} m²</td></tr>
             <tr><td>Mahalle Örtü Payı (ΔÖrtü %)</td><td>+%${EcoUtils.fmtDec(sc.agacCoverPct, 1)}</td><td>+%${EcoUtils.fmtDec(sc.serinCoverPct, 1)}</td></tr>
-            <tr style="background:#f0fdf4;"><td><strong>Tahmini Mahalle LST Soğuma Potansiyeli</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.lstAgacMax, 2)} °C</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C</strong></td></tr>
-            <tr><td>Doğrudan Müdahale Yüzeyi Soğuması</td><td>-${EcoUtils.fmtDec(sc.localParkMin, 1)} ila -${EcoUtils.fmtDec(sc.localParkMax, 1)} °C (Park İçi)</td><td>-${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila -${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kaplama)</td></tr>
-            <tr><td>Tahmini Hissedilen Hava Sıcaklığı (Li 2025: %15–30)</td><td>-${EcoUtils.fmtDec(sc.airAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.airAgacMax, 2)} °C</td><td>-${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong>Tahmini Mahalle LST Etkisi</strong></td><td><strong>-${EcoUtils.fmtDec(sc.lstAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.lstAgacMax, 2)} °C</strong></td><td><strong>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila +${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C (Isınma!)` : `-${EcoUtils.fmtDec(sc.lstSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.lstSerinMax, 2)} °C`}</strong></td></tr>
+            <tr><td>Doğrudan Müdahale Yüzeyi Etkisi</td><td>-${EcoUtils.fmtDec(sc.localParkMin, 1)} ila -${EcoUtils.fmtDec(sc.localParkMax, 1)} °C (Park İçi)</td><td>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila +${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kuru Isınma!)` : `-${EcoUtils.fmtDec(sc.surfaceSerinMin, 1)} ila -${EcoUtils.fmtDec(sc.surfaceSerinMax, 1)} °C (Kaplama)`}</td></tr>
+            <tr><td>Tahmini Hissedilen Hava Sıcaklığı (Li 2025: %15–30)</td><td>-${EcoUtils.fmtDec(sc.airAgacMin, 2)} ila -${EcoUtils.fmtDec(sc.airAgacMax, 2)} °C</td><td>${sc.isWarmingRisk ? `+${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila +${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C` : `-${EcoUtils.fmtDec(sc.airSerinMin, 2)} ila -${EcoUtils.fmtDec(sc.airSerinMax, 2)} °C`}</td></tr>
             <tr><td>Erişilen Nüfus (kişi)</td><td>${EcoUtils.fmtInt(sc.popAgac)} kişi</td><td>${EcoUtils.fmtInt(sc.popSerin)} kişi</td></tr>
             <tr><td>Yeşil Alan Değişimi</td><td>+${EcoUtils.fmtInt(sc.alanAgac)} m²</td><td>0 m²</td></tr>
             <tr><td>Yaklaşık Maliyet (TL)</td><td>${EcoUtils.fmtInt(sc.maliyetAgac)} TL</td><td>${EcoUtils.fmtInt(sc.maliyetSerin)} TL</td></tr>

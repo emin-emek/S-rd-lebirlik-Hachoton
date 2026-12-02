@@ -46,6 +46,8 @@ window.EcoUtils = (() => {
       is_buffer: Number(raw.is_buffer) === 1,
       lst_obs_c: Number(raw.lst_obs_c ?? raw.lst_celsius ?? 0),
       lst_pred_100m_c: Number(raw.lst_pred_100m_c ?? raw.lst_pred_100m ?? 0),
+      sim_base_c: Number(raw.lst_obs_c ?? raw.lst_celsius ?? 0),
+      sim_lst_c: Number(raw.lst_obs_c ?? raw.lst_celsius ?? 0),
       ndvi: Number(raw.ndvi ?? raw.ndvi_100m ?? 0),
       ndbi: Number(raw.ndbi ?? raw.ndbi_100m ?? 0),
       r_ndvi: Number(raw.r_ndvi ?? 0),
@@ -178,6 +180,23 @@ window.EcoUtils = (() => {
       midLabel: "38 °C",
       maxLabel: "54+ °C",
       formatTooltip: (p) => `${p.mahalle_adi} | ML Tahmin LST: ${fmtDec(p.lst_pred_100m_c, 1)} °C`
+    },
+    sim_lst_c: {
+      key: "sim_lst_c",
+      title: "Simüle Edilmiş Yüzey Sıcaklığı (LST)",
+      shortLabel: "Simüle LST",
+      unit: "°C",
+      stops: LST_STOPS,
+      minLabel: "22 °C",
+      midLabel: "38 °C",
+      maxLabel: "54+ °C",
+      formatTooltip: (p) => {
+        const base = Number.isFinite(p.sim_base_c) ? p.sim_base_c : p.lst_obs_c;
+        const sim = Number.isFinite(p.sim_lst_c) ? p.sim_lst_c : base;
+        const diff = sim - base;
+        const sign = diff > 0.005 ? "+" : "";
+        return `${p.mahalle_adi} | Baz: ${fmtDec(base, 1)} °C → Simüle: ${fmtDec(sim, 1)} °C (${sign}${fmtDec(diff, 2)} °C)`;
+      }
     },
     priority_score: {
       key: "priority_score",

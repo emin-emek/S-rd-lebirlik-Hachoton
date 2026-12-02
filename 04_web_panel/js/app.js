@@ -39,7 +39,7 @@
   }
 
   try {
-    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, speciesRes] = await Promise.all([
+    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, simRes, speciesRes] = await Promise.all([
       fetch("data/ankara_final_100m.geojson"),
       fetch("data/pilot_mahalleler.geojson"),
       fetch("data/mahalle_senaryo_ozet.json"),
@@ -47,6 +47,7 @@
       fetch("data/bounds.json"),
       fetch("data/validation_metrics.json"),
       fetch("data/sensitivity_report.csv"),
+      fetch("data/simulation_presets.json"),
       fetch("data/ankara_agac_turleri.json").catch(() => ({ ok: false }))
     ]);
 
@@ -54,7 +55,7 @@
       throw new Error("Veri dosyaları yüklenemedi. Lütfen uygulamayı bir web sunucusu (Live Server) üzerinden açın.");
     }
 
-    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText, speciesDataset] =
+    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText, simulationPresets, speciesDataset] =
       await Promise.all([
         gridRes.json(),
         pilotRes.ok ? pilotRes.json() : null,
@@ -63,6 +64,7 @@
         boundsRes.ok ? boundsRes.json() : null,
         valRes.ok ? valRes.json() : null,
         sensRes.ok ? sensRes.text() : "",
+        simRes.ok ? simRes.json() : null,
         speciesRes.ok ? speciesRes.json() : null
       ]);
 
@@ -71,7 +73,11 @@
 
     // Initialize Modules
     EcoWarnings.init(validationMetrics, sensitivityRows);
-    EcoScenario.init();
+    EcoScenario.init({
+      simulationPresets,
+      allMahalles: summaryData.mahalle_summaries || [],
+      onSimulationUpdate: (fn) => EcoMap.applySimulation(fn)
+    });
     EcoPanel.init((mahalleCode) => {
       selectMahalle(mahalleCode, false);
     });
