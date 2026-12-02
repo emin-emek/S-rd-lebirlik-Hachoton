@@ -120,10 +120,12 @@ window.EcoPanel = (() => {
       isCell: false,
       title: mahalleSummary.mahalle_adi,
       subtitle: `${mahalleSummary.ilce} • #${mahalleSummary.priority_rank} Öncelik Sırası`,
+      rank: mahalleSummary.priority_rank,
       priority: mahalleSummary.priority_score,
       h: mahalleSummary.h_score,
       e: mahalleSummary.e_score,
       v: mahalleSummary.v_score,
+      lstObs: mahalleSummary.mean_lst_obs_c,
       lstPred: mahalleSummary.mean_lst_pred_c,
       pop: mahalleSummary.calibrated_pop_total,
       vulnRatio: mahalleSummary.vulnerable_share,
@@ -146,6 +148,7 @@ window.EcoPanel = (() => {
 
     renderCommon({
       isCell: true,
+      isBuffer: Boolean(cellProps.is_buffer),
       cellId: cellProps.cell_id,
       title: `${cellProps.mahalle_adi} — Hücre ${cellProps.cell_id}`,
       subtitle: `${mahalleSummary?.ilce || cellProps.ilce} • ${cellProps.is_buffer ? "500 m Tampon Kuşağı" : "Çekirdek Analiz Hücresi"} (100×100 m)`,
@@ -259,8 +262,48 @@ window.EcoPanel = (() => {
       }
     }
 
-    // 3-Sentence Turkish Summary
-    setText("diag-summary-tr", d.summaryTr);
+    // 3-Sentence Turkish Decision Summary (dynamic for both Mahalle & 100 m Cell)
+    setText("diag-summary-tr", buildDecisionSummaryTr(d));
+  }
+
+  function buildDecisionSummaryTr(d) {
+    const okul = d.facilities?.okul ?? 0;
+    const saglik = d.facilities?.saglik ?? 0;
+    const action = d.suggestedAction || "Karma Paket";
+    const isRegional = /Bölgesel/i.test(action);
+    const ndbiPct = EcoUtils.fmtDec((d.rNdbi || 0) * 100, 1);
+    const ndviPct = EcoUtils.fmtDec((d.rNdvi || 0) * 100, 1);
+
+    if (d.isCell) {
+      const zoneLabel = d.isBuffer ? "500 m tampon kuşağı" : "mahalle çekirdeği";
+      const s1 =
+        `Seçili 100×100 m hücre (${d.cellId} — ${zoneLabel}) için gerçek gözlenen LST ${EcoUtils.fmtDec(d.lstObs, 1)} °C ` +
+        `(XGBoost tahmini ${EcoUtils.fmtDec(d.lstPred, 1)} °C), kalibre nüfus ${EcoUtils.fmtInt(d.pop)} kişi ve ` +
+        `öncelik puanı ${EcoUtils.fmtDec(d.priority, 2)} / 1,00 olarak hesaplanmıştır.`;
+      const s2 = ((d.rNdbi || 0) + (d.rNdvi || 0)) <= 0.001
+        ? "Bu hücrede pozitif yerel yüzey SHAP katkısı ≤ 0 olduğundan yüzey ısınması yerel betonlaşma veya bitki eksikliğinden çok bölgesel meteorolojik koşullarla ilişkilidir."
+        : `Hücrenin yerel SHAP analizinde pozitif yüzey ısınma katkısı içinde yapılaşma yoğunluğu (r_NDBI) payı %${ndbiPct}, bitki örtüsü eksikliği (r_NDVI) payı %${ndviPct} olarak ölçülmüştür.`;
+      const prox = d.nearCritical && d.nearestName
+        ? `Bu hücre en yakın kritik tesise (${d.nearestName}, ${EcoUtils.fmtInt(d.nearestDist)} m) 300 m içinde yer almaktadır; `
+        : (Number.isFinite(d.nearestDist) ? `En yakın kritik tesis ${EcoUtils.fmtInt(d.nearestDist)} m uzaklıktadır; ` : "");
+      const s3 = isRegional
+        ? `${prox}yerel yüzey açığı baskın olmadığı için fiziksel yüzey müdahalesi önceliği düşük olup aşırı sıcak günlerde erken uyarı önerilir.`
+        : `${prox}bu hücre için öne çıkan ön değerlendirme paketi '${action}' olup uygulama öncesi saha etüdü gereklidir.`;
+      return `${s1} ${s2} ${s3}`;
+    }
+
+    const s1 =
+      `${d.title} çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması ` +
+      `${EcoUtils.fmtDec(d.lstObs, 1)} °C (XGBoost tahmini ${EcoUtils.fmtDec(d.lstPred, 1)} °C) olup, ` +
+      `${EcoUtils.fmtInt(d.pop)} kalibre nüfus ve %${EcoUtils.fmtDec((d.vulnRatio || 0) * 100, 1)} hassas yaş grubu payı ile ` +
+      `öncelik sıralamasında ${d.rank}. sıradadır (Öncelik puanı: ${EcoUtils.fmtDec(d.priority, 2)} / 1,00).`;
+    const s2 = (d.posSurfaceCells || 0) > 0
+      ? `Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde ${d.coreCells} çekirdek hücrenin ${d.posSurfaceCells} tanesinde pozitif yüzey ısınma katkısı ölçülmüş; bu hücrelerde göreli yüzey payı yapılaşma (r_NDBI) %${ndbiPct} ve bitki eksikliği (r_NDVI) %${ndviPct} olarak bulunmuştur.`
+      : "Çekirdek hücrelerde pozitif yerel yüzey SHAP katkısı ≤ 0 olduğundan yüzey ısınması yerel doku eksikliğinden çok bölgesel meteorolojik koşullarla ilişkilidir.";
+    const s3 = isRegional
+      ? `Hücrelerin önemli bölümünde yerel beton/yeşil açığı baskın olmadığından (bölgesel meteoroloji baskın) fiziksel yüzey müdahalesi önceliği düşüktür; çevredeki ${okul} okul ve ${saglik} sağlık tesisi için aşırı sıcak dalgalarında erken uyarı ve mevcut yeşil dokunun korunması önerilir.`
+      : `Hücre bazlı çoğunluk dağılımı, çevredeki ${okul} okul ve ${saglik} sağlık tesisi ile OSM uygunluk alanları birlikte değerlendirildiğinde öne çıkan ön değerlendirme paketi '${action}' olup, kesin uygulama öncesinde saha etüdü gereklidir.`;
+    return `${s1} ${s2} ${s3}`;
   }
 
   function updateBar(key, val) {
@@ -515,7 +558,7 @@ window.EcoPanel = (() => {
 
       <div class="print-card">
         <div style="font-weight:700;margin-bottom:4px;">Karar Özeti</div>
-        <div style="font-size:9.8pt;line-height:1.45;">${s.summary_tr}</div>
+        <div style="font-size:9.8pt;line-height:1.45;">${escHtml(document.getElementById("diag-summary-tr")?.textContent || s.summary_tr)}</div>
       </div>
 
       ${sc && sc.combined ? `
