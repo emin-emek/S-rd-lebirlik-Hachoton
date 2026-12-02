@@ -18,3 +18,6 @@ env/
 
 # Modül 2 geçici raster kopyaları (Kök dizindeki lst_downscaled_30m.tif korunur, outputs içindeki çift kopya hariç tutulabilir)
 outputs/lst_downscaled_30m.tif
+
+# Ankara Serin Çatı geçici indirme ara kayıtları
+ankara_serin_cati/.cache/
