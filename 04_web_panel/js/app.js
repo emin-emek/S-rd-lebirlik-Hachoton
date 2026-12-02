@@ -158,7 +158,7 @@
       if (compareBar) compareBar.classList.toggle("hidden", !isSim);
       if (diagPanel) diagPanel.classList.toggle("hidden", isSim);
       if (crPanel) crPanel.classList.toggle("hidden", isSim);
-      if (spPanel) spPanel.classList.toggle("hidden", isSim);
+      if (spPanel) spPanel.classList.toggle("hidden", !isSim);
       if (simPanel) simPanel.classList.toggle("hidden", !isSim);
 
       // Show simulation map layers (Simüle LST & ΔLST) only in Simulator mode
