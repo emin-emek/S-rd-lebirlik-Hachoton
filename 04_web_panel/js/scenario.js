@@ -23,8 +23,8 @@ window.EcoScenario = (() => {
     roofMaterialId: "elastomeric_white",
     roofScope: "shap_dark_025",
     speciesId: "celtis_australis",
-    costAgac: 1200,
-    waterAgac: 525,
+    costAgac: 3275, // TL/ağaç (OGM 2025-2026 fidan + TS 8146 3 m² çukur/dikim)
+    waterAgac: 525, // L/m²/yıl (WUCOLS IV; TS 8146 kök alanına uygulanır)
     costAsphalt: 650,
     costRoof: 450
   };
@@ -87,6 +87,18 @@ window.EcoScenario = (() => {
       ? Number(sp.cooling_efficiency_factor)
       : (isConifer ? 0.75 : (ksMid < 0.45 ? 0.90 : 1.00));
 
+    const rootPitM2 = Number.isFinite(Number(sp.ts8146_root_pit_m2))
+      ? Number(sp.ts8146_root_pit_m2)
+      : (dMid <= 5.0 ? 2.0 : 3.0);
+    const ogmSeedlingTl = Number.isFinite(Number(sp.ogm_seedling_mid_tl)) ? Number(sp.ogm_seedling_mid_tl) : 500;
+    const pitPrepTl = Number.isFinite(Number(sp.ts8146_pit_prep_tl)) ? Number(sp.ts8146_pit_prep_tl) : Math.round(rootPitM2 * 850);
+    const defaultCostPerTree = Number.isFinite(Number(sp.default_cost_per_tree_tl))
+      ? Number(sp.default_cost_per_tree_tl)
+      : Math.round(ogmSeedlingTl + pitPrepTl);
+    const defaultWaterPerTree = Number.isFinite(Number(sp.default_water_l_per_tree_yr))
+      ? Number(sp.default_water_l_per_tree_yr)
+      : Math.round(rootPitM2 * wucolsWater);
+
     return {
       ...sp,
       crown_diameter_mid_m: dMid,
@@ -94,6 +106,11 @@ window.EcoScenario = (() => {
       crown_is_estimated: crownIsEstimated,
       wucols_ks_mid: ksMid,
       wucols_estimated_l_m2_yr: wucolsWater,
+      ts8146_root_pit_m2: rootPitM2,
+      ogm_seedling_mid_tl: ogmSeedlingTl,
+      ts8146_pit_prep_tl: pitPrepTl,
+      default_cost_per_tree_tl: defaultCostPerTree,
+      default_water_l_per_tree_yr: defaultWaterPerTree,
       shade_factor_mid: shadeMid,
       cooling_efficiency_factor: effFactor
     };
@@ -218,8 +235,8 @@ window.EcoScenario = (() => {
       roofMaterialId: roofMat.id,
       roofScope: DEFAULTS.roofScope,
       roofM2: Math.round((roofMax * 0.50) / 1000) * 1000,
-      costAgac: DEFAULTS.costAgac,
-      waterAgac: sp ? Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr / 10) * 10)) : DEFAULTS.waterAgac,
+      costAgac: sp ? Number(sp.default_cost_per_tree_tl) : DEFAULTS.costAgac,
+      waterAgac: sp ? Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr))) : DEFAULTS.waterAgac,
       costAsphalt: pav ? Number(pav.default_cost_tl_m2) : DEFAULTS.costAsphalt,
       costRoof: Number(roofMat.default_cost_tl_m2 || DEFAULTS.costRoof)
     };
@@ -285,8 +302,13 @@ window.EcoScenario = (() => {
         const st = ensureMahalleState(currentMahalle);
         st.speciesId = selSpecies.value;
         const sp = getSpeciesById(st.speciesId);
+        if (sp && slCostAgac && Number.isFinite(sp.default_cost_per_tree_tl)) {
+          const clampedC = Math.max(500, Math.min(10000, Number(sp.default_cost_per_tree_tl)));
+          st.costAgac = clampedC;
+          slCostAgac.value = clampedC;
+        }
         if (sp && slWaterAgac && Number.isFinite(sp.wucols_estimated_l_m2_yr)) {
-          const clampedW = Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr / 10) * 10));
+          const clampedW = Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr)));
           st.waterAgac = clampedW;
           slWaterAgac.value = clampedW;
         }
@@ -632,7 +654,8 @@ window.EcoScenario = (() => {
     const appliedRoofM2 = Math.min(reqRoof, maxRoofAreaM2);
     const roofClamped = reqRoof > maxRoofAreaM2;
 
-    const unitCostTree = Math.max(0, Number(st.costAgac ?? DEFAULTS.costAgac));
+    const rootPitM2 = Number(sp?.ts8146_root_pit_m2 ?? 3.0);
+    const unitCostTree = Math.max(0, Number(st.costAgac ?? sp?.default_cost_per_tree_tl ?? DEFAULTS.costAgac));
     const unitWaterTree = Math.max(0, Number(st.waterAgac ?? sp?.wucols_estimated_l_m2_yr ?? DEFAULTS.waterAgac));
     const unitCostAsphalt = Math.max(0, Number(st.costAsphalt ?? pav?.default_cost_tl_m2 ?? DEFAULTS.costAsphalt));
     const unitCostRoof = Math.max(0, Number(st.costRoof ?? roofMat.default_cost_tl_m2 ?? DEFAULTS.costRoof));
@@ -660,8 +683,11 @@ window.EcoScenario = (() => {
     const treeDeltaMax = appliedTrees > 0 ? -(treeCoverPct * TREE_LST_MAX_PER_PCT * effFactor) : 0;
     const treeDeltaMid = (treeDeltaMin + treeDeltaMax) / 2;
 
-    const treeCostTl = appliedTrees > 0 ? appliedTreeAreaM2 * unitCostTree : 0;
-    const treeWaterLYr = appliedTrees > 0 ? appliedTreeAreaM2 * unitWaterTree : 0;
+    // Gerçekçi ağaç başı dikim maliyeti (OGM fidan + TS 8146 kök çukuru/işçilik)
+    // ve TS 8146 sulanan kök bölgesi üzerinden WUCOLS IV yıllık sulama suyu:
+    const treeCostTl = appliedTrees > 0 ? appliedTrees * unitCostTree : 0;
+    const irrigatedRootAreaM2 = appliedTrees > 0 ? appliedTrees * rootPitM2 : 0;
+    const treeWaterLYr = appliedTrees > 0 ? irrigatedRootAreaM2 * unitWaterTree : 0;
     const treePop = (appliedTrees > 0 && maxOpenAreaM2 > 0) ? Math.round(basePopTree * (appliedTreeAreaM2 / maxOpenAreaM2)) : 0;
 
     // 2. SERİN ASFALT
@@ -785,6 +811,10 @@ window.EcoScenario = (() => {
         species: sp,
         count: appliedTrees,
         areaM2: appliedTreeAreaM2,
+        irrigatedRootAreaM2,
+        rootPitM2,
+        unitCostPerTreeTl: unitCostTree,
+        waterPerTreeLYr: rootPitM2 * unitWaterTree,
         shadedAreaM2,
         coverPct: treeCoverPct,
         capPct: maxOpenAreaM2 > 0 ? (appliedTreeAreaM2 / maxOpenAreaM2) * 100 : 0,
@@ -928,8 +958,8 @@ window.EcoScenario = (() => {
     );
 
     // Birim etiketler
-    setText("lbl-cost-agac", `${EcoUtils.fmtInt(st.costAgac)} TL/m²`);
-    setText("lbl-water-agac", `${EcoUtils.fmtInt(st.waterAgac)} L/m²/yıl`);
+    setText("lbl-cost-agac", `${EcoUtils.fmtInt(st.costAgac)} TL/ağaç`);
+    setText("lbl-water-agac", `${EcoUtils.fmtInt(st.waterAgac)} L/m²/yıl (${EcoUtils.fmtInt(cur.tree.waterPerTreeLYr)} L/ağaç)`);
     setText("lbl-cost-serin", `${EcoUtils.fmtInt(st.costAsphalt)} TL/m²`);
     setText("lbl-cost-roof", `${EcoUtils.fmtInt(st.costRoof)} TL/m²`);
 
@@ -955,8 +985,8 @@ window.EcoScenario = (() => {
         : `~${EcoUtils.fmtDec(sp.crown_diameter_mid_m, 1)} m ref.* (${EcoUtils.fmtInt(sp.crown_area_m2)} m² • %${Math.round(sp.shade_factor_mid * 100)} gölge)`;
       setText("sim-sp-crown", crownLabel);
       setText("sim-sp-eff", `${sp.category} • η = ${EcoUtils.fmtDec(sp.cooling_efficiency_factor, 2)} (He/Wu × Schwaab)`);
-      setText("sim-sp-wucols", `${sp.wucols_ks_category} (~${EcoUtils.fmtInt(sp.wucols_estimated_l_m2_yr)} L/m²/yıl)`);
-      setText("sim-sp-ogm", sp.ogm_price_small_tl || sp.ogm_price_large_tl || "OGM 2026 Bandı");
+      setText("sim-sp-wucols", `${sp.wucols_ks_category} • ~${EcoUtils.fmtInt(cur.tree.waterPerTreeLYr)} L/ağaç/yıl (${EcoUtils.fmtInt(cur.tree.rootPitM2)} m² kök)`);
+      setText("sim-sp-ogm", `${EcoUtils.fmtInt(cur.tree.unitCostPerTreeTl)} TL/ağaç (${EcoUtils.fmtInt(sp.ogm_seedling_mid_tl)} TL fidan + ${EcoUtils.fmtInt(sp.ts8146_pit_prep_tl)} TL TS 8146)`);
       setText(
         "sim-sp-role",
         `${sp.cooling_role} • TS 8146 boru mesafesi ≥ ${EcoUtils.fmtDec(sp.ts8146_min_pipe_distance_m ?? 2.5, 1)} m.${sp.crown_is_estimated ? " (*ABB PDF'inde taç çapı bulunmadığı için 6 m referans çap kullanıldı.)" : ""}`
@@ -1268,8 +1298,13 @@ window.EcoScenario = (() => {
     const st = ensureMahalleState(currentMahalle);
     st.speciesId = speciesId;
     const sp = getSpeciesById(speciesId);
+    if (sp && slCostAgac && Number.isFinite(sp.default_cost_per_tree_tl)) {
+      const clampedC = Math.max(500, Math.min(10000, Number(sp.default_cost_per_tree_tl)));
+      st.costAgac = clampedC;
+      slCostAgac.value = clampedC;
+    }
     if (sp && slWaterAgac && Number.isFinite(sp.wucols_estimated_l_m2_yr)) {
-      const clamped = Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr / 10) * 10));
+      const clamped = Math.max(50, Math.min(800, Math.round(sp.wucols_estimated_l_m2_yr)));
       st.waterAgac = clamped;
       slWaterAgac.value = clamped;
     }

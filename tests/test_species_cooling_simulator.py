@@ -160,6 +160,23 @@ class TestEcoPulseInterventionSimulator(unittest.TestCase):
         self.assertAlmostEqual(air["max_c"], d_max * 0.30, places=6)
         self.assertLess(abs(air["max_c"]), abs(d_max))
 
+    def test_realistic_per_tree_cost_and_root_pit_water(self):
+        """Ağaç başı maliyet (OGM fidan + TS 8146 kök çukuru) ve kök bölgesi sulaması gerçekçi olmalı."""
+        platanus1 = simulate_neighborhood_scenario(
+            self.ds, mahalle_code="M01", tree_count=1, species_id="platanus_orientalis"
+        )
+        # OGM 2026 Saksılı (599 TL) + TS 8146 3 m² * 850 TL/m² (2.550 TL) = 3.149 TL/ağaç
+        self.assertEqual(platanus1["tree"]["cost_tl"], 3149.0)
+        # TS 8146 3 m² * 525 L/m²/yıl = 1.575 L/ağaç/yıl
+        self.assertEqual(platanus1["tree"]["water_l_yr"], 1575.0)
+
+        cercis1 = simulate_neighborhood_scenario(
+            self.ds, mahalle_code="M01", tree_count=1, species_id="cercis_siliquastrum"
+        )
+        # OGM 2026 Kaplı (91 TL) + TS 8146 2 m² * 850 TL/m² (1.700 TL) = 1.791 TL/ağaç
+        self.assertEqual(cercis1["tree"]["cost_tl"], 1791.0)
+        self.assertEqual(cercis1["tree"]["water_l_yr"], 1050.0)
+
     def test_js_syntax_and_python_js_numerical_parity(self):
         """JS dosyalarının sözdizimi hatasız olmalı ve JS computeScenario Python ile birebir eşleşmeli."""
         js_files = [
@@ -187,7 +204,7 @@ class TestEcoPulseInterventionSimulator(unittest.TestCase):
             cool_roof_m2=120000,
             roof_material_id="elastomeric_white",
             roof_filter_mode="shap_dark_025",
-            cost_tree_tl_m2=1200,
+            cost_tree_tl_per_tree=3275,
             water_tree_l_m2_yr=525,
             cost_asphalt_tl_m2=650,
             cost_roof_tl_m2=450,
@@ -217,7 +234,7 @@ const res = EcoScenario.computeScenario(m, {
   roofMaterialId: 'elastomeric_white',
   roofScope: 'shap_dark_025',
   roofM2: 120000,
-  costAgac: 1200,
+  costAgac: 3275,
   waterAgac: 525,
   costAsphalt: 650,
   costRoof: 450

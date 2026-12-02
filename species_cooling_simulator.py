@@ -51,12 +51,35 @@ from typing import Any, Dict, Optional
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 
-# Literatür sabitleri (He 2025, Wu 2024, Li 2025)
+# Literatür ve repo sabitleri (He 2025, Wu 2024, Li 2025, TS 8146, mahalle_senaryo_ozet.json)
 TREE_LST_COOLING_MIN_PER_PCT = 0.029   # °C / +%1 örtü (He 2025 alt sınır)
 TREE_LST_COOLING_MAX_PER_PCT = 0.102   # °C / +%1 örtü (Wu 2024 üst sınır)
 AIR_RESPONSE_MIN_RATIO = 0.15          # Li vd. (2025) alt sınır
 AIR_RESPONSE_MAX_RATIO = 0.30          # Li vd. (2025) üst sınır
 DEFAULT_ANKARA_ETO_MM_YR = 1050.0      # MGM Ankara FAO-56 ET0 [900, 1200] orta değer
+REPO_SITE_PREP_TL_M2 = 850.0           # mahalle_senaryo_ozet.json afforestation_cost_tl_per_m2
+TS8146_ROOT_PIT_NORMAL_M2 = 3.0        # TS 8146 normal ağaç açık kök alanı (m²)
+TS8146_ROOT_PIT_SMALL_M2 = 2.0         # TS 8146 küçük taçlı ağaç açık kök alanı (m²)
+
+# 04_web_panel/data/ankara_agac_turleri.json içindeki OGM 2025-2026 / piyasa fidan
+# fiyat aralıklarının (kentsel büyük/saksılı/rootball öncelikli, yoksa kaplı küçük)
+# doğrulanmış orta değerleri (TL/fidan) ve kaynak etiketleri:
+VERIFIED_SEEDLING_PRICES_TL: Dict[str, tuple[float, str]] = {
+    "celtis_australis": (725.0, "OGM 2025–2026 Rootball bandı (250–1.200 TL ort.)"),
+    "sophora_japonica": (505.0, "2025–2026 piyasa >100 cm ref. (350–660 TL ort.)"),
+    "platanus_orientalis": (599.0, "OGM 2026 Saksılı <6 boy (599 TL)"),
+    "tilia_tomentosa": (900.0, "OGM 2025–2026 Rootball 10–12 cm (500–1.300 TL ort.)"),
+    "acer_platanoides": (725.0, "OGM 2025–2026 Rootball bandı (250–1.200 TL ort.)"),
+    "fraxinus_excelsior": (439.0, "OGM 2025–2026 Rootball 12–20 cm (366–512 TL ort.)"),
+    "quercus_robur": (514.0, "OGM 2026 Rootball 10–16 cm (430–599 TL ort.)"),
+    "robinia_pseudoacacia": (808.0, "OGM 2025–2026 Rootball 18–20 cm (673–942 TL ort.)"),
+    "cercis_siliquastrum": (91.0, "OGM 2026 Kaplı 2+2 (91 TL; büyük boy listede yok)"),
+    "catalpa_bignonioides": (430.0, "OGM 2026 Saksılı <6 boy (430 TL)"),
+    "acer_negundo": (1975.0, "2025–2026 büyük boy piyasa ref. (350–3.600 TL ort.)"),
+    "pinus_nigra": (1079.0, "OGM Eskişehir 2026 Saksılı 125–150 cm (1.079 TL)"),
+    "cedrus_libani": (60.0, "OGM 2026 Kaplı 1+3 (60 TL; büyük boy listede yok)"),
+    "cupressus_arizonica": (1050.0, "2025–2026 saksılı 100–150 cm ref. (500–1.600 TL ort.)"),
+}
 
 
 def enrich_species_biophysics(sp: Dict[str, Any]) -> Dict[str, Any]:
@@ -105,6 +128,15 @@ def enrich_species_biophysics(sp: Dict[str, Any]) -> Dict[str, Any]:
         eff_factor = 1.00
         eff_note = "Geniş yapraklı (orta WUCOLS Ks): tam He (2025)–Wu (2024) kentsel gölgeleme ve evapotranspirasyon bandı."
 
+    # TS 8146 dikim çukuru / açık kök alanı (küçük taç <= 5 m -> 2 m², normal -> 3 m²)
+    root_pit_m2 = TS8146_ROOT_PIT_SMALL_M2 if d_mid <= 5.0 else TS8146_ROOT_PIT_NORMAL_M2
+    seedling_tl, seedling_price_basis = VERIFIED_SEEDLING_PRICES_TL.get(
+        sp_id, (500.0, "OGM 2025–2026 genel fidanlık referansı")
+    )
+    pit_prep_tl = round(root_pit_m2 * REPO_SITE_PREP_TL_M2)
+    default_cost_per_tree_tl = int(round(seedling_tl + pit_prep_tl))
+    default_water_l_per_tree_yr = int(round(root_pit_m2 * wucols_l_m2_yr))
+
     return {
         **sp,
         "crown_diameter_mid_m": round(d_mid, 1),
@@ -112,6 +144,12 @@ def enrich_species_biophysics(sp: Dict[str, Any]) -> Dict[str, Any]:
         "crown_is_estimated": crown_is_estimated,
         "wucols_ks_mid": ks_mid,
         "wucols_estimated_l_m2_yr": wucols_l_m2_yr,
+        "ts8146_root_pit_m2": root_pit_m2,
+        "ogm_seedling_mid_tl": round(seedling_tl, 1),
+        "ogm_seedling_price_basis": seedling_price_basis,
+        "ts8146_pit_prep_tl": pit_prep_tl,
+        "default_cost_per_tree_tl": default_cost_per_tree_tl,
+        "default_water_l_per_tree_yr": default_water_l_per_tree_yr,
         "shade_factor_min": shade_min,
         "shade_factor_max": shade_max,
         "shade_factor_mid": shade_mid,
@@ -189,7 +227,7 @@ def simulate_neighborhood_scenario(
     cool_roof_m2: float = 0.0,
     roof_material_id: str = "elastomeric_white",
     roof_filter_mode: str = "shap_dark_025",
-    cost_tree_tl_m2: float = 1200.0,
+    cost_tree_tl_per_tree: Optional[float] = None,
     water_tree_l_m2_yr: Optional[float] = None,
     cost_asphalt_tl_m2: Optional[float] = None,
     cost_roof_tl_m2: Optional[float] = None,
@@ -239,8 +277,9 @@ def simulate_neighborhood_scenario(
     applied_roof_m2 = min(req_roof, max_roof_area_m2)
     roof_clamped = req_roof > max_roof_area_m2
 
-    # Birim maliyet ve su parametreleri
-    unit_cost_tree = max(0.0, float(cost_tree_tl_m2))
+    # Birim maliyet ve su parametreleri (gerçek OGM fidan + TS 8146 kök çukuru verileri)
+    root_pit_m2 = float(sp["ts8146_root_pit_m2"])
+    unit_cost_tree = float(sp["default_cost_per_tree_tl"]) if cost_tree_tl_per_tree is None else max(0.0, float(cost_tree_tl_per_tree))
     unit_water_tree = float(sp["wucols_estimated_l_m2_yr"]) if water_tree_l_m2_yr is None else max(0.0, float(water_tree_l_m2_yr))
     unit_cost_asphalt = float(pav["default_cost_tl_m2"]) if cost_asphalt_tl_m2 is None else max(0.0, float(cost_asphalt_tl_m2))
     unit_cost_roof = float(roof_mat["default_cost_tl_m2"]) if cost_roof_tl_m2 is None else max(0.0, float(cost_roof_tl_m2))
@@ -272,8 +311,11 @@ def simulate_neighborhood_scenario(
     tree_delta_max_c = -(tree_cover_pct * TREE_LST_COOLING_MAX_PER_PCT * eff_factor) if applied_trees > 0 else 0.0
     tree_delta_mid_c = (tree_delta_min_c + tree_delta_max_c) / 2.0
 
-    tree_cost_tl = applied_tree_area_m2 * unit_cost_tree if applied_trees > 0 else 0.0
-    tree_water_l_yr = applied_tree_area_m2 * unit_water_tree if applied_trees > 0 else 0.0
+    # Gerçekçi ağaç başı dikim maliyeti (OGM fidan + TS 8146 2-3 m² çukur/toprak/işçilik)
+    # ve TS 8146 sulanan kök bölgesi üzerinden WUCOLS IV yıllık sulama suyu:
+    tree_cost_tl = applied_trees * unit_cost_tree if applied_trees > 0 else 0.0
+    irrigated_root_area_m2 = applied_trees * root_pit_m2 if applied_trees > 0 else 0.0
+    tree_water_l_yr = irrigated_root_area_m2 * unit_water_tree if applied_trees > 0 else 0.0
     tree_pop = round(base_pop_tree * (applied_tree_area_m2 / max_open_area_m2)) if (applied_trees > 0 and max_open_area_m2 > 0) else 0
 
     # ------------------------------------------------------------------
@@ -451,8 +493,12 @@ def simulate_neighborhood_scenario(
             "shade_factor": shade_factor,
             "cooling_efficiency_factor": eff_factor,
             "wucols_ks_category": sp["wucols_ks_category"],
+            "ts8146_root_pit_m2": root_pit_m2,
+            "unit_cost_per_tree_tl": unit_cost_tree,
+            "water_l_per_tree_yr": root_pit_m2 * unit_water_tree,
             "count": applied_trees,
             "area_m2": applied_tree_area_m2,
+            "irrigated_root_area_m2": irrigated_root_area_m2,
             "shaded_area_m2": shaded_area_m2,
             "cover_pct": tree_cover_pct,
             "delta_lst_min_c": tree_delta_min_c,

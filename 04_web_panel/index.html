@@ -454,11 +454,11 @@
                 <div id="sim-sp-eff" class="font-bold text-emerald-800">—</div>
               </div>
               <div class="bg-white border border-emerald-200 rounded px-2 py-1">
-                <span class="text-slate-500">WUCOLS Su İhtiyacı:</span>
+                <span class="text-slate-500">WUCOLS Sulama (TS 8146):</span>
                 <div id="sim-sp-wucols" class="font-bold text-slate-800">—</div>
               </div>
               <div class="bg-white border border-emerald-200 rounded px-2 py-1">
-                <span class="text-slate-500">OGM Fidan Fiyatı:</span>
+                <span class="text-slate-500">OGM Fidan + TS 8146 Dikim:</span>
                 <div id="sim-sp-ogm" class="font-bold text-slate-800 truncate">—</div>
               </div>
             </div>
@@ -547,18 +547,18 @@
             <div class="mt-2.5 space-y-2.5">
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-700 font-medium">Ağaçlandırma / Peyzaj Birim Maliyeti</span>
-                  <span id="lbl-cost-agac" class="font-bold text-slate-900">1.200 TL/m²</span>
+                  <span class="text-slate-700 font-medium">Ağaç Başı Maliyet (OGM Fidan + TS 8146 Dikim)</span>
+                  <span id="lbl-cost-agac" class="font-bold text-slate-900">3.275 TL/ağaç</span>
                 </div>
-                <input id="sl-cost-agac" type="range" min="300" max="3000" step="50" value="1200" class="eco-slider" />
+                <input id="sl-cost-agac" type="range" min="500" max="10000" step="1" value="3275" class="eco-slider" />
               </div>
 
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-700 font-medium">Ağaçlandırma Yıllık Sulama (WUCOLS IV)</span>
+                  <span class="text-slate-700 font-medium">WUCOLS Sulama Katsayısı (TS 8146 Kök Alanı)</span>
                   <span id="lbl-water-agac" class="font-bold text-slate-900">525 L/m²/yıl</span>
                 </div>
-                <input id="sl-water-agac" type="range" min="50" max="800" step="10" value="525" class="eco-slider" />
+                <input id="sl-water-agac" type="range" min="50" max="800" step="5" value="525" class="eco-slider" />
               </div>
 
               <div>
@@ -707,7 +707,7 @@
               <span>📚</span> Model Varsayımları, Bilimsel Kaynaklar &amp; Belirsizlikler
             </div>
             <p class="leading-relaxed">
-              • <strong>Ağaçlandırma &amp; Tür Etkisi:</strong> Sabit <em>"1 ağaç = X °C"</em> uydurulmaz; türün ABB taç alanı (<code>πr²</code>) ile oluşturulan örtü artışı He (2025) &amp; Wu (2024) bandına (0,029–0,102 °C/+%1 örtü) bağlanır. Geniş yapraklı vs. ibreli farkı Schwaab vd. (2021, <em>Nature Comm.</em>) ve Rahman vd. (2020) bulgularına (ibreli ~0,75× yaz gündüz verimliliği), gölgeleme oranı Konarska vd. (2014) (%70–90) verilerine, sulama WUCOLS IV × MGM Ankara ET₀ (900–1.200 mm/yıl) normuna dayanır. ABB PDF'inde taç çapı bulunmayan 5 türde 6 m referans çap belirsizlik etiketiyle belirtilir.<br/>
+              • <strong>Ağaçlandırma &amp; Maliyet / Sulama:</strong> Sabit <em>"1 ağaç = X °C"</em> uydurulmaz; türün ABB taç alanı (<code>πr²</code>) ile oluşturulan örtü artışı He (2025) &amp; Wu (2024) bandına (0,029–0,102 °C/+%1 örtü) bağlanır. Geniş yapraklı vs. ibreli farkı Schwaab vd. (2021, <em>Nature Comm.</em>) ve Rahman vd. (2020) bulgularına (ibreli ~0,75×), gölgeleme Konarska vd. (2014) (%70–90) verilerine dayanır. Ağaç başı maliyet, repodaki <strong>OGM 2025–2026</strong> tür fidan bedeli + <strong>TS 8146</strong> açık kök çukuru (2–3 m² × 850 TL/m²) dikim/hazırlık toplamından; yıllık sulama suyu ise <strong>TS 8146</strong> sulanan kök bölgesi (2–3 m²) × <strong>WUCOLS IV (ET₀ × Ks)</strong> hesabından türetilir (ABB normu: ilk 4 yıl haftada 1, sonra ayda 1). ABB PDF'inde taç çapı bulunmayan 5 türde 6 m referans çap belirsizlik etiketiyle belirtilir.<br/>
               • <strong>Serin Asfalt &amp; Serin Çatı Ayrımı:</strong> Asfalt yalnızca OSM yol/otopark kapasitesinde (Schneider 2023, Materials 2021/2026, Coatings 2019, Buildings 2021); serin çatı yalnızca Sentinel-2 koyu çatı / OSM bina kapasitesinde (CRRC 3 yıllık yaşlanmış α + PVGIS-SARAH3 Haz–Ağu GHI) hesaplanır.<br/>
               • <strong>Çift Sayım Önleme:</strong> Zemin üzerinde ağaç tacı gölgeleme örtüşmesi (<code>p_ağaç × gölge_oranı</code>) serin asfaltın doğrudan ışınım katkısından düşülür; çoklu müdahalede Krayenhoff vd. (2021) alt-toplamsallığı alan birleşimi/toplamı (<code>κ = f_birleşim / f_toplam</code>) ile uygulanır.<br/>
               • <strong>Mekânsal Sınır &amp; LST ≠ Hava:</strong> Parsel koordinatı girilmediğinden harita ΔLST mahalle çekirdek ölçeğinde homojen gösterilir (yapay piksel hassasiyeti üretilmez). Tüm ana çıktılar uydu <strong>LST</strong> değeridir; hava sıcaklığı duyarlılığı yalnızca ikincil aralık (%15–30, Li 2025) olarak ayrılmıştır.
@@ -1015,12 +1015,12 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js?v=20261203e"></script>
-  <script src="js/warnings.js?v=20261203e"></script>
-  <script src="js/scenario.js?v=20261203e"></script>
-  <script src="js/cool_roof.js?v=20261203e"></script>
-  <script src="js/panel.js?v=20261203e"></script>
-  <script src="js/map.js?v=20261203e"></script>
-  <script src="js/app.js?v=20261203e"></script>
+  <script src="js/utils.js?v=20261203f"></script>
+  <script src="js/warnings.js?v=20261203f"></script>
+  <script src="js/scenario.js?v=20261203f"></script>
+  <script src="js/cool_roof.js?v=20261203f"></script>
+  <script src="js/panel.js?v=20261203f"></script>
+  <script src="js/map.js?v=20261203f"></script>
+  <script src="js/app.js?v=20261203f"></script>
 </body>
 </html>
