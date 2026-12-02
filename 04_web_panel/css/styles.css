@@ -121,11 +121,12 @@ input[type="range"].eco-slider::-webkit-slider-thumb:hover {
     flex-direction: column;
     overflow-y: auto !important;
   }
-  .map-column {
-    width: 100% !important;
-    height: 55vh !important;
-    min-height: 380px;
-  }
+ .map-column {
+  width: 100% !important;
+  height: 55vh !important;
+  min-height: 380px;
+  flex-shrink: 0;
+}
   .panel-column {
     width: 100% !important;
     height: auto !important;
