@@ -8,6 +8,16 @@ window.EcoPanel = (() => {
   let currentSummary = null;
   let currentCell = null;
   let onResetToMahalleCb = null;
+  let treeStandards = null;
+  let fallbackSpeciesDataset = null;
+  let speciesExpanded = false;
+
+  const TEXTURE_NOTES = {
+    Demetevler: "Yoğun betonlaşmış / dar sokak sıcak noktası: TS 8146 (≥ 2,5 m boru mesafesi) uyumlu, kökü agresif olmayan ve kuraklığa dirençli türler önceliklidir.",
+    Cebeci: "Tarihi / karma doku & kampüs-meydanlar: Bulvar ceplerinde yüksek gölge sağlayan kuraklığa dayanıklı yapraklı türler ve park/kampüs geniş taçlıları öne çıkar.",
+    "Yenibatı": "Planlı banliyö & geniş parklar: Maksimum yaz LST soğutması için geniş taçlı yapraklılar (Çınar, Meşe, Dişbudak, Ihlamur) ve açık alan öncüleri uygundur.",
+    Koru: "Yeşil çeper & rüzgar/toz perdesi: Düşük su bütçesiyle yıl boyu mikroiklim için ibreli çeper (Karaçam, Sedir, Arizona Servisi) + yapraklı karma dikim önerilir."
+  };
 
   function init(onResetToMahalle) {
     onResetToMahalleCb = onResetToMahalle;
@@ -29,7 +39,21 @@ window.EcoPanel = (() => {
       });
     }
 
+    const toggleSpeciesBtn = document.getElementById("btn-toggle-species");
+    if (toggleSpeciesBtn) {
+      toggleSpeciesBtn.addEventListener("click", () => {
+        speciesExpanded = !speciesExpanded;
+        if (currentSummary) renderSpecies(currentSummary);
+      });
+    }
+
     initShapChart();
+  }
+
+  function setTreeData(standards, rawDataset) {
+    treeStandards = standards || null;
+    fallbackSpeciesDataset = rawDataset || null;
+    if (currentSummary) renderSpecies(currentSummary);
   }
 
   function initShapChart() {
@@ -87,8 +111,10 @@ window.EcoPanel = (() => {
   }
 
   function renderMahalle(mahalleSummary) {
+    const changedMahalle = !currentSummary || currentSummary.code !== mahalleSummary.code;
     currentSummary = mahalleSummary;
     currentCell = null;
+    if (changedMahalle) speciesExpanded = false;
 
     renderCommon({
       isCell: false,
@@ -109,11 +135,14 @@ window.EcoPanel = (() => {
       facilities: mahalleSummary.critical_facilities_300m,
       summaryTr: mahalleSummary.summary_tr
     });
+    renderSpecies(mahalleSummary);
   }
 
   function renderCell(cellProps, mahalleSummary) {
+    const changedMahalle = !currentSummary || (mahalleSummary && currentSummary.code !== mahalleSummary.code);
     currentSummary = mahalleSummary;
     currentCell = cellProps;
+    if (changedMahalle) speciesExpanded = false;
 
     renderCommon({
       isCell: true,
@@ -138,6 +167,7 @@ window.EcoPanel = (() => {
       facilities: mahalleSummary?.critical_facilities_300m,
       summaryTr: mahalleSummary?.summary_tr || ""
     });
+    if (mahalleSummary) renderSpecies(mahalleSummary);
   }
 
   function renderCommon(d) {
@@ -246,6 +276,162 @@ window.EcoPanel = (() => {
     if (el) el.textContent = txt;
   }
 
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getSpeciesForMahalle(mahalleSummary) {
+    if (!mahalleSummary) return [];
+    let list = Array.isArray(mahalleSummary.recommended_tree_species)
+      ? mahalleSummary.recommended_tree_species
+      : [];
+
+    if (!list.length && fallbackSpeciesDataset && Array.isArray(fallbackSpeciesDataset.species)) {
+      const mLow = String(mahalleSummary.mahalle_adi || mahalleSummary.mahalle_name || "").toLowerCase();
+      list = fallbackSpeciesDataset.species
+        .filter((sp) => (sp.recommended_ankara_textures || []).some((t) => t.toLowerCase().includes(mLow)))
+        .map((sp) => ({
+          id: sp.id,
+          latin_name: sp.latin_name,
+          turkish_name: sp.turkish_name,
+          category: sp.category,
+          crown_diameter_m: [sp.crown_diameter_m_min, sp.crown_diameter_m_max],
+          height_m: [sp.height_m_min, sp.height_m_max],
+          wucols_ks_category: sp.wucols_ks_category,
+          wucols_ks_range: sp.wucols_ks_range,
+          growth_rate: sp.growth_rate,
+          maturity_years_range: sp.maturity_years_range,
+          drought_tolerance: sp.drought_tolerance,
+          root_spread_and_invasiveness: sp.root_spread_and_invasiveness || "",
+          ts8146_min_pipe_distance_m: sp.ts8146_min_pipe_distance_m,
+          ogm_price_small_tl: sp.ogm_price_small_tl,
+          ogm_price_large_tl: sp.ogm_price_large_tl,
+          ogm_price_source: sp.ogm_price_source || "",
+          cooling_role: sp.cooling_role,
+          texture_match: (sp.recommended_ankara_textures || []).find((t) => t.toLowerCase().includes(mLow)) || ""
+        }));
+    }
+
+    // Prioritize exact texture match, broadleaf summer cooling, and lower root/invasiveness risk
+    return [...list].sort((a, b) => {
+      const aSpec = /\(.*\)/.test(a.texture_match || "") ? 1 : 0;
+      const bSpec = /\(.*\)/.test(b.texture_match || "") ? 1 : 0;
+      if (aSpec !== bSpec) return aSpec - bSpec;
+      const aRisk = /yüksek riskli|istilacılık yüksek|kırılma riski/i.test(a.root_spread_and_invasiveness || "") ? 1 : 0;
+      const bRisk = /yüksek riskli|istilacılık yüksek|kırılma riski/i.test(b.root_spread_and_invasiveness || "") ? 1 : 0;
+      if (aRisk !== bRisk) return aRisk - bRisk;
+      const aLeaf = a.category === "Yapraklı" ? 0 : 1;
+      const bLeaf = b.category === "Yapraklı" ? 0 : 1;
+      return aLeaf - bLeaf;
+    });
+  }
+
+  function formatRangeM(arr, fallbackText) {
+    if (!Array.isArray(arr) || arr[0] === null || arr[0] === undefined) return fallbackText;
+    const minV = Number(arr[0]);
+    const maxV = Number(arr[1]);
+    if (!Number.isFinite(minV)) return fallbackText;
+    return Number.isFinite(maxV) && maxV !== minV ? `${minV}–${maxV} m` : `${minV} m`;
+  }
+
+  function formatPriceLine(sp) {
+    const parts = [];
+    if (sp.ogm_price_small_tl) parts.push(`Küçük/Tüplü: ${sp.ogm_price_small_tl} TL`);
+    if (sp.ogm_price_large_tl) parts.push(`Büyük/Saksılı: ${sp.ogm_price_large_tl} TL`);
+    return parts.length ? parts.join(" • ") : "OGM fidanlık teyidi gerekli";
+  }
+
+  function renderSpecies(mahalleSummary) {
+    const listEl = document.getElementById("species-list");
+    const countEl = document.getElementById("species-count-badge");
+    const noteEl = document.getElementById("species-mahalle-note");
+    const toggleBtn = document.getElementById("btn-toggle-species");
+    if (!listEl) return;
+
+    const mName = mahalleSummary.mahalle_adi || mahalleSummary.mahalle_name || "";
+    const species = getSpeciesForMahalle(mahalleSummary);
+
+    if (countEl) countEl.textContent = `${species.length} Doğrulanmış Tür`;
+    if (noteEl) {
+      noteEl.textContent =
+        TEXTURE_NOTES[mName] ||
+        `${mName} kentsel dokusuna uygun ABB & OGM doğrulanmış soğutucu ağaç türleri.`;
+    }
+
+    if (!species.length) {
+      listEl.innerHTML = `<div class="text-xs text-slate-500 italic">Bu mahalle için ağaç türü kaydı bulunamadı.</div>`;
+      if (toggleBtn) toggleBtn.classList.add("hidden");
+      return;
+    }
+
+    const previewCount = 3;
+    const visible = speciesExpanded ? species : species.slice(0, previewCount);
+
+    listEl.innerHTML = visible.map((sp) => {
+      const isLeaf = sp.category === "Yapraklı";
+      const catBadge = isLeaf
+        ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+        : "bg-teal-100 text-teal-800 border-teal-200";
+      const parenMatch = (sp.texture_match || "").match(/\(([^)]+)\)/);
+      const zoneTag = parenMatch
+        ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escHtml(parenMatch[1])}</span>`
+        : "";
+      const hasRisk = /yüksek riskli|istilacılık yüksek|kırılma riski/i.test(sp.root_spread_and_invasiveness || "");
+      const ksRange = Array.isArray(sp.wucols_ks_range) && sp.wucols_ks_range.length === 2
+        ? ` (${EcoUtils.fmtDec(sp.wucols_ks_range[0], 1)}–${EcoUtils.fmtDec(sp.wucols_ks_range[1], 1)})`
+        : "";
+      const heightTxt = formatRangeM(sp.height_m, "—");
+      const crownTxt = formatRangeM(sp.crown_diameter_m, "PDF'te yok");
+      const priceTxt = formatPriceLine(sp);
+
+      return `
+        <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 leading-tight">
+                ${escHtml(sp.turkish_name)}
+                <span class="font-normal italic text-slate-500 text-[11px]">(${escHtml(sp.latin_name)})</span>
+              </div>
+              <div class="text-[11px] text-slate-600 leading-snug mt-0.5">${escHtml(sp.cooling_role)}</div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${catBadge}">${escHtml(sp.category)}</span>
+              ${zoneTag}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-slate-700 pt-1 border-t border-slate-200/80">
+            <div><span class="text-slate-500">Boy / Taç:</span> <strong>${escHtml(heightTxt)}</strong> / ${escHtml(crownTxt)}</div>
+            <div><span class="text-slate-500">WUCOLS Kₛ:</span> <strong>${escHtml(sp.wucols_ks_category)}</strong>${escHtml(ksRange)}</div>
+            <div class="col-span-2"><span class="text-slate-500">Kuraklık:</span> ${escHtml(sp.drought_tolerance)}</div>
+            <div class="col-span-2"><span class="text-slate-500">Fidan (2025–26):</span> <span class="font-medium text-slate-800">${escHtml(priceTxt)}</span></div>
+          </div>
+
+          ${hasRisk ? `
+            <div class="text-[10px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1 leading-snug">
+              <strong>Kök / Uygulama Uyarısı:</strong> ${escHtml(sp.root_spread_and_invasiveness)}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    if (toggleBtn) {
+      if (species.length > previewCount) {
+        toggleBtn.classList.remove("hidden");
+        toggleBtn.textContent = speciesExpanded
+          ? "Daha Az Göster"
+          : `Tüm ${species.length} Doğrulanmış Türü Göster (+${species.length - previewCount} tür)`;
+      } else {
+        toggleBtn.classList.add("hidden");
+      }
+    }
+  }
+
   /**
    * Builds the hidden #print-report container right before window.print()
    */
@@ -255,6 +441,7 @@ window.EcoPanel = (() => {
 
     const s = currentSummary;
     const sc = window.EcoScenario.getLastComputed();
+    const topSpecies = getSpeciesForMahalle(s).slice(0, 4);
     const okul = s.critical_facilities_300m?.okul ?? 0;
     const saglik = s.critical_facilities_300m?.saglik ?? 0;
 
@@ -342,12 +529,42 @@ window.EcoPanel = (() => {
         </table>
       </div>` : ""}
 
+      ${topSpecies.length ? `
+      <div class="print-card">
+        <div style="font-weight:700;margin-bottom:5px;">
+          Önerilen Ankara Soğutucu Ağaç Türleri (ABB Rehberleri, OGM 2025–2026 &amp; TS 8146)
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>Tür (Türkçe / Latince)</th>
+              <th>Boy / Taç</th>
+              <th>WUCOLS Kₛ</th>
+              <th>OGM 2025–26 Fidan Fiyatı</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${topSpecies.map((sp) => `
+              <tr>
+                <td><strong>${escHtml(sp.turkish_name)}</strong> (<em>${escHtml(sp.latin_name)}</em>)</td>
+                <td>${escHtml(formatRangeM(sp.height_m, "—"))} / ${escHtml(formatRangeM(sp.crown_diameter_m, "PDF'te yok"))}</td>
+                <td>${escHtml(sp.wucols_ks_category)}</td>
+                <td>${escHtml(formatPriceLine(sp))}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+        <div style="font-size:8pt;color:#475569;margin-top:4px;">
+          <strong>TS 8146 &amp; ABB Normu:</strong> Yeraltı borularına ≥ 2,5 m, kaldırım genişliği ≥ 1,5 m; ilk 4 yıl sıcak dönemlerde haftada 1, sonrasında ayda 1 sulama (Ankara ET₀: 900–1.200 mm/yıl).
+        </div>
+      </div>` : ""}
+
       <div style="font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;padding-top:6px;line-height:1.4;">
         <strong>Bilimsel Sınırlar & Atıflar:</strong> Gösterilen sıcaklıklar uydu yüzey sıcaklığıdır (LST); hava sıcaklığı ile eşdeğer değildir (Li 2025: hava tepkisi %15–30). Soğuma aralıkları He (2025), Wu (2024), Badin (2021), Kappou (2022) ve Stüwe (2024) literatür ampirik bulgularına dayalı ön fizibilite tahminidir; doğrusal kesin nedensellik iddia edilmez. Nihai yatırımda ENVI-met / CFD mikro-iklim modellemesi gereklidir.<br/>
-        Veri Dönemi: 2023–2026 Yaz | Kaynaklar: USGS Landsat 8/9, Copernicus Sentinel-2 & ERA5, WorldPop, TÜİK ADNKS, © OpenStreetMap contributors (ODbL).
+        Veri Dönemi: 2023–2026 Yaz | Kaynaklar: USGS Landsat 8/9, Copernicus Sentinel-2 & ERA5, WorldPop, TÜİK ADNKS, © OpenStreetMap contributors (ODbL), ABB, OGM 2025–2026, WUCOLS IV, TS 8146.
       </div>
     `;
   }
 
-  return { init, renderMahalle, renderCell };
+  return { init, setTreeData, renderMahalle, renderCell };
 })();

@@ -215,8 +215,13 @@ def apply_shap_intervention_matrix(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def _load_ankara_species(config: Modul34Config) -> list[dict]:
     """Ankara soğutma adayı ağaç türleri veri setini yükler."""
-    path = config.tree_species_json
-    if not os.path.exists(path):
+    candidates = [
+        config.tree_species_json,
+        "04_web_panel/data/ankara_agac_turleri.json",
+        "data/ankara_agac_turleri.json",
+    ]
+    path = next((p for p in candidates if p and os.path.exists(p)), None)
+    if not path:
         return []
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -229,7 +234,8 @@ def _recommend_species_for_mahalle(mahalle_name: str, species_list: list[dict]) 
     recs = []
     for sp in species_list:
         textures = sp.get("recommended_ankara_textures", [])
-        if any(m_low in t.lower() for t in textures):
+        matched = [t for t in textures if m_low in t.lower()]
+        if matched:
             recs.append({
                 "id": sp["id"],
                 "latin_name": sp["latin_name"],
@@ -242,10 +248,13 @@ def _recommend_species_for_mahalle(mahalle_name: str, species_list: list[dict]) 
                 "growth_rate": sp["growth_rate"],
                 "maturity_years_range": sp["maturity_years_range"],
                 "drought_tolerance": sp["drought_tolerance"],
+                "root_spread_and_invasiveness": sp.get("root_spread_and_invasiveness", ""),
                 "ts8146_min_pipe_distance_m": sp["ts8146_min_pipe_distance_m"],
                 "ogm_price_small_tl": sp["ogm_price_small_tl"],
                 "ogm_price_large_tl": sp["ogm_price_large_tl"],
+                "ogm_price_source": sp.get("ogm_price_source", ""),
                 "cooling_role": sp["cooling_role"],
+                "texture_match": matched[0],
             })
     return recs
 

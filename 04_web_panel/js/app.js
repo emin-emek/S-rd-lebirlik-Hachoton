@@ -39,21 +39,22 @@
   }
 
   try {
-    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes] = await Promise.all([
+    const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, speciesRes] = await Promise.all([
       fetch("data/ankara_final_100m.geojson"),
       fetch("data/pilot_mahalleler.geojson"),
       fetch("data/mahalle_senaryo_ozet.json"),
       fetch("data/kritik_tesisler.geojson"),
       fetch("data/bounds.json"),
       fetch("data/validation_metrics.json"),
-      fetch("data/sensitivity_report.csv")
+      fetch("data/sensitivity_report.csv"),
+      fetch("data/ankara_agac_turleri.json").catch(() => ({ ok: false }))
     ]);
 
     if (!gridRes.ok || !summaryRes.ok) {
       throw new Error("Veri dosyaları yüklenemedi. Lütfen uygulamayı bir web sunucusu (Live Server) üzerinden açın.");
     }
 
-    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText] =
+    const [gridGeoJson, pilotGeoJson, summaryData, facilitiesGeoJson, bounds30m, validationMetrics, sensText, speciesDataset] =
       await Promise.all([
         gridRes.json(),
         pilotRes.ok ? pilotRes.json() : null,
@@ -61,7 +62,8 @@
         facRes.ok ? facRes.json() : null,
         boundsRes.ok ? boundsRes.json() : null,
         valRes.ok ? valRes.json() : null,
-        sensRes.ok ? sensRes.text() : ""
+        sensRes.ok ? sensRes.text() : "",
+        speciesRes.ok ? speciesRes.json() : null
       ]);
 
     const sensitivityRows = sensText ? parseCsv(sensText) : (summaryData.sensitivity_summary || []);
@@ -73,6 +75,9 @@
     EcoPanel.init((mahalleCode) => {
       selectMahalle(mahalleCode, false);
     });
+    if (typeof EcoPanel.setTreeData === "function") {
+      EcoPanel.setTreeData(summaryData.tree_species_standards || null, speciesDataset || null);
+    }
 
     function selectMahalle(mahalleCode, doFly = true) {
       EcoMap.clearCellSelection();

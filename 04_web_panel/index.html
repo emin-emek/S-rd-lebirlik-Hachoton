@@ -299,6 +299,34 @@
           </button>
         </section>
 
+        <!-- Modül B2: Doğrulanmış Ankara Soğutucu Ağaç Türleri (ABB & OGM & TS 8146) -->
+        <section id="species-panel-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Doğrulanmış Botanik &amp; Altyapı Önerisi</div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-tight mt-0.5">Önerilen Ankara Soğutucu Ağaç Türleri</h3>
+            </div>
+            <span id="species-count-badge" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              — Tür
+            </span>
+          </div>
+
+          <p id="species-mahalle-note" class="text-[11px] text-slate-600 leading-snug bg-emerald-50/50 border border-emerald-100 rounded-lg px-2.5 py-1.5">
+            Seçili mahalle dokusuna uygun ABB &amp; OGM doğrulanmış türler yükleniyor…
+          </p>
+
+          <div id="species-list" class="space-y-2"></div>
+
+          <button id="btn-toggle-species" class="hidden w-full py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">
+            Tüm Türleri Göster
+          </button>
+
+          <div id="species-standards-strip" class="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-2 text-[10px] text-slate-600 space-y-1">
+            <div><strong class="text-slate-800">TS 8146 Altyapı:</strong> Boru hattına ≥ 2,5 m • Kaldırım ≥ 1,5 m • Açık kök alanı ≥ 3 m²</div>
+            <div><strong class="text-slate-800">ABB Sulama &amp; FAO-56 ET₀:</strong> İlk 4 yıl haftada 1, sonra ayda 1 • Ankara ET₀: 900–1.200 mm/yıl (WUCOLS IV)</div>
+          </div>
+        </section>
+
         <!-- Modül C: Etkileşimli Müdahale Senaryosu Karşılaştırma Motoru -->
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -478,7 +506,7 @@
     <!-- Modül D: Sabit Bilimsel Alt Bilgi (Footer) -->
     <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 px-3 lg:px-5 py-1.5 text-[11px] flex items-center justify-between gap-2 shrink-0">
       <span class="truncate">
-        Veri Dönemi: 2023–2026 Yaz (62 Gerçek Sahne, 100.902 Gözlem) | Kaynaklar: USGS Landsat 8/9 C2 L2, Copernicus Sentinel-2 L2A &amp; ERA5-Land, WorldPop 2025, TÜİK ADNKS 2025, © OpenStreetMap (ODbL)
+        Veri Dönemi: 2023–2026 Yaz (62 Gerçek Sahne, 100.902 Gözlem) | Kaynaklar: USGS Landsat 8/9 C2 L2, Copernicus Sentinel-2 L2A &amp; ERA5-Land, WorldPop 2025, TÜİK ADNKS 2025, © OpenStreetMap (ODbL), ABB &amp; OGM 2025–2026, TS 8146
       </span>
       <span class="text-slate-400 shrink-0 hidden md:inline">GAZİ AiTECH 2026 — EcoPulse MVP</span>
     </footer>
@@ -577,6 +605,8 @@
             <li>• <strong>WorldPop 2025 (100 m Constrained Nüfus &amp; Yaş):</strong> <a class="text-teal-700 underline" href="https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/tur_pop_2025_CN_100m_R2025A_v1.tif" target="_blank" rel="noopener">WorldPop 2025 TUR Toplam</a> &amp; <a class="text-teal-700 underline" href="https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/" target="_blank" rel="noopener">Yaş/Cinsiyet Bantları</a></li>
             <li>• <strong>TÜİK ADNKS 2025 Kalibrasyonu:</strong> <a class="text-teal-700 underline" href="https://data.tuik.gov.tr/" target="_blank" rel="noopener">data.tuik.gov.tr</a></li>
             <li>• <strong>OpenStreetMap (Bina, Yol, Park, Okul &amp; Sağlık — ODbL):</strong> <a class="text-teal-700 underline" href="https://overpass-api.de/api/interpreter" target="_blank" rel="noopener">Overpass API</a> &amp; <a class="text-teal-700 underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM Lisansı</a></li>
+            <li>• <strong>ABB Kentsel Ağaç Türü Rehberleri (66 Doğrulanmış Tür):</strong> Ankara Büyükşehir Belediyesi Çevre Koruma ve Kontrol Dairesi Başkanlığı (<em>Yerli Yapraklı &amp; Yerli İbreli Ağaç ve Ağaççıklar</em>)</li>
+            <li>• <strong>Fidan Maliyeti, Su İhtiyacı &amp; Altyapı Normları:</strong> <a class="text-teal-700 underline" href="https://www.ogm.gov.tr/" target="_blank" rel="noopener">OGM 2025–2026 Fidan Satış Fiyat Listeleri</a>, UCANR WUCOLS IV, MGM Ankara FAO-56 ET₀ ve <strong>TS 8146</strong> Şehiriçi Yol ve Meydan Ağaçlandırması Standardı</li>
           </ul>
         </div>
       </div>

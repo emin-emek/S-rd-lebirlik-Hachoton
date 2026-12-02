@@ -12,7 +12,7 @@ class Modul34Config:
     # Girdi Dosyaları
     ml_shap_csv: str = "ml_shap_100m.csv"
     pilot_geojson: str = "pilot_mahalleler.geojson"
-    tree_species_json: str = "data/ankara_agac_turleri.json"
+    tree_species_json: str = "04_web_panel/data/ankara_agac_turleri.json"
 
     # İndirilen Ham Veri Klasörleri (Scratch)
     worldpop_dir: str = r"C:\Users\Eylül\.gemini\antigravity\brain\a8731857-f31c-4853-a569-099f24cf0e51\scratch\worldpop"

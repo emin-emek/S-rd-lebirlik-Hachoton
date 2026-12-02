@@ -70,7 +70,55 @@ DATA_SOURCE_LINKS = {
     "tuik_adnks_2025": "https://data.tuik.gov.tr/",
     "osm_overpass": "https://overpass-api.de/api/interpreter",
     "osm_copyright": "https://www.openstreetmap.org/copyright",
+    "abb_tree_guides": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı (Ankara İklimine Uygun Yerli Yapraklı & İbreli Ağaç Rehberleri)",
+    "ogm_fidan_prices": "https://www.ogm.gov.tr/ (OGM 2025-2026 Fidan Satış Fiyat Listeleri)",
+    "wucols_fao56": "UCANR WUCOLS IV & MGM Ankara FAO-56 ETo",
+    "ts8146_standard": "TS 8146 Şehiriçi Yol ve Meydan Ağaçlandırması Tasarım ve Dikim Kuralları",
 }
+
+
+def load_ankara_species_dataset(
+    path: str = "04_web_panel/data/ankara_agac_turleri.json",
+) -> tuple[dict, list[dict]]:
+    """Doğrulanmış Ankara soğutma adayı ağaç türleri veri setini yükler."""
+    candidates = [path, "04_web_panel/data/ankara_agac_turleri.json", "data/ankara_agac_turleri.json"]
+    resolved = next((p for p in candidates if p and os.path.exists(p)), None)
+    if not resolved:
+        return {}, []
+    with open(resolved, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    return payload.get("metadata", {}), payload.get("species", [])
+
+
+def recommend_species_for_mahalle(mahalle_name: str, species_list: list[dict]) -> list[dict]:
+    """Mahalle kentsel dokusuna uygun doğrulanmış Ankara soğutucu ağaç türlerini seçer."""
+    m_low = mahalle_name.lower()
+    recs = []
+    for sp in species_list:
+        textures = sp.get("recommended_ankara_textures", [])
+        matched = [t for t in textures if m_low in t.lower()]
+        if matched:
+            recs.append({
+                "id": sp["id"],
+                "latin_name": sp["latin_name"],
+                "turkish_name": sp["turkish_name"],
+                "category": sp["category"],
+                "crown_diameter_m": [sp["crown_diameter_m_min"], sp["crown_diameter_m_max"]],
+                "height_m": [sp["height_m_min"], sp["height_m_max"]],
+                "wucols_ks_category": sp["wucols_ks_category"],
+                "wucols_ks_range": sp["wucols_ks_range"],
+                "growth_rate": sp["growth_rate"],
+                "maturity_years_range": sp["maturity_years_range"],
+                "drought_tolerance": sp["drought_tolerance"],
+                "root_spread_and_invasiveness": sp.get("root_spread_and_invasiveness", ""),
+                "ts8146_min_pipe_distance_m": sp["ts8146_min_pipe_distance_m"],
+                "ogm_price_small_tl": sp["ogm_price_small_tl"],
+                "ogm_price_large_tl": sp["ogm_price_large_tl"],
+                "ogm_price_source": sp.get("ogm_price_source", ""),
+                "cooling_role": sp["cooling_role"],
+                "texture_match": matched[0],
+            })
+    return recs
 
 
 def minmax_norm(series: pd.Series) -> pd.Series:
@@ -888,6 +936,9 @@ def main():
             if mid in fac_counts_by_m and ftype in fac_counts_by_m[mid]:
                 fac_counts_by_m[mid][ftype] += 1
 
+    # Doğrulanmış Ankara ağaç türleri veri setini yükle (ABB + OGM 2025-2026 + WUCOLS IV + TS 8146)
+    species_meta, species_list = load_ankara_species_dataset()
+
     # Mahalle özetlerini sıfırdan gerçek değerlerle oluştur
     mahalle_summaries = []
     for (mid, mname, ilce), grp in core.groupby(["mahalle_id", "mahalle_name", "ilce"]):
@@ -998,6 +1049,7 @@ def main():
                     "reached_pop": int(round(cool_pop)),
                 },
             },
+            "recommended_tree_species": recommend_species_for_mahalle(mname, species_list),
         })
 
     mahalle_summaries.sort(key=lambda x: x["priority_score"], reverse=True)
@@ -1039,6 +1091,13 @@ def main():
             "cool_surface_om_tl_per_m2_yr": COOL_SURFACE_OM,
         },
         "sensitivity_summary": sens_rows,
+        "tree_species_standards": {
+            "dataset": species_meta.get("dataset", ""),
+            "sources": species_meta.get("sources", {}),
+            "ankara_irrigation_norm": species_meta.get("ankara_irrigation_norm", {}),
+            "ts8146_infrastructure_rules": species_meta.get("ts8146_infrastructure_rules", {}),
+            "species_count": len(species_list),
+        },
         "mahalle_summaries": mahalle_summaries,
         "by_code": by_code,
     }

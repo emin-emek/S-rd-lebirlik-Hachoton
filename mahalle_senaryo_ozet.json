@@ -21,7 +21,11 @@
       "worldpop_agesex_2025": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/",
       "tuik_adnks_2025": "https://data.tuik.gov.tr/",
       "osm_overpass": "https://overpass-api.de/api/interpreter",
-      "osm_copyright": "https://www.openstreetmap.org/copyright"
+      "osm_copyright": "https://www.openstreetmap.org/copyright",
+      "abb_tree_guides": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı (Ankara İklimine Uygun Yerli Yapraklı & İbreli Ağaç Rehberleri)",
+      "ogm_fidan_prices": "https://www.ogm.gov.tr/ (OGM 2025-2026 Fidan Satış Fiyat Listeleri)",
+      "wucols_fao56": "UCANR WUCOLS IV & MGM Ankara FAO-56 ETo",
+      "ts8146_standard": "TS 8146 Şehiriçi Yol ve Meydan Ağaçlandırması Tasarım ve Dikim Kuralları"
     },
     "tuik_adnks_2025_reference": {
       "province": {
@@ -218,7 +222,96 @@
         }
       },
       "priority_rank": 1,
-      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Demetevler"
+        },
+        {
+          "id": "cercis_siliquastrum",
+          "latin_name": "Cercis siliquastrum",
+          "turkish_name": "Erguvan",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            3.0,
+            4.0
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş-Orta",
+          "maturity_years_range": "20 yıl (küçük ağaç); 20-50 yıl (tam)",
+          "drought_tolerance": "Orta-Yüksek (kireçli/kurak topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Küçük taç ve sınırlı kök; dar sokak/refüj için güvenli",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı 2+2 yaş, 2026; 2025 2+1: 52.00)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Dar kaldırım ve cep parklarda altyapı dostu gölgeleme",
+          "texture_match": "Demetevler"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Demetevler (refüj)"
+        }
+      ]
     },
     {
       "mahalle_id": 2,
@@ -296,7 +389,212 @@
         }
       },
       "priority_rank": 2,
-      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Cebeci (park/kampüs)"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "cercis_siliquastrum",
+          "latin_name": "Cercis siliquastrum",
+          "turkish_name": "Erguvan",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            3.0,
+            4.0
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş-Orta",
+          "maturity_years_range": "20 yıl (küçük ağaç); 20-50 yıl (tam)",
+          "drought_tolerance": "Orta-Yüksek (kireçli/kurak topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Küçük taç ve sınırlı kök; dar sokak/refüj için güvenli",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı 2+2 yaş, 2026; 2025 2+1: 52.00)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Dar kaldırım ve cep parklarda altyapı dostu gölgeleme",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "catalpa_bignonioides",
+          "latin_name": "Catalpa bignonioides",
+          "turkish_name": "Katalpa",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta",
+          "maturity_years_range": "20-30 yıl",
+          "drought_tolerance": "Orta (geniş yapraklar yazın nem ister)",
+          "root_spread_and_invasiveness": "Etli, yayvan kökler; orta risk",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı)",
+          "ogm_price_large_tl": "430.00 (Saksılı <6)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş yaprakları ile noktasal gölgeleme",
+          "texture_match": "Cebeci"
+        }
+      ]
     },
     {
       "mahalle_id": 3,
@@ -374,7 +672,386 @@
         }
       },
       "priority_rank": 3,
-      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "acer_platanoides",
+          "latin_name": "Acer platanoides",
+          "turkish_name": "Çınar Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            15.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta-Hızlı",
+          "maturity_years_range": "20-50 yıl",
+          "drought_tolerance": "Orta (şiddetli kuraklıkta ek sulama ister)",
+          "root_spread_and_invasiveness": "Sığ, yoğun, lifli yüzey kökleri yüksek riskli; ekolojik istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Geniş yeşil alanlarda yoğun gölgeleme (dar kaldırımlarda kök riski)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "quercus_robur",
+          "latin_name": "Quercus robur",
+          "turkish_name": "Saplı Meşe",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            20.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş (önce derin kök)",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Yüksek (olgunlukta kurak dönemlere dayanıklı)",
+          "root_spread_and_invasiveness": "Güçlü derin kazık kök + geniş yayılım; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "67.00 (Tüplü-Kaplı 3+0)",
+          "ogm_price_large_tl": "430.00 (10-12 cm); 512.00 (12-14 cm); 599.00 (14-16 cm Rootball)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Uzun ömürlü büyük park ve yeşil koridor ana gölge ağacı",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "robinia_pseudoacacia",
+          "latin_name": "Robinia pseudoacacia",
+          "turkish_name": "Yalancı Akasya",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.3
+          ],
+          "growth_rate": "Çok Hızlı (ilk 10-15 yıl)",
+          "maturity_years_range": "20-40 yıl",
+          "drought_tolerance": "Çok Yüksek (fakir ve kuru topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Yatay, agresif, yoğun kök sürgünü (suckering); istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "7-14 (1+0); 10-17 (2+0); 14-20 (3+0 çıplak köklü)",
+          "ogm_price_large_tl": "673-942 (Rootball 18-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı öncü soğutma (kök sürgünü nedeniyle yalnızca şev/kontrollü açık alan)",
+          "texture_match": "Yenibatı (şev/boş alan)"
+        },
+        {
+          "id": "catalpa_bignonioides",
+          "latin_name": "Catalpa bignonioides",
+          "turkish_name": "Katalpa",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta",
+          "maturity_years_range": "20-30 yıl",
+          "drought_tolerance": "Orta (geniş yapraklar yazın nem ister)",
+          "root_spread_and_invasiveness": "Etli, yayvan kökler; orta risk",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı)",
+          "ogm_price_large_tl": "430.00 (Saksılı <6)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş yaprakları ile noktasal gölgeleme",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "acer_negundo",
+          "latin_name": "Acer negundo",
+          "turkish_name": "Dişbudak Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            6.0,
+            8.0
+          ],
+          "height_m": [
+            10.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "15-30 yıl",
+          "drought_tolerance": "Yüksek (ABB: düşük nemde de yaşar, rüzgara dayanıksız)",
+          "root_spread_and_invasiveness": "Yaygın yüzey kökleri; rüzgarda dal kırılma riski",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "70-100 (OGM küçük boy tüplü/kaplı)",
+          "ogm_price_large_tl": "350-3600 (piyasa büyük boy)",
+          "ogm_price_source": "OGM 2025-2026 küçük boy + piyasa büyük boy ref.",
+          "cooling_role": "Geçici hızlı gölgeleme (yavaş büyüyen uzun ömürlü türlerle birlikte)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "pinus_nigra",
+          "latin_name": "Pinus nigra",
+          "turkish_name": "Karaçam",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Orta-Hızlı (30-60 cm/yıl)",
+          "maturity_years_range": "25 yıl (fonksiyonel); 25-50 yıl (tam)",
+          "drought_tolerance": "Yüksek (Ankara doğal örtüsü, don/kuraklık direnci)",
+          "root_spread_and_invasiveness": "Gevşek toprakta kazık, sıkışık kentte yatay yüzey kökü; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "46.00 (Kaplı 1+2, 2+2)",
+          "ogm_price_large_tl": "1079.00 (Saksılı 125-150 cm)",
+          "ogm_price_source": "OGM Eskişehir 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Kış-yaz herdemyeşil çeper/rüzgar perdesi (yaz LST soğutması yapraklıdan düşük)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "cedrus_libani",
+          "latin_name": "Cedrus libani",
+          "turkish_name": "Lübnan / Toros Sediri",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            25.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Yavaş (ilk 20 yıl kök ağırlıklı)",
+          "maturity_years_range": "20-50+ yıl",
+          "drought_tolerance": "Yüksek (karasal iklime uyumlu)",
+          "root_spread_and_invasiveness": "Gençte kazık, yaşlıda ağır/geniş yüzey kökleri; büyük park ister",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "31.00 (Topraklı 2+0); 56.00 (Kaplı 1+2); 60.00 (Kaplı 1+3)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş park ve yeşil koridorlarda kalıcı herdemyeşil gölge",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Yenibatı"
+        }
+      ]
     },
     {
       "mahalle_id": 4,
@@ -452,7 +1129,328 @@
         }
       },
       "priority_rank": 4,
-      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "acer_platanoides",
+          "latin_name": "Acer platanoides",
+          "turkish_name": "Çınar Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            15.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta-Hızlı",
+          "maturity_years_range": "20-50 yıl",
+          "drought_tolerance": "Orta (şiddetli kuraklıkta ek sulama ister)",
+          "root_spread_and_invasiveness": "Sığ, yoğun, lifli yüzey kökleri yüksek riskli; ekolojik istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Geniş yeşil alanlarda yoğun gölgeleme (dar kaldırımlarda kök riski)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "quercus_robur",
+          "latin_name": "Quercus robur",
+          "turkish_name": "Saplı Meşe",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            20.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş (önce derin kök)",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Yüksek (olgunlukta kurak dönemlere dayanıklı)",
+          "root_spread_and_invasiveness": "Güçlü derin kazık kök + geniş yayılım; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "67.00 (Tüplü-Kaplı 3+0)",
+          "ogm_price_large_tl": "430.00 (10-12 cm); 512.00 (12-14 cm); 599.00 (14-16 cm Rootball)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Uzun ömürlü büyük park ve yeşil koridor ana gölge ağacı",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "robinia_pseudoacacia",
+          "latin_name": "Robinia pseudoacacia",
+          "turkish_name": "Yalancı Akasya",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.3
+          ],
+          "growth_rate": "Çok Hızlı (ilk 10-15 yıl)",
+          "maturity_years_range": "20-40 yıl",
+          "drought_tolerance": "Çok Yüksek (fakir ve kuru topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Yatay, agresif, yoğun kök sürgünü (suckering); istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "7-14 (1+0); 10-17 (2+0); 14-20 (3+0 çıplak köklü)",
+          "ogm_price_large_tl": "673-942 (Rootball 18-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı öncü soğutma (kök sürgünü nedeniyle yalnızca şev/kontrollü açık alan)",
+          "texture_match": "Koru (çeper)"
+        },
+        {
+          "id": "acer_negundo",
+          "latin_name": "Acer negundo",
+          "turkish_name": "Dişbudak Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            6.0,
+            8.0
+          ],
+          "height_m": [
+            10.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "15-30 yıl",
+          "drought_tolerance": "Yüksek (ABB: düşük nemde de yaşar, rüzgara dayanıksız)",
+          "root_spread_and_invasiveness": "Yaygın yüzey kökleri; rüzgarda dal kırılma riski",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "70-100 (OGM küçük boy tüplü/kaplı)",
+          "ogm_price_large_tl": "350-3600 (piyasa büyük boy)",
+          "ogm_price_source": "OGM 2025-2026 küçük boy + piyasa büyük boy ref.",
+          "cooling_role": "Geçici hızlı gölgeleme (yavaş büyüyen uzun ömürlü türlerle birlikte)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "pinus_nigra",
+          "latin_name": "Pinus nigra",
+          "turkish_name": "Karaçam",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Orta-Hızlı (30-60 cm/yıl)",
+          "maturity_years_range": "25 yıl (fonksiyonel); 25-50 yıl (tam)",
+          "drought_tolerance": "Yüksek (Ankara doğal örtüsü, don/kuraklık direnci)",
+          "root_spread_and_invasiveness": "Gevşek toprakta kazık, sıkışık kentte yatay yüzey kökü; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "46.00 (Kaplı 1+2, 2+2)",
+          "ogm_price_large_tl": "1079.00 (Saksılı 125-150 cm)",
+          "ogm_price_source": "OGM Eskişehir 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Kış-yaz herdemyeşil çeper/rüzgar perdesi (yaz LST soğutması yapraklıdan düşük)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "cedrus_libani",
+          "latin_name": "Cedrus libani",
+          "turkish_name": "Lübnan / Toros Sediri",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            25.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Yavaş (ilk 20 yıl kök ağırlıklı)",
+          "maturity_years_range": "20-50+ yıl",
+          "drought_tolerance": "Yüksek (karasal iklime uyumlu)",
+          "root_spread_and_invasiveness": "Gençte kazık, yaşlıda ağır/geniş yüzey kökleri; büyük park ister",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "31.00 (Topraklı 2+0); 56.00 (Kaplı 1+2); 60.00 (Kaplı 1+3)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş park ve yeşil koridorlarda kalıcı herdemyeşil gölge",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Koru"
+        }
+      ]
     }
   ],
   "by_code": {
@@ -532,7 +1530,96 @@
         }
       },
       "priority_rank": 1,
-      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Demetevler"
+        },
+        {
+          "id": "cercis_siliquastrum",
+          "latin_name": "Cercis siliquastrum",
+          "turkish_name": "Erguvan",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            3.0,
+            4.0
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş-Orta",
+          "maturity_years_range": "20 yıl (küçük ağaç); 20-50 yıl (tam)",
+          "drought_tolerance": "Orta-Yüksek (kireçli/kurak topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Küçük taç ve sınırlı kök; dar sokak/refüj için güvenli",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı 2+2 yaş, 2026; 2025 2+1: 52.00)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Dar kaldırım ve cep parklarda altyapı dostu gölgeleme",
+          "texture_match": "Demetevler"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Demetevler (refüj)"
+        }
+      ]
     },
     "M02": {
       "mahalle_id": 2,
@@ -610,7 +1697,212 @@
         }
       },
       "priority_rank": 2,
-      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Cebeci çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.3 °C (XGBoost tahmini 42.4 °C) olup, WorldPop/TÜİK kalibre nüfusu (41.052 kişi) ve hassas grup payı (%28.4) ile öncelik sıralamasında 2. sıradadır (Öncelik puanı: 0.59). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 209/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %67.9 ve r_NDVI = %32.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 8 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Cebeci (park/kampüs)"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "cercis_siliquastrum",
+          "latin_name": "Cercis siliquastrum",
+          "turkish_name": "Erguvan",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            3.0,
+            4.0
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş-Orta",
+          "maturity_years_range": "20 yıl (küçük ağaç); 20-50 yıl (tam)",
+          "drought_tolerance": "Orta-Yüksek (kireçli/kurak topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Küçük taç ve sınırlı kök; dar sokak/refüj için güvenli",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı 2+2 yaş, 2026; 2025 2+1: 52.00)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Dar kaldırım ve cep parklarda altyapı dostu gölgeleme",
+          "texture_match": "Cebeci"
+        },
+        {
+          "id": "catalpa_bignonioides",
+          "latin_name": "Catalpa bignonioides",
+          "turkish_name": "Katalpa",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta",
+          "maturity_years_range": "20-30 yıl",
+          "drought_tolerance": "Orta (geniş yapraklar yazın nem ister)",
+          "root_spread_and_invasiveness": "Etli, yayvan kökler; orta risk",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı)",
+          "ogm_price_large_tl": "430.00 (Saksılı <6)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş yaprakları ile noktasal gölgeleme",
+          "texture_match": "Cebeci"
+        }
+      ]
     },
     "M03": {
       "mahalle_id": 3,
@@ -688,7 +1980,386 @@
         }
       },
       "priority_rank": 3,
-      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "celtis_australis",
+          "latin_name": "Celtis australis",
+          "turkish_name": "Çitlembik",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            12.0
+          ],
+          "height_m": [
+            10.0,
+            12.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı (50-80 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel)",
+          "drought_tolerance": "Yüksek (izohidrik kuraklık stratejisi)",
+          "root_spread_and_invasiveness": "Derin, esnek kök; kaldırım bozma riski düşük/orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Dar/sıcak sokaklar için yüksek gölge + kuraklık direnci",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "acer_platanoides",
+          "latin_name": "Acer platanoides",
+          "turkish_name": "Çınar Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            15.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta-Hızlı",
+          "maturity_years_range": "20-50 yıl",
+          "drought_tolerance": "Orta (şiddetli kuraklıkta ek sulama ister)",
+          "root_spread_and_invasiveness": "Sığ, yoğun, lifli yüzey kökleri yüksek riskli; ekolojik istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Geniş yeşil alanlarda yoğun gölgeleme (dar kaldırımlarda kök riski)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "quercus_robur",
+          "latin_name": "Quercus robur",
+          "turkish_name": "Saplı Meşe",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            20.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş (önce derin kök)",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Yüksek (olgunlukta kurak dönemlere dayanıklı)",
+          "root_spread_and_invasiveness": "Güçlü derin kazık kök + geniş yayılım; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "67.00 (Tüplü-Kaplı 3+0)",
+          "ogm_price_large_tl": "430.00 (10-12 cm); 512.00 (12-14 cm); 599.00 (14-16 cm Rootball)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Uzun ömürlü büyük park ve yeşil koridor ana gölge ağacı",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "robinia_pseudoacacia",
+          "latin_name": "Robinia pseudoacacia",
+          "turkish_name": "Yalancı Akasya",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.3
+          ],
+          "growth_rate": "Çok Hızlı (ilk 10-15 yıl)",
+          "maturity_years_range": "20-40 yıl",
+          "drought_tolerance": "Çok Yüksek (fakir ve kuru topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Yatay, agresif, yoğun kök sürgünü (suckering); istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "7-14 (1+0); 10-17 (2+0); 14-20 (3+0 çıplak köklü)",
+          "ogm_price_large_tl": "673-942 (Rootball 18-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı öncü soğutma (kök sürgünü nedeniyle yalnızca şev/kontrollü açık alan)",
+          "texture_match": "Yenibatı (şev/boş alan)"
+        },
+        {
+          "id": "catalpa_bignonioides",
+          "latin_name": "Catalpa bignonioides",
+          "turkish_name": "Katalpa",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            7.0,
+            15.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta",
+          "maturity_years_range": "20-30 yıl",
+          "drought_tolerance": "Orta (geniş yapraklar yazın nem ister)",
+          "root_spread_and_invasiveness": "Etli, yayvan kökler; orta risk",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "91.00 (Kaplı)",
+          "ogm_price_large_tl": "430.00 (Saksılı <6)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş yaprakları ile noktasal gölgeleme",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "acer_negundo",
+          "latin_name": "Acer negundo",
+          "turkish_name": "Dişbudak Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            6.0,
+            8.0
+          ],
+          "height_m": [
+            10.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "15-30 yıl",
+          "drought_tolerance": "Yüksek (ABB: düşük nemde de yaşar, rüzgara dayanıksız)",
+          "root_spread_and_invasiveness": "Yaygın yüzey kökleri; rüzgarda dal kırılma riski",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "70-100 (OGM küçük boy tüplü/kaplı)",
+          "ogm_price_large_tl": "350-3600 (piyasa büyük boy)",
+          "ogm_price_source": "OGM 2025-2026 küçük boy + piyasa büyük boy ref.",
+          "cooling_role": "Geçici hızlı gölgeleme (yavaş büyüyen uzun ömürlü türlerle birlikte)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "pinus_nigra",
+          "latin_name": "Pinus nigra",
+          "turkish_name": "Karaçam",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Orta-Hızlı (30-60 cm/yıl)",
+          "maturity_years_range": "25 yıl (fonksiyonel); 25-50 yıl (tam)",
+          "drought_tolerance": "Yüksek (Ankara doğal örtüsü, don/kuraklık direnci)",
+          "root_spread_and_invasiveness": "Gevşek toprakta kazık, sıkışık kentte yatay yüzey kökü; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "46.00 (Kaplı 1+2, 2+2)",
+          "ogm_price_large_tl": "1079.00 (Saksılı 125-150 cm)",
+          "ogm_price_source": "OGM Eskişehir 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Kış-yaz herdemyeşil çeper/rüzgar perdesi (yaz LST soğutması yapraklıdan düşük)",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "cedrus_libani",
+          "latin_name": "Cedrus libani",
+          "turkish_name": "Lübnan / Toros Sediri",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            25.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Yavaş (ilk 20 yıl kök ağırlıklı)",
+          "maturity_years_range": "20-50+ yıl",
+          "drought_tolerance": "Yüksek (karasal iklime uyumlu)",
+          "root_spread_and_invasiveness": "Gençte kazık, yaşlıda ağır/geniş yüzey kökleri; büyük park ister",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "31.00 (Topraklı 2+0); 56.00 (Kaplı 1+2); 60.00 (Kaplı 1+3)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş park ve yeşil koridorlarda kalıcı herdemyeşil gölge",
+          "texture_match": "Yenibatı"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Yenibatı"
+        }
+      ]
     },
     "M04": {
       "mahalle_id": 4,
@@ -766,7 +2437,361 @@
         }
       },
       "priority_rank": 4,
-      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir."
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "recommended_tree_species": [
+        {
+          "id": "sophora_japonica",
+          "latin_name": "Sophora japonica",
+          "turkish_name": "Japon Soforası",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            15.0,
+            20.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.5
+          ],
+          "growth_rate": "Orta-Hızlı (gençte ~60 cm/yıl)",
+          "maturity_years_range": "20-30+ yıl",
+          "drought_tolerance": "Yüksek (kent kirliliği ve kuraklığa dayanıklı)",
+          "root_spread_and_invasiveness": "Derin ve yaygın kök; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "185-350 (piyasa ref. 1-2 yaş tüplü)",
+          "ogm_price_large_tl": "350-660 (piyasa ref. >100 cm)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM Behiçbey teyidi eksik)",
+          "cooling_role": "Bulvar/kampüs geniş taçlı kuraklığa dayanıklı soğutucu",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "platanus_orientalis",
+          "latin_name": "Platanus orientalis",
+          "turkish_name": "Doğu Çınarı",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            25.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "30-50 yıl",
+          "drought_tolerance": "Orta (kurak yazlarda düzenli sulama ister)",
+          "root_spread_and_invasiveness": "Kalın, geniş yatay yüzey kökleri yüksek riskli; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": null,
+          "ogm_price_large_tl": "599.00 (Saksılı <6 boy)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi (2025: 428.00 TL)",
+          "cooling_role": "Geniş park ve meydanlarda maksimum yaz gölgelemesi & LST düşüşü",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "tilia_tomentosa",
+          "latin_name": "Tilia tomentosa",
+          "turkish_name": "Gümüşi Ihlamur",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta / Dengeli",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Orta (yaz sıcaklarında toprak nemi ister)",
+          "root_spread_and_invasiveness": "Kalp kök (derin + yatay); yüzey kökü riski orta; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "26-35 (2+1 kaplı)",
+          "ogm_price_large_tl": "500-1300+ (Rootball/saksılı 10-12 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Yoğun yaprak tacı ile yüksek gölgeleme ve serinletme",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "acer_platanoides",
+          "latin_name": "Acer platanoides",
+          "turkish_name": "Çınar Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            8.0,
+            15.0
+          ],
+          "height_m": [
+            15.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Orta-Hızlı",
+          "maturity_years_range": "20-50 yıl",
+          "drought_tolerance": "Orta (şiddetli kuraklıkta ek sulama ister)",
+          "root_spread_and_invasiveness": "Sığ, yoğun, lifli yüzey kökleri yüksek riskli; ekolojik istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "15-45 (genel OGM bandı)",
+          "ogm_price_large_tl": "250-1200+ (Rootball 12-14 cm+, genel OGM bandı)",
+          "ogm_price_source": "OGM 2025-2026 genel yapraklı fidanlık bandı",
+          "cooling_role": "Geniş yeşil alanlarda yoğun gölgeleme (dar kaldırımlarda kök riski)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "fraxinus_excelsior",
+          "latin_name": "Fraxinus excelsior",
+          "turkish_name": "Dişbudak",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            10.0,
+            15.0
+          ],
+          "height_m": [
+            20.0,
+            30.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı-Orta (ilk 10-25 yıl hızlı)",
+          "maturity_years_range": "~25 yıl",
+          "drought_tolerance": "Orta",
+          "root_spread_and_invasiveness": "Geniş yan kökler; TS 8146 (>=2.5 m) korunmalı",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "20-55 (çıplak köklü/tüplü)",
+          "ogm_price_large_tl": "368-430 (Saksılı <6); 366-512 (Rootball 12-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı büyüyen park ve geniş bulvar gölge ağacı",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "quercus_robur",
+          "latin_name": "Quercus robur",
+          "turkish_name": "Saplı Meşe",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            20.0,
+            30.0
+          ],
+          "height_m": [
+            30.0,
+            40.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Yavaş (önce derin kök)",
+          "maturity_years_range": "40-80+ yıl",
+          "drought_tolerance": "Yüksek (olgunlukta kurak dönemlere dayanıklı)",
+          "root_spread_and_invasiveness": "Güçlü derin kazık kök + geniş yayılım; istilacılık düşük",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "67.00 (Tüplü-Kaplı 3+0)",
+          "ogm_price_large_tl": "430.00 (10-12 cm); 512.00 (12-14 cm); 599.00 (14-16 cm Rootball)",
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Uzun ömürlü büyük park ve yeşil koridor ana gölge ağacı",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "robinia_pseudoacacia",
+          "latin_name": "Robinia pseudoacacia",
+          "turkish_name": "Yalancı Akasya",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            25.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.3
+          ],
+          "growth_rate": "Çok Hızlı (ilk 10-15 yıl)",
+          "maturity_years_range": "20-40 yıl",
+          "drought_tolerance": "Çok Yüksek (fakir ve kuru topraklara uyumlu)",
+          "root_spread_and_invasiveness": "Yatay, agresif, yoğun kök sürgünü (suckering); istilacılık yüksek",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "7-14 (1+0); 10-17 (2+0); 14-20 (3+0 çıplak köklü)",
+          "ogm_price_large_tl": "673-942 (Rootball 18-20 cm)",
+          "ogm_price_source": "OGM 2025-2026 Fidanlık Katalogları",
+          "cooling_role": "Hızlı öncü soğutma (kök sürgünü nedeniyle yalnızca şev/kontrollü açık alan)",
+          "texture_match": "Koru (çeper)"
+        },
+        {
+          "id": "acer_negundo",
+          "latin_name": "Acer negundo",
+          "turkish_name": "Dişbudak Yapraklı Akçaağaç",
+          "category": "Yapraklı",
+          "crown_diameter_m": [
+            6.0,
+            8.0
+          ],
+          "height_m": [
+            10.0,
+            20.0
+          ],
+          "wucols_ks_category": "Orta (M)",
+          "wucols_ks_range": [
+            0.4,
+            0.6
+          ],
+          "growth_rate": "Hızlı",
+          "maturity_years_range": "15-30 yıl",
+          "drought_tolerance": "Yüksek (ABB: düşük nemde de yaşar, rüzgara dayanıksız)",
+          "root_spread_and_invasiveness": "Yaygın yüzey kökleri; rüzgarda dal kırılma riski",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "70-100 (OGM küçük boy tüplü/kaplı)",
+          "ogm_price_large_tl": "350-3600 (piyasa büyük boy)",
+          "ogm_price_source": "OGM 2025-2026 küçük boy + piyasa büyük boy ref.",
+          "cooling_role": "Geçici hızlı gölgeleme (yavaş büyüyen uzun ömürlü türlerle birlikte)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "pinus_nigra",
+          "latin_name": "Pinus nigra",
+          "turkish_name": "Karaçam",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            30.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Orta-Hızlı (30-60 cm/yıl)",
+          "maturity_years_range": "25 yıl (fonksiyonel); 25-50 yıl (tam)",
+          "drought_tolerance": "Yüksek (Ankara doğal örtüsü, don/kuraklık direnci)",
+          "root_spread_and_invasiveness": "Gevşek toprakta kazık, sıkışık kentte yatay yüzey kökü; istilacılık düşük/orta",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "46.00 (Kaplı 1+2, 2+2)",
+          "ogm_price_large_tl": "1079.00 (Saksılı 125-150 cm)",
+          "ogm_price_source": "OGM Eskişehir 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Kış-yaz herdemyeşil çeper/rüzgar perdesi (yaz LST soğutması yapraklıdan düşük)",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "cedrus_libani",
+          "latin_name": "Cedrus libani",
+          "turkish_name": "Lübnan / Toros Sediri",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            15.0,
+            25.0
+          ],
+          "wucols_ks_category": "Düşük-Orta (L-M)",
+          "wucols_ks_range": [
+            0.2,
+            0.4
+          ],
+          "growth_rate": "Yavaş (ilk 20 yıl kök ağırlıklı)",
+          "maturity_years_range": "20-50+ yıl",
+          "drought_tolerance": "Yüksek (karasal iklime uyumlu)",
+          "root_spread_and_invasiveness": "Gençte kazık, yaşlıda ağır/geniş yüzey kökleri; büyük park ister",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "31.00 (Topraklı 2+0); 56.00 (Kaplı 1+2); 60.00 (Kaplı 1+3)",
+          "ogm_price_large_tl": null,
+          "ogm_price_source": "OGM 2026 Fidan Satış Fiyat Listesi",
+          "cooling_role": "Geniş park ve yeşil koridorlarda kalıcı herdemyeşil gölge",
+          "texture_match": "Koru"
+        },
+        {
+          "id": "cupressus_arizonica",
+          "latin_name": "Cupressus arizonica",
+          "turkish_name": "Mavi Arizona Servisi",
+          "category": "İbreli",
+          "crown_diameter_m": [
+            null,
+            null
+          ],
+          "height_m": [
+            10.0,
+            15.0
+          ],
+          "wucols_ks_category": "Çok Düşük-Düşük (VL-L)",
+          "wucols_ks_range": [
+            0.1,
+            0.3
+          ],
+          "growth_rate": "Orta-Hızlı (60-90 cm/yıl)",
+          "maturity_years_range": "10-20 yıl (fonksiyonel); 20-50 yıl (tam)",
+          "drought_tolerance": "Çok Yüksek",
+          "root_spread_and_invasiveness": "Dar/orta kök yayılımı; refüj ve rüzgar perdesine uygun",
+          "ts8146_min_pipe_distance_m": 2.5,
+          "ogm_price_small_tl": "320-500 (piyasa ref. 60-100 cm saksılı)",
+          "ogm_price_large_tl": "500-1600 (100-150 cm saksılı)",
+          "ogm_price_source": "Piyasa 2025-2026 referansı (OGM teyidi eksik)",
+          "cooling_role": "Çok düşük su bütçeli refüj ve toz/rüzgar perdesi",
+          "texture_match": "Koru"
+        }
+      ]
     }
+  },
+  "tree_species_standards": {
+    "dataset": "Ankara Kentsel Ağaçlandırma ve Soğutma Aday Türleri Veri Seti",
+    "sources": {
+      "abb_yaprakli_pdf": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı - Ankara İklimine Uygun Yerli Yapraklı Ağaç ve Ağaççıklar",
+      "abb_ibreli_pdf": "ABB Çevre Koruma ve Kontrol Dairesi Başkanlığı - Ankara İklimine Uygun Yerli İbreli Ağaç ve Ağaççık Türleri",
+      "wucols_iv": "UC Davis / UCANR WUCOLS IV (Water Use Classification of Landscape Species)",
+      "fao56_eto_mgm": "FAO-56 Penman-Monteith & MGM Ankara Referans Evapotranspirasyon (ETo) Normal Haritaları",
+      "ogm_prices": "Orman Genel Müdürlüğü (OGM) 2025-2026 Fidan Satış Fiyat Listeleri",
+      "ts8146": "TS 8146 Şehiriçi Yol ve Meydan Ağaçlandırması Tasarım ve Dikim Kuralları"
+    },
+    "ankara_irrigation_norm": {
+      "abb_first_4_years": "Sıcak dönemlerde haftada 1 sulama",
+      "abb_after_4_years": "Ayda 1 sulama yeterli",
+      "ankara_eto_annual_mm": [
+        900,
+        1200
+      ],
+      "ankara_eto_summer_peak_mm_month": "170-220+ (Temmuz-Ağustos, ~5.5-7.0 mm/gün)",
+      "wucols_formula": "ET_L = ETo * Kd * Kmc * Ks"
+    },
+    "ts8146_infrastructure_rules": {
+      "min_pipe_distance_m": 2.5,
+      "min_sidewalk_width_m": 1.5,
+      "min_root_area_normal_m2": 3.0,
+      "min_root_area_small_m2": 2.0,
+      "min_root_radius_from_trunk_m": 1.0,
+      "min_clearance_pedestrian_m": 2.5,
+      "min_clearance_vehicle_m": 4.5,
+      "typical_building_distance_m": "3.0-5.0",
+      "typical_street_spacing_m": "6.0-12.0"
+    },
+    "species_count": 14
   }
 }
