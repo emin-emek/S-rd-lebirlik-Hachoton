@@ -127,14 +127,108 @@
         const isActive = btn.getAttribute("data-mahalle-btn") === code;
         btn.classList.toggle("bg-teal-600", isActive);
         btn.classList.toggle("text-white", isActive);
-        btn.classList.toggle("border-teal-500", isActive);
-        btn.classList.toggle("bg-slate-800", !isActive);
-        btn.classList.toggle("text-slate-200", !isActive);
-        btn.classList.toggle("border-slate-700", !isActive);
+        btn.classList.toggle("border-teal-600", isActive);
+        btn.classList.toggle("shadow-sm", isActive);
+        btn.classList.toggle("bg-slate-50", !isActive);
+        btn.classList.toggle("text-slate-700", !isActive);
+        btn.classList.toggle("border-slate-200", !isActive);
       });
     }
 
     let activeWorkspaceMode = "diagnosis";
+    const DEFAULT_PANEL_PCT = { diagnosis: 38, simulator: 48 };
+    const customPanelPct = { diagnosis: null, simulator: null };
+
+    function applyPanelWidthPct(pct) {
+      const panelCol = document.getElementById("workspace-panel-col");
+      if (!panelCol) return;
+      const clamped = Math.max(24, Math.min(72, pct));
+      panelCol.style.width = `${clamped.toFixed(2)}%`;
+    }
+
+    function initWorkspaceResizer() {
+      const grid = document.getElementById("workspace-grid");
+      const resizer = document.getElementById("workspace-resizer");
+      const panelCol = document.getElementById("workspace-panel-col");
+      if (!grid || !resizer || !panelCol) return;
+
+      let dragging = false;
+      let rafId = null;
+
+      function scheduleLayoutRefresh() {
+        if (rafId !== null) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          if (window.EcoMap && typeof EcoMap.refreshLayout === "function") {
+            EcoMap.refreshLayout();
+          }
+          if (activeWorkspaceMode === "simulator" && window.EcoScenario && typeof EcoScenario.resizeCharts === "function") {
+            EcoScenario.resizeCharts();
+          }
+        });
+      }
+
+      function updateWidthFromClientX(clientX) {
+        const rect = grid.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const minPanelPx = Math.max(320, rect.width * 0.24);
+        const maxPanelPx = Math.min(rect.width - 280, rect.width * 0.72);
+        const rawPanelPx = rect.right - clientX;
+        const clampedPx = Math.max(minPanelPx, Math.min(maxPanelPx, rawPanelPx));
+        const pct = (clampedPx / rect.width) * 100;
+        customPanelPct[activeWorkspaceMode] = pct;
+        panelCol.style.width = `${pct.toFixed(2)}%`;
+        scheduleLayoutRefresh();
+      }
+
+      resizer.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth <= 1024) return;
+        dragging = true;
+        document.body.classList.add("is-resizing");
+        try {
+          resizer.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        updateWidthFromClientX(e.clientX);
+        e.preventDefault();
+      });
+
+      resizer.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        updateWidthFromClientX(e.clientX);
+      });
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        document.body.classList.remove("is-resizing");
+        try {
+          if (e && e.pointerId !== undefined) resizer.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+        if (window.EcoMap && typeof EcoMap.refreshLayout === "function") {
+          EcoMap.refreshLayout();
+        }
+        if (activeWorkspaceMode === "simulator" && window.EcoScenario && typeof EcoScenario.resizeCharts === "function") {
+          EcoScenario.resizeCharts();
+        }
+      }
+
+      resizer.addEventListener("pointerup", stopDrag);
+      resizer.addEventListener("pointercancel", stopDrag);
+
+      resizer.addEventListener("dblclick", () => {
+        if (window.innerWidth <= 1024) return;
+        customPanelPct[activeWorkspaceMode] = null;
+        applyPanelWidthPct(DEFAULT_PANEL_PCT[activeWorkspaceMode]);
+        setTimeout(() => {
+          if (window.EcoMap && typeof EcoMap.refreshLayout === "function") EcoMap.refreshLayout();
+          if (activeWorkspaceMode === "simulator" && window.EcoScenario && typeof EcoScenario.resizeCharts === "function") {
+            EcoScenario.resizeCharts();
+          }
+        }, 180);
+      });
+    }
+
+    initWorkspaceResizer();
 
     function setWorkspaceMode(mode) {
       activeWorkspaceMode = mode === "simulator" ? "simulator" : "diagnosis";
@@ -149,10 +243,8 @@
       const spPanel = document.getElementById("species-panel-card");
 
       if (mapCol && panelCol) {
-        mapCol.classList.toggle("w-[64%]", !isSim);
-        mapCol.classList.toggle("w-[52%]", isSim);
-        panelCol.classList.toggle("w-[36%]", !isSim);
-        panelCol.classList.toggle("w-[48%]", isSim);
+        const targetPct = customPanelPct[activeWorkspaceMode] ?? DEFAULT_PANEL_PCT[activeWorkspaceMode];
+        applyPanelWidthPct(targetPct);
         panelCol.scrollTop = 0;
       }
 
@@ -171,14 +263,16 @@
         layerTitleEl.textContent = isSim ? "Harita Katmanları (10)" : "Harita Katmanları (8)";
       }
 
-      // Highlight top mode buttons
+      // Highlight top mode buttons (soft light header theme)
       document.querySelectorAll("[data-workspace-mode]").forEach((btn) => {
         const active = btn.getAttribute("data-workspace-mode") === activeWorkspaceMode;
         btn.setAttribute("aria-selected", active ? "true" : "false");
         btn.classList.toggle("bg-teal-600", active);
         btn.classList.toggle("text-white", active);
         btn.classList.toggle("shadow-sm", active);
-        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("text-slate-600", !active);
+        btn.classList.toggle("hover:text-slate-900", !active);
+        btn.classList.toggle("hover:bg-white/70", !active);
       });
 
       if (isSim) {

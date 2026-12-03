@@ -1,12 +1,21 @@
-/* EcoPulse Decision Support Panel — Custom Styles & Print Report Layout */
+/* EcoPulse Decision Support Panel — Soft Boxed UI, Resizable Split & Print Layout */
 
 :root {
-  --bg-app: #f1f5f9;
+  --bg-app: #f6f8fb;
+  --bg-panel: #f9fbfd;
   --bg-card: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  --bg-subbox: #ffffff;
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
   --border-subtle: #e2e8f0;
+  --border-card: #dde6f0;
   --accent-primary: #0f766e;
+  --accent-primary-hover: #115e59;
+  --accent-soft: #eaf6f4;
+  --accent-soft-border: #c1e4dd;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 * {
@@ -17,97 +26,405 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--text-main);
   background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Fallback map canvas background when tiles are unavailable offline */
+/* Tabular numbers for clean vertical alignment in KPIs and tables */
+.eco-num,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Soft Distinct Pastel Box / Card Architecture
+   ============================================================ */
+.eco-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-teal {
+  background: #eaf7f5;
+  border: 1.5px solid #b8dfd8;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-peach {
+  background: #fdf2ea;
+  border: 1.5px solid #f0cdb5;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-lavender {
+  background: #f2effc;
+  border: 1.5px solid #d4c8f2;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-sand {
+  background: #fcf6e6;
+  border: 1.5px solid #ead6a4;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-sky {
+  background: #ecf5fd;
+  border: 1.5px solid #bdd9f2;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-sage {
+  background: #ecf8ef;
+  border: 1.5px solid #badfc6;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-slate {
+  background: #eef3f9;
+  border: 1.5px solid #c9d6e6;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+.eco-box-rose {
+  background: #fdf0f4;
+  border: 1.5px solid #f0cad6;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+/* Keep soft details collapsible boxes with distinct pastel fills */
+details.eco-details {
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 14px 18px;
+}
+
+.eco-subbox {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.eco-kpi-box {
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.eco-kpi-peach {
+  background: #fff8f3;
+  border: 1px solid #f2d4be;
+}
+
+.eco-kpi-teal {
+  background: #f4fcfb;
+  border: 1px solid #bfe3dc;
+}
+
+.eco-kpi-mint {
+  background: #eefaf7;
+  border: 1px solid #b0dcd3;
+}
+
+.eco-kpi-amber {
+  background: #fffcf2;
+  border: 1px solid #eddca8;
+}
+
+.eco-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 9999px;
+}
+
+/* Override dynamic dark-card text classes on #sim-net-delta for soft pastel card readability */
+#sim-net-delta.text-teal-300 {
+  color: #0f766e !important;
+}
+#sim-net-delta.text-red-400 {
+  color: #be123c !important;
+}
+
+/* Soft comparison table polish */
+.eco-table-wrap {
+  border: 1px solid #e2e9f1;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.eco-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.eco-table thead th {
+  background: #f4f7fb;
+  color: #334155;
+  font-weight: 700;
+  padding: 9px 10px;
+  border-bottom: 1px solid #e2e9f1;
+  white-space: nowrap;
+}
+
+.eco-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf2f7;
+  color: #334155;
+}
+
+.eco-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eco-table tbody tr:hover {
+  background: #f9fbfd;
+}
+
+/* Soft inputs & selects */
+select,
+input[type="number"] {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Soft details/summary boxes */
+details.eco-details {
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 14px 18px;
+}
+
+details.eco-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+details.eco-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.eco-details > summary::after {
+  content: "▾";
+  font-size: 13px;
+  color: #64748b;
+  transition: transform 0.18s ease;
+}
+
+details.eco-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   Resizable Split Workspace Divider
+   ============================================================ */
+.workspace-grid {
+  position: relative;
+}
+
+.map-column {
+  flex: 1 1 0%;
+  min-width: 280px;
+}
+
+.panel-column {
+  flex: 0 0 auto;
+  width: 38%;
+  min-width: 320px;
+  max-width: 72%;
+  background: var(--bg-panel);
+}
+
+#workspace-resizer {
+  flex: 0 0 12px;
+  width: 12px;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  background: #e8eff6;
+  border-left: 1px solid #d9e3ee;
+  border-right: 1px solid #d9e3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#workspace-resizer::before {
+  content: "";
+  width: 4px;
+  height: 48px;
+  border-radius: 9999px;
+  background: #b8c7d9;
+  transition: background-color 0.16s ease, height 0.16s ease, transform 0.16s ease;
+}
+
+#workspace-resizer:hover,
+body.is-resizing #workspace-resizer {
+  background: #dff2ef;
+  border-color: #9ed4cb;
+}
+
+#workspace-resizer:hover::before,
+body.is-resizing #workspace-resizer::before {
+  background: #0f766e;
+  height: 64px;
+}
+
+body.is-resizing {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.is-resizing #workspace-map-col,
+body.is-resizing #workspace-panel-col {
+  transition: none !important;
+}
+
+body.is-resizing #map,
+body.is-resizing #map-before {
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   Map Canvas, Controls & Tooltips
+   ============================================================ */
 #map, #map-before {
   width: 100%;
   height: 100%;
-  background: #e9eef4;
+  background: #edf2f7;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 /* Muted Positron-style grayscale filter for OpenStreetMap base tiles */
 .leaflet-tile-pane {
-  filter: grayscale(88%) contrast(92%) brightness(106%);
+  filter: grayscale(88%) contrast(90%) brightness(107%);
 }
 
-/* Custom thin scrollbars for diagnostic side panel */
+/* Custom soft thin scrollbars for diagnostic side panel */
 .panel-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 .panel-scroll::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
 .panel-scroll::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 .panel-scroll::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
-/* Range Slider Styling */
+/* Soft Range Slider Styling */
 input[type="range"].eco-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
+  height: 7px;
   border-radius: 9999px;
-  background: #cbd5e1;
+  background: #d7e2ec;
   outline: none;
   cursor: pointer;
 }
 input[type="range"].eco-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #0f766e;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
   cursor: pointer;
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 input[type="range"].eco-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
+  background: #115e59;
 }
 
 /* Leaflet Tooltip & Controls Refinement */
 .leaflet-tooltip.eco-tooltip {
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(30, 41, 59, 0.94);
   color: #f8fafc;
   border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 6px;
-  padding: 5px 9px;
+  border-radius: 8px;
+  padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
   pointer-events: none;
 }
 .leaflet-tooltip-top.eco-tooltip::before {
-  border-top-color: rgba(15, 23, 42, 0.94);
+  border-top-color: rgba(30, 41, 59, 0.94);
 }
 
 .mahalle-label-icon {
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(30, 41, 59, 0.8);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 9999px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
   pointer-events: none;
+}
+
+/* Soft floating map boxes */
+.eco-map-float {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid #dce5ef;
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
 }
 
 /* Print-only report container hidden on screen */
@@ -121,14 +438,20 @@ input[type="range"].eco-slider::-webkit-slider-thumb:hover {
     flex-direction: column;
     overflow-y: auto !important;
   }
- .map-column {
-  width: 100% !important;
-  height: 55vh !important;
-  min-height: 380px;
-  flex-shrink: 0;
-}
+  #workspace-resizer {
+    display: none !important;
+  }
+  .map-column {
+    width: 100% !important;
+    min-width: 100% !important;
+    height: 55vh !important;
+    min-height: 380px;
+    flex: 0 0 auto !important;
+  }
   .panel-column {
     width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
     height: auto !important;
     overflow-y: visible !important;
   }
