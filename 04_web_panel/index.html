@@ -968,7 +968,10 @@
 
         <!-- 3. Weight Sensitivity Table -->
         <div>
-          <h4 class="font-bold text-slate-900 mb-1.5">5. ±0,10 Öncelik Ağırlığı Duyarlılık Analizi (Baz: 0,40 H + 0,35 E + 0,25 V)</h4>
+          <h4 class="font-bold text-slate-900 mb-1">5. ±0,10 Öncelik Ağırlığı Duyarlılık Analizi (Baz: 0,40 H + 0,35 E + 0,25 V)</h4>
+          <p class="text-[11px] text-slate-600 mb-2">
+            Bileşenler: <strong>H</strong> = normalize ML LST, <strong>E</strong> = TÜİK kalibre nüfus yoğunluğu, <strong>V</strong> = <code>0,5 × norm(0–14/65+ oranı) + 0,5 × (1 − NDVI_norm)</code> (Rapor Bölüm 6.2; E–V eşdoğrusallığı önlenmiştir, r = 0,35).
+          </p>
           <div class="overflow-x-auto border border-slate-200 rounded-lg">
             <table class="w-full text-xs">
               <thead class="bg-slate-100 text-slate-700">
@@ -1015,12 +1018,12 @@
   <div id="print-report"></div>
 
   <!-- Application Scripts -->
-  <script src="js/utils.js?v=20261203g"></script>
-  <script src="js/warnings.js?v=20261203g"></script>
-  <script src="js/scenario.js?v=20261203g"></script>
-  <script src="js/cool_roof.js?v=20261203g"></script>
-  <script src="js/panel.js?v=20261203g"></script>
-  <script src="js/map.js?v=20261203g"></script>
-  <script src="js/app.js?v=20261203g"></script>
+  <script src="js/utils.js?v=20261203h"></script>
+  <script src="js/warnings.js?v=20261203h"></script>
+  <script src="js/scenario.js?v=20261203h"></script>
+  <script src="js/cool_roof.js?v=20261203h"></script>
+  <script src="js/panel.js?v=20261203h"></script>
+  <script src="js/map.js?v=20261203h"></script>
+  <script src="js/app.js?v=20261203h"></script>
 </body>
 </html>

@@ -61,9 +61,9 @@
     "schools_count": 127,
     "health_count": 32,
     "total_facilities": 159,
-    "high_priority_threshold_q75": 0.6084,
+    "high_priority_threshold_q75": 0.601,
     "high_priority_cells": 644,
-    "high_priority_within_300m_count": 517
+    "high_priority_within_300m_count": 505
   },
   "cost_and_water_parameters": {
     "afforestation_cost_tl_per_m2": 850.0,
@@ -82,7 +82,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6786) > Cebeci (0.5922) > Yenibatı (0.4519) > Koru (0.3163)"
+      "full_ranking": "Demetevler (0.6479) > Cebeci (0.5869) > Yenibatı (0.5045) > Koru (0.3777)"
     },
     {
       "scenario": "H +0.10 (0.50/0.29/0.21)",
@@ -92,7 +92,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6828) > Cebeci (0.5982) > Yenibatı (0.4906) > Koru (0.3470)"
+      "full_ranking": "Demetevler (0.6573) > Cebeci (0.5938) > Yenibatı (0.5344) > Koru (0.3981)"
     },
     {
       "scenario": "H -0.10 (0.30/0.41/0.29)",
@@ -102,7 +102,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6743) > Cebeci (0.5862) > Yenibatı (0.4132) > Koru (0.2855)"
+      "full_ranking": "Demetevler (0.6385) > Cebeci (0.5800) > Yenibatı (0.4746) > Koru (0.3572)"
     },
     {
       "scenario": "E +0.10 (0.34/0.45/0.21)",
@@ -112,7 +112,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6755) > Cebeci (0.5882) > Yenibatı (0.4279) > Koru (0.2974)"
+      "full_ranking": "Demetevler (0.6495) > Cebeci (0.5837) > Yenibatı (0.4724) > Koru (0.3493)"
     },
     {
       "scenario": "E -0.10 (0.46/0.25/0.29)",
@@ -122,7 +122,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6817) > Cebeci (0.5963) > Yenibatı (0.4759) > Koru (0.3352)"
+      "full_ranking": "Demetevler (0.6463) > Cebeci (0.5901) > Yenibatı (0.5366) > Koru (0.4060)"
     },
     {
       "scenario": "V +0.10 (0.35/0.30/0.35)",
@@ -132,7 +132,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6769) > Cebeci (0.5895) > Yenibatı (0.4315) > Koru (0.2999)"
+      "full_ranking": "Demetevler (0.6339) > Cebeci (0.5820) > Yenibatı (0.5052) > Koru (0.3858)"
     },
     {
       "scenario": "V -0.10 (0.45/0.40/0.15)",
@@ -142,7 +142,7 @@
       "top1_mahalle": "Demetevler",
       "top1_stable": true,
       "spearman_rho": 1.0,
-      "full_ranking": "Demetevler (0.6803) > Cebeci (0.5950) > Yenibatı (0.4723) > Koru (0.3326)"
+      "full_ranking": "Demetevler (0.6619) > Cebeci (0.5918) > Yenibatı (0.5038) > Koru (0.3695)"
     }
   ],
   "mahalle_summaries": [
@@ -155,12 +155,12 @@
       "mean_lst_pred_c": 42.97,
       "mean_ndvi": 0.1856,
       "mean_ndbi": 0.0711,
-      "mean_priority_score": 0.6786,
+      "mean_priority_score": 0.6479,
       "calibrated_pop_total": 47760.0,
       "calibrated_pop_0_14": 9299.1,
       "calibrated_pop_65_plus": 4298.8,
       "calibrated_pop_vulnerable": 13598.0,
-      "high_priority_cells": 192,
+      "high_priority_cells": 191,
       "critical_facility_nearby_high_priority_cells": 140,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 162,
@@ -198,10 +198,10 @@
       },
       "code": "M01",
       "mahalle_adi": "Demetevler",
-      "priority_score": 0.6786,
+      "priority_score": 0.6479,
       "h_score": 0.7041,
       "e_score": 0.6585,
-      "v_score": 0.6658,
+      "v_score": 0.5431,
       "vulnerable_share": 0.2847,
       "r_ndvi": 0.3397,
       "r_ndbi": 0.6603,
@@ -222,7 +222,7 @@
         }
       },
       "priority_rank": 1,
-      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.65). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "celtis_australis",
@@ -322,13 +322,13 @@
       "mean_lst_pred_c": 42.41,
       "mean_ndvi": 0.1866,
       "mean_ndbi": 0.0788,
-      "mean_priority_score": 0.5922,
+      "mean_priority_score": 0.5869,
       "calibrated_pop_total": 41051.5,
       "calibrated_pop_0_14": 7118.6,
       "calibrated_pop_65_plus": 4553.6,
       "calibrated_pop_vulnerable": 11672.3,
-      "high_priority_cells": 99,
-      "critical_facility_nearby_high_priority_cells": 81,
+      "high_priority_cells": 103,
+      "critical_facility_nearby_high_priority_cells": 80,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 156,
         "Karma Paket": 37,
@@ -365,10 +365,10 @@
       },
       "code": "M02",
       "mahalle_adi": "Cebeci",
-      "priority_score": 0.5922,
+      "priority_score": 0.5869,
       "h_score": 0.6282,
       "e_score": 0.5659,
-      "v_score": 0.5714,
+      "v_score": 0.55,
       "vulnerable_share": 0.2843,
       "r_ndvi": 0.3214,
       "r_ndbi": 0.6786,
@@ -605,13 +605,13 @@
       "mean_lst_pred_c": 42.82,
       "mean_ndvi": 0.2419,
       "mean_ndbi": 0.0098,
-      "mean_priority_score": 0.4519,
+      "mean_priority_score": 0.5045,
       "calibrated_pop_total": 22890.7,
       "calibrated_pop_0_14": 4457.0,
       "calibrated_pop_65_plus": 2060.4,
       "calibrated_pop_vulnerable": 6517.4,
-      "high_priority_cells": 2,
-      "critical_facility_nearby_high_priority_cells": 0,
+      "high_priority_cells": 21,
+      "critical_facility_nearby_high_priority_cells": 9,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 84,
         "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 67,
@@ -648,10 +648,10 @@
       },
       "code": "M03",
       "mahalle_adi": "Yenibatı",
-      "priority_score": 0.4519,
+      "priority_score": 0.5045,
       "h_score": 0.6841,
       "e_score": 0.2957,
-      "v_score": 0.299,
+      "v_score": 0.5094,
       "vulnerable_share": 0.2847,
       "r_ndvi": 0.415,
       "r_ndbi": 0.585,
@@ -672,7 +672,7 @@
         }
       },
       "priority_rank": 3,
-      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.50). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "celtis_australis",
@@ -1062,7 +1062,7 @@
       "mean_lst_pred_c": 41.48,
       "mean_ndvi": 0.2487,
       "mean_ndbi": -0.0007,
-      "mean_priority_score": 0.3163,
+      "mean_priority_score": 0.3777,
       "calibrated_pop_total": 15977.5,
       "calibrated_pop_0_14": 2569.2,
       "calibrated_pop_65_plus": 1930.1,
@@ -1105,10 +1105,10 @@
       },
       "code": "M04",
       "mahalle_adi": "Koru",
-      "priority_score": 0.3163,
+      "priority_score": 0.3777,
       "h_score": 0.5006,
       "e_score": 0.1934,
-      "v_score": 0.1934,
+      "v_score": 0.4389,
       "vulnerable_share": 0.2816,
       "r_ndvi": 0.5407,
       "r_ndbi": 0.4593,
@@ -1129,7 +1129,7 @@
         }
       },
       "priority_rank": 4,
-      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.38). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "sophora_japonica",
@@ -1463,12 +1463,12 @@
       "mean_lst_pred_c": 42.97,
       "mean_ndvi": 0.1856,
       "mean_ndbi": 0.0711,
-      "mean_priority_score": 0.6786,
+      "mean_priority_score": 0.6479,
       "calibrated_pop_total": 47760.0,
       "calibrated_pop_0_14": 9299.1,
       "calibrated_pop_65_plus": 4298.8,
       "calibrated_pop_vulnerable": 13598.0,
-      "high_priority_cells": 192,
+      "high_priority_cells": 191,
       "critical_facility_nearby_high_priority_cells": 140,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 162,
@@ -1506,10 +1506,10 @@
       },
       "code": "M01",
       "mahalle_adi": "Demetevler",
-      "priority_score": 0.6786,
+      "priority_score": 0.6479,
       "h_score": 0.7041,
       "e_score": 0.6585,
-      "v_score": 0.6658,
+      "v_score": 0.5431,
       "vulnerable_share": 0.2847,
       "r_ndvi": 0.3397,
       "r_ndbi": 0.6603,
@@ -1530,7 +1530,7 @@
         }
       },
       "priority_rank": 1,
-      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.68). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Demetevler çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 42.9 °C (XGBoost tahmini 43.0 °C) olup, WorldPop/TÜİK kalibre nüfusu (47.760 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 1. sıradadır (Öncelik puanı: 0.65). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 205/225'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %66.0 ve r_NDVI = %34.0 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (16 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "celtis_australis",
@@ -1630,13 +1630,13 @@
       "mean_lst_pred_c": 42.41,
       "mean_ndvi": 0.1866,
       "mean_ndbi": 0.0788,
-      "mean_priority_score": 0.5922,
+      "mean_priority_score": 0.5869,
       "calibrated_pop_total": 41051.5,
       "calibrated_pop_0_14": 7118.6,
       "calibrated_pop_65_plus": 4553.6,
       "calibrated_pop_vulnerable": 11672.3,
-      "high_priority_cells": 99,
-      "critical_facility_nearby_high_priority_cells": 81,
+      "high_priority_cells": 103,
+      "critical_facility_nearby_high_priority_cells": 80,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 156,
         "Karma Paket": 37,
@@ -1673,10 +1673,10 @@
       },
       "code": "M02",
       "mahalle_adi": "Cebeci",
-      "priority_score": 0.5922,
+      "priority_score": 0.5869,
       "h_score": 0.6282,
       "e_score": 0.5659,
-      "v_score": 0.5714,
+      "v_score": 0.55,
       "vulnerable_share": 0.2843,
       "r_ndvi": 0.3214,
       "r_ndbi": 0.6786,
@@ -1913,13 +1913,13 @@
       "mean_lst_pred_c": 42.82,
       "mean_ndvi": 0.2419,
       "mean_ndbi": 0.0098,
-      "mean_priority_score": 0.4519,
+      "mean_priority_score": 0.5045,
       "calibrated_pop_total": 22890.7,
       "calibrated_pop_0_14": 4457.0,
       "calibrated_pop_65_plus": 2060.4,
       "calibrated_pop_vulnerable": 6517.4,
-      "high_priority_cells": 2,
-      "critical_facility_nearby_high_priority_cells": 0,
+      "high_priority_cells": 21,
+      "critical_facility_nearby_high_priority_cells": 9,
       "intervention_distribution": {
         "Serin Çatı / Serin Kaplama": 84,
         "Bölgesel Isı Dalgası / Acil Durum Uyarısı": 67,
@@ -1956,10 +1956,10 @@
       },
       "code": "M03",
       "mahalle_adi": "Yenibatı",
-      "priority_score": 0.4519,
+      "priority_score": 0.5045,
       "h_score": 0.6841,
       "e_score": 0.2957,
-      "v_score": 0.299,
+      "v_score": 0.5094,
       "vulnerable_share": 0.2847,
       "r_ndvi": 0.415,
       "r_ndbi": 0.585,
@@ -1980,7 +1980,7 @@
         }
       },
       "priority_rank": 3,
-      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.45). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Yenibatı çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 43.1 °C (XGBoost tahmini 42.8 °C) olup, WorldPop/TÜİK kalibre nüfusu (22.891 kişi) ve hassas grup payı (%28.5) ile öncelik sıralamasında 3. sıradadır (Öncelik puanı: 0.50). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 173/240'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %58.5 ve r_NDVI = %41.5 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (14 okul, 4 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Serin Çatı / Serin Kaplama' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "celtis_australis",
@@ -2370,7 +2370,7 @@
       "mean_lst_pred_c": 41.48,
       "mean_ndvi": 0.2487,
       "mean_ndbi": -0.0007,
-      "mean_priority_score": 0.3163,
+      "mean_priority_score": 0.3777,
       "calibrated_pop_total": 15977.5,
       "calibrated_pop_0_14": 2569.2,
       "calibrated_pop_65_plus": 1930.1,
@@ -2413,10 +2413,10 @@
       },
       "code": "M04",
       "mahalle_adi": "Koru",
-      "priority_score": 0.3163,
+      "priority_score": 0.3777,
       "h_score": 0.5006,
       "e_score": 0.1934,
-      "v_score": 0.1934,
+      "v_score": 0.4389,
       "vulnerable_share": 0.2816,
       "r_ndvi": 0.5407,
       "r_ndbi": 0.4593,
@@ -2437,7 +2437,7 @@
         }
       },
       "priority_rank": 4,
-      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.32). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
+      "summary_tr": "Koru çekirdek alanında 2023–2026 yaz dönemi gerçek USGS Landsat 8/9 yüzey sıcaklığı ortalaması 40.9 °C (XGBoost tahmini 41.5 °C) olup, WorldPop/TÜİK kalibre nüfusu (15.978 kişi) ve hassas grup payı (%28.2) ile öncelik sıralamasında 4. sıradadır (Öncelik puanı: 0.38). Gerçek Sentinel-2 ve ERA5 girdileriyle hesaplanan yerel SHAP analizinde çekirdek hücrelerin 138/256'ünde pozitif yüzey katkısı tespit edilmiş; göreli yüzey payı r_NDBI = %45.9 ve r_NDVI = %54.1 olarak ölçülmüştür. Çekirdek çevresindeki kritik tesis yoğunluğu (9 okul, 2 sağlık tesisi) ve OSM ön uygunluk alanları gözetildiğinde öne çıkan ön değerlendirme paketi 'Bölgesel Isı Dalgası / Acil Durum Uyarısı' olup kesin uygulama öncesinde saha etüdü gereklidir.",
       "recommended_tree_species": [
         {
           "id": "sophora_japonica",

@@ -784,7 +784,10 @@ def main():
     print("[4/7] H/E/V öncelik puanı, ±0.10 duyarlılık testi ve senaryo tabloları yeniden hesaplanıyor...")
     df_cells["H_heat"] = minmax_norm(df_cells["lst_pred_100m"]).round(4)
     df_cells["E_exposure"] = minmax_norm(df_cells["pop_total"]).round(4)
-    df_cells["V_vulnerability"] = minmax_norm(df_cells["pop_vulnerable"]).round(4)
+    # Rapor Bölüm 6.2: V_i = 0.5 * norm(hassas_yaş_oranı) + 0.5 * (1 - NDVI_norm)
+    df_cells["V_vulnerability"] = (
+        0.5 * minmax_norm(df_cells["vulnerable_share"]) + 0.5 * (1.0 - minmax_norm(df_cells["ndvi_100m"]))
+    ).round(4)
     df_cells["priority_score"] = (
         W_H * df_cells["H_heat"] + W_E * df_cells["E_exposure"] + W_V * df_cells["V_vulnerability"]
     ).round(4)

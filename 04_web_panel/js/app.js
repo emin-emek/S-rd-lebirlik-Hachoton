@@ -39,17 +39,18 @@
   }
 
   try {
+    const DATA_V = "20261203h";
     const [gridRes, pilotRes, summaryRes, facRes, boundsRes, valRes, sensRes, simRes, speciesRes, coolRoofRes] = await Promise.all([
-      fetch("data/ankara_final_100m.geojson"),
-      fetch("data/pilot_mahalleler.geojson"),
-      fetch("data/mahalle_senaryo_ozet.json"),
-      fetch("data/kritik_tesisler.geojson"),
-      fetch("data/bounds.json"),
-      fetch("data/validation_metrics.json"),
-      fetch("data/sensitivity_report.csv"),
-      fetch("data/simulation_presets.json"),
-      fetch("data/ankara_agac_turleri.json").catch(() => ({ ok: false })),
-      fetch("data/cool_roof_analysis.json").catch(() => ({ ok: false }))
+      fetch(`data/ankara_final_100m.geojson?v=${DATA_V}`),
+      fetch(`data/pilot_mahalleler.geojson?v=${DATA_V}`),
+      fetch(`data/mahalle_senaryo_ozet.json?v=${DATA_V}`),
+      fetch(`data/kritik_tesisler.geojson?v=${DATA_V}`),
+      fetch(`data/bounds.json?v=${DATA_V}`),
+      fetch(`data/validation_metrics.json?v=${DATA_V}`),
+      fetch(`data/sensitivity_report.csv?v=${DATA_V}`),
+      fetch(`data/simulation_presets.json?v=${DATA_V}`),
+      fetch(`data/ankara_agac_turleri.json?v=${DATA_V}`).catch(() => ({ ok: false })),
+      fetch(`data/cool_roof_analysis.json?v=${DATA_V}`).catch(() => ({ ok: false }))
     ]);
 
     if (!gridRes.ok || !summaryRes.ok) {

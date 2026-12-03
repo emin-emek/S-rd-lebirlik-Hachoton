@@ -36,7 +36,12 @@ def compute_priority_and_sensitivity(gdf: gpd.GeoDataFrame, config: Modul34Confi
     out = gdf.copy()
     out["H_heat"] = _minmax_norm(out["lst_pred_100m"]).round(4)
     out["E_exposure"] = _minmax_norm(out["pop_total"]).round(4)
-    out["V_vulnerability"] = _minmax_norm(out["pop_vulnerable"]).round(4)
+    # Rapor Bölüm 6.2: V_i = 0.5 * norm(hassas_yaş_oranı) + 0.5 * (1 - NDVI_norm)
+    vuln_share_col = "vulnerable_share" if "vulnerable_share" in out.columns else "vuln_0_14_65plus_ratio"
+    ndvi_col = "ndvi_100m" if "ndvi_100m" in out.columns else "ndvi"
+    out["V_vulnerability"] = (
+        0.5 * _minmax_norm(out[vuln_share_col]) + 0.5 * (1.0 - _minmax_norm(out[ndvi_col]))
+    ).round(4)
 
     out["priority_score"] = (
         config.w_H * out["H_heat"]
